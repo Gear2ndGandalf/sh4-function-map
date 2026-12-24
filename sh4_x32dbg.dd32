@@ -109332,7 +109332,7 @@
    "module": "silent hill 4.exe",
    "address": "0xFA450",
    "manual": true,
-   "text": "1 + continues (at most 10) x a step by difficulty: the help a player gets after \"Continue\"."
+   "text": "1 + continues (at most 10) x a step by difficulty (1: 0.2, 2: 0.1, 3: 0.05): Henry's damage and defense factor after \"Continue\"."
   },
   {
    "module": "silent hill 4.exe",
