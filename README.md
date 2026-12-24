@@ -13,7 +13,7 @@ room, time, health, position) were followed through Room 302 and the subway worl
 
 | File | For |
 |---|---|
-| `index.html` | Look things up: search by name, by word or by any address; who calls a function, what it calls, which data it uses. Works offline. |
+| `index.html` | Look things up: search by name, by word or by any address; who calls a function, what it calls, which data it uses. Works offline. Online: <https://gear2ndgandalf.github.io/sh4-function-map/> |
 | `sh4_symbols.CT` | Cheat Engine: names in the disassembler (Memory View), and values that can be changed, as records (single numbers and short tables; the rest is in `values.csv`) |
 | `sh4_x32dbg.dd32` | x32dbg: open the exe in it and, while it is paused, choose File menu, Database, Import database. Labels and comments. (Attached to a running game, x32dbg did not take the import when we tried.) |
 | `sh4_x32dbg_script.txt` | x32dbg: the same labels as a script, if the import does not work: Script tab, right click, Load Script, Open; then right click, Run |
