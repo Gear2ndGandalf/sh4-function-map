@@ -3979,7 +3979,7 @@ EventRoom302Variant1PropInit 004D6B40 f
 EventRoom302Variant1PropDraw 004D6BB0 f
 EventPeepGetKindById 004D6BF0 f
 EventPeepGetId 004D6C20 f
-EventPeepGetUnk02ById 004D6C40 f
+EventPeepGetChainById 004D6C40 f
 EventPeepSetScene 004D6C70 f
 EventPeepPickNextScene 004D6D60 f
 EventPeepNextFrom04 004D6DE0 f

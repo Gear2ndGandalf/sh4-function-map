@@ -21,7 +21,7 @@ room, time, health, position) were followed through Room 302 and the subway worl
 | `formats/` | how the game's files are built: models, animations, textures, maps, messages, sounds, saves, and an overview of the folders |
 | `values.csv` | the values that can be changed, with the effect and the limits |
 | `bugs.csv` | bugs of the original game, found by reading the code; none was tried in the game |
-| `functions.csv`, `data.csv`, `sh4_map.json` | everything, for your own tools |
+| `functions.csv`, `data.csv`, `sh4_map.json` | everything, for your own tools. GitHub cannot show files of this size: use "Download raw file", or read the same on the [page](https://gear2ndgandalf.github.io/sh4-function-map/) |
 
 ## Addresses: in the file and in memory
 

@@ -23890,7 +23890,7 @@
    "module": "silent hill 4.exe",
    "address": "0xD6C40",
    "manual": true,
-   "text": "EventPeepGetUnk02ById"
+   "text": "EventPeepGetChainById"
   },
   {
    "module": "silent hill 4.exe",
@@ -101628,7 +101628,7 @@
    "module": "silent hill 4.exe",
    "address": "0xD6BB0",
    "manual": true,
-   "text": "Draws the object of room variant 1 while story flag 0x5E4 is set and gPeepFlag188 is 0."
+   "text": "Draws the object of room variant 1 while story flag 0x5E4 is set and gPeepDoorViewOn is 0."
   },
   {
    "module": "silent hill 4.exe",
@@ -101646,7 +101646,7 @@
    "module": "silent hill 4.exe",
    "address": "0xD6C40",
    "manual": true,
-   "text": "The second byte of the peephole scene with this id, 0 for an unknown id."
+   "text": "1 when the peephole scene with this id goes on to a scene of table B, 0 when not or for an unknown id."
   },
   {
    "module": "silent hill 4.exe",

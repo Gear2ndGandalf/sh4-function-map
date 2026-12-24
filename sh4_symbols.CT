@@ -31168,7 +31168,7 @@
       <Address>004D6C20</Address>
     </SymbolEntry>
     <SymbolEntry>
-      <Name>EventPeepGetUnk02ById</Name>
+      <Name>EventPeepGetChainById</Name>
       <Address>004D6C40</Address>
     </SymbolEntry>
     <SymbolEntry>
