@@ -1,0 +1,49 @@
+# Silent Hill 4: The Room, function map (GOG PC version)
+
+Names, addresses and plain descriptions of the functions and data of `SILENT HILL 4.exe`, for people who study or mod the game.
+No game code, no source code and no game files are in here; you need your own copy of the game.
+
+**Which exe:** GOG version, 2,793,472 bytes, md5 `15a85581eca3d0664089c440b0acada1`. With another version (retail, a no-CD exe, a patched one) the addresses are wrong.
+
+**Tested (December 2026, an unmodded copy of this version):** in the running game all functions and constants stood byte for byte at the listed addresses. Every name
+arrived in Cheat Engine 7.7, x32dbg (build of 19 August 2025) and Ghidra 12.0.4, and every Cheat Engine record showed what the game had in memory. A few values (stage,
+room, time, health, position) were followed through Room 302 and the subway world and behaved as described. The other descriptions come from reading the code.
+
+## Files
+
+| File | For |
+|---|---|
+| `index.html` | Look things up: search by name, by word or by any address; who calls a function, what it calls, which data it uses. Works offline. |
+| `sh4_symbols.CT` | Cheat Engine: names in the disassembler (Memory View), and values that can be changed, as records (single numbers and short tables; the rest is in `values.csv`) |
+| `sh4_x32dbg.dd32` | x32dbg: open the exe in it and, while it is paused, choose File menu, Database, Import database. Labels and comments. (Attached to a running game, x32dbg did not take the import when we tried.) |
+| `sh4_x32dbg_script.txt` | x32dbg: the same labels as a script, if the import does not work: Script tab, right click, Load Script, Open; then right click, Run |
+| `sh4_ghidra.txt` | Ghidra: Script Manager > ImportSymbolsScript.py (tried with Ghidra 12.0.4: all names arrive) |
+| `formats/` | how the game's files are built: models, animations, textures, maps, messages, sounds, saves, and an overview of the folders |
+| `values.csv` | the values that can be changed, with the effect and the limits |
+| `bugs.csv` | bugs of the original game, found by reading the code; none was tried in the game |
+| `functions.csv`, `data.csv`, `sh4_map.json` | everything, for your own tools |
+
+## Addresses: in the file and in memory
+
+The exe is always loaded at `0x400000` (it has no relocation table), so an address never changes from start to start.
+
+| Part | In memory | In the file | Before the start | After the start |
+|---|---|---|---|---|
+| Code (`.text`) | `0x401000` to `0x5B6294` | address - `0x400E00` | as in the file | the same; only mods and debuggers change it |
+| Constants (`.rdata`) | `0x5B7000` to `0x5D4302` | address - `0x401A00` | as in the file | the same, but Windows fills in the import table |
+| Data with a value (`.data`) | `0x5D5000` to `0x6A7D76` | address - `0x402600` | start values | the game changes them while it runs |
+| Data without a value (rest of `.data`) | `0x6A7D76` to `0x13DE000` | not in the file | zero | filled by the game |
+
+A change in the file is there from the first instruction on. A change in memory lasts until the game ends or writes the value again.
+
+## Changing things safely
+
+- Keep a copy of your saves. Values marked "Values you can change" were judged by reading the code; **they have not been tried in the game.**
+- Keep to the limits in the description. A number that picks a row of a table (an attack id, a sound id) must stay inside the table, or the game reads whatever lies behind it.
+- Change data before code. A value you write back is undone; a wrong jump crashes the game.
+- "Same code as": the game's linker put functions with equal code at one address. A hook there hits all of them.
+- A jump hook overwrites at least 5 bytes, and only whole instructions may be replaced: look at the first instructions in the disassembler, move all that are touched, and correct a call or jump among them. Functions
+  smaller than 5 bytes are marked; a larger one is not proven safe by that.
+- "Shown by what the code does" and "probable" say how sure a name is. The names are ours, not Konami's.
+
+Unofficial, made by fans, not connected with Konami.
