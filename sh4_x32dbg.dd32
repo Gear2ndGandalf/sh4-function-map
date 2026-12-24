@@ -114036,7 +114036,7 @@
    "module": "silent hill 4.exe",
    "address": "0x11E7A0",
    "manual": true,
-   "text": "Returns whether action 2 may go from the scrapbook to the map. Always 0, since nothing sets the flag. The map page asks it too, but there action 2 closes the screen first."
+   "text": "Returns whether action 2 may go from the scrapbook to the map. Always 0, since nothing sets the flag. The map page asks it too, but there action 2 closes the screen first. A leftover: the console versions had such shortcuts."
   },
   {
    "module": "silent hill 4.exe",
