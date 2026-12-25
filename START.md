@@ -28,12 +28,18 @@ Addresses are for the GOG version 1.0 GOG v7 only. They never change from start 
 | Henry's 10 pockets | `0x13D7B60` | 8 bytes each: float condition (100 = a new weapon), 2 bytes amount, 1 byte item number, 1 byte mark |
 | The chest | `0x13D7BB0` | 136 places like the pockets |
 | Story flags | `0x13D80A0` | one bit each: flag n is bit n & 7 of byte n / 8; `flags.csv` has it worked out |
+| A Saint Medallion is in use | `0x13D7FF4` | 1 byte, 1 = yes. How much is left: call `0x4F69E0` `float ItemGetCondition(int item)` with item 8 (100 = new, 0 = none) |
+| The keys of the keyboard | `0x5FF2E0` | table of 29 ints, key codes of DirectInput; their order is in `values.csv`. When the game starts, its `drc.dll` puts the settings of the player over nearly all of them, so a change in the exe alone does not last |
 | Hauntings cleared, missed | `0x10A5620`, `0x10A50F4` | int |
 | Hit points of all enemies at the start of their life | `0x5B8D80` | table, 0x28 bytes for each difficulty; `stat_row` in `enemies.csv` is the row for easy, normal follows 0x28 bytes later, hard 0x50 |
 
 **The enemies in the room.** Read the pointer at `0xFCEFC0` (first enemy, 0 = none; how many: `0xFCEFC8`). With `task` = that pointer: `work` = pointer at `task + 0x408`, `hp` = pointer at `work + 0x34` (can be 0). Then health = float at `hp + 0`, highest health at `hp + 4`. The type is the int at `work + 0x20`, the next enemy the pointer at `work + 0x2C`.
 
 **Eileen while she is with Henry.** `task` = pointer at `0xFCE6B4` (0 = she is not there), `work` = pointer at `task + 0x408`, her curse = float at `work + 8`, the one that shows on her = `work + 0xC`.
+
+**What hauntings and ghosts near him cost.** `HauntingSumAuraStrength` (`0x539920`) adds up what reaches Henry. `PlayerFrameUpdate` (`0x539030`) takes health for it every 5 seconds: 5 times the strength per second, at most 50, by way of `PlayerDamage`. Not while a Saint Medallion is in use or he cannot be hurt. Holy candles work on the haunting itself.
+
+**The text of an item.** The table at `0x5BFA80` (8 bytes each: int item, 2 bytes a second message, 2 bytes the message of the description) leads from the item to its message in `data\message_item_msg_b.bin` (English). How to change it: `formats/messages.md`.
 
 ## What do I call to ...
 
@@ -52,6 +58,7 @@ Call from the game's own thread only (see the next part). All of these are `cdec
 | stop it | `0x56BD90` `void SndSeStop(int sound, int handle)` | handle 0 = every copy |
 | go to a room of another world | `0x4F72B0` `void StageChangeRequest(int stage, int room)` | arrives at door 0. Stop loud layered music first: `0x56BE50` `SndSeqStop(1)` |
 | go to a room of this world | `0x4F7220` `void RoomChangeSetPending(int room, int door)` | |
+| change the fog | `0x55E340` `void FogSetColor(unsigned char *color)` and `0x55E3C0` `void FogSetRange(float zNear, unsigned char amountNear, float zFar, unsigned char amountFar)` | red, green, blue; amount 0 = clear, 255 = only fog; the two distances must differ. Where a room has no fog, first `0x55E560` `void FogSetOn(int on)`. Each new room and each scene sets its own fog again, so call them every frame. Back to the fog of the room: `0x4F13B0` `void RoomFogSetup(void)` |
 | set the difficulty | `0x4F7620` `void DifficultySet(int difficulty)` | |
 | make an enemy | `0x45C280` `Task *EnemyCreate(int id, int unused, Vec4 *pos, int yaw, int spawn_bits, TaskFunc update, TaskFunc create, TaskFunc destroy, TaskFunc draw)` | its files must be loaded first. id 0 = a free number, `yaw` = the bits of a float in radians, look = bits 8 to 11 of `spawn_bits`; the four functions (`void (*)(Task *)`) in this order: the 4 pointers at `0x615348` + 16 x type. Returns 0 if it failed. The cheat table has a version that runs |
 | choose the ending | `0x4CEEE0` `void EndingChoose(void)` | sets one of the flags 5 "Escape", 6 "Mother", 7 "Eileen's Death", 8 "21 Sacraments". It asks two functions: `EileenHasArrivedAtWalter` and `HauntingIsGoodEnding` (80 percent cleared) |

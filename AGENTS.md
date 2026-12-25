@@ -59,7 +59,7 @@ To find what holds an address: the row with `address <= x < address + size`.
 
 `Silent Hill 4.CT` is text. Useful places to search for in it:
 
-- `patches = {{`: what most simple cheats change, as address, bytes before, bytes after. They stand in one line of 500,000 letters that begins with `local T, LIST, BY`: take only the letters around a word, for example `grep -o '.\{40\}no_damage.\{120\}'`.
+- The word `patches`, an equals sign and two opening braces: what most simple cheats change, as address, bytes before, bytes after. They stand in one line of 500,000 letters that begins with `local T, LIST, BY`: take only the letters around a word, for example `grep -o '.\{40\}no_damage.\{120\}'`.
 - `M.A = {`: addresses of the game's state, Henry's position, the list of enemies.
 - `original = {`: the original bytes of a place that is changed, beside its address (`site`) and what goes there.
 - `0x4F0CD3`: how it gets a turn in the game's own thread once a frame. Call the game's functions from there, never from a thread of your own.
