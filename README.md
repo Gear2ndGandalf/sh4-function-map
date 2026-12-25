@@ -3,7 +3,7 @@
 Names, addresses and plain descriptions of the functions and data of `SILENT HILL 4.exe`, for people who study or mod the game.
 No source code and no game files are in here, and no game code except the few bytes that the cheat table swaps; you need your own copy of the game.
 
-**Which exe:** GOG version, 2,793,472 bytes, md5 `15a85581eca3d0664089c440b0acada1`. With another version (retail, a no-CD exe, a patched one) the addresses are wrong.
+**Which version:** 1.0 GOG v7 (11 December 2025; still the newest one at GOG in December 2026). Its `SILENT HILL 4.exe` has 2,793,472 bytes, md5 `15a85581eca3d0664089c440b0acada1`. With another version (disc, a no-CD exe) the addresses are wrong; older GOG versions were not compared. The page can check your exe.
 
 **Tested (December 2026, an unmodded copy of this version):** in the running game all functions and constants stood byte for byte at the listed addresses. Every name
 arrived in Cheat Engine 7.7, x32dbg (build of 19 August 2025) and Ghidra 12.0.4, and every Cheat Engine record showed what the game had in memory. A few values (stage,
@@ -13,8 +13,8 @@ room, time, health, position) were followed through Room 302 and the subway worl
 
 | File | For |
 |---|---|
-| `index.html` | Look things up: search by name, by word or by any address; who calls a function, what it calls, which data it uses. Works offline. Online: <https://gear2ndgandalf.github.io/sh4-function-map/> |
-| [`cheat-table/`](cheat-table/) | **For playing:** a table for Cheat Engine with cheats, cameras, a randomizer, new enemies, and "Play as..." (nearly every enemy and ghost, Eileen, Cynthia). Its page there says how to start |
+| `index.html` | Look things up: scroll everything by part of the game, by name or by address, or search by name, by word or by any address; who calls a function, what it calls, which data it uses. Works offline. Online: <https://gear2ndgandalf.github.io/sh4-function-map/> |
+| [`cheat-table/`](cheat-table/) | **For playing:** a table for Cheat Engine with cheats, cameras, a randomizer, new enemies, and "Play as..." (nearly every enemy and ghost, Eileen, Cynthia). Its page there says how to start. **For modders:** its Lua and assembler show working hooks, offsets inside the data of Henry and the enemies, and calls of the game's functions |
 | `sh4_symbols.CT` | Cheat Engine: names in the disassembler (Memory View), and values that can be changed, as records (single numbers and short tables; the rest is in `values.csv`) |
 | `sh4_x32dbg.dd32` | x32dbg: open the exe in it and, while it is paused, choose File menu, Database, Import database. Labels and comments. (Attached to a running game, x32dbg did not take the import when we tried.) |
 | `sh4_x32dbg_script.txt` | x32dbg: the same labels as a script, if the import does not work: Script tab, right click, Load Script, Open; then right click, Run |
@@ -22,6 +22,7 @@ room, time, health, position) were followed through Room 302 and the subway worl
 | `formats/` | how the game's files are built: models, animations, textures, maps, messages, sounds, saves, and an overview of the folders |
 | `values.csv` | the values that can be changed, with the effect and the limits |
 | `bugs.csv` | bugs of the original game, found by reading the code; hardly any was tried in the game (those say "seen in the game") |
+| [`AGENTS.md`](AGENTS.md) | for AI assistants and scripts: where to look, what the columns mean, what is missing. Working with an AI? Give it this repository and point it there first |
 | `functions.csv`, `data.csv`, `sh4_map.json` | everything, for your own tools. GitHub cannot show files of this size: use "Download raw file", or read the same on the [page](https://gear2ndgandalf.github.io/sh4-function-map/) |
 
 ## Addresses: in the file and in memory
@@ -46,5 +47,10 @@ A change in the file is there from the first instruction on. A change in memory 
 - A jump hook overwrites at least 5 bytes, and only whole instructions may be replaced: look at the first instructions in the disassembler, move all that are touched, and correct a call or jump among them. Functions
   smaller than 5 bytes are marked; a larger one is not proven safe by that.
 - "Shown by what the code does" and "probable" say how sure a name is. The names are ours, not Konami's.
+
+## License
+
+[MIT](LICENSE): use it, change it, share it and build on it, also in your own mods and tools; keep the copyright line with copies. It covers what we made: names, descriptions, tables, the page and the cheat table.
+It does not cover the game: Silent Hill 4, its files and its code belong to Konami.
 
 Unofficial, made by fans, not connected with Konami.
