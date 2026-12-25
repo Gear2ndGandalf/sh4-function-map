@@ -25,6 +25,10 @@ room, time, health, position) were followed through Room 302 and the subway worl
 | `items.csv` | the 172 items, weapons and memos: number, damage, how many in one pickup, what wears out, and the rooms where they are |
 | `enemies.csv` | the 35 enemies, ghosts and enemy objects: number, hit points, speed, damage, what they are weak to, the rooms where they stand, and where their numbers lie in memory |
 | `rooms.csv` | the 213 rooms: number of the world, number of the room, name |
+| `doors.csv` | the 361 doors: which two rooms they join, what each one asks for (key, story flag, one side first) or that it never opens, and where it stands; then 73 other ways between rooms (holes, stairs, drops, events) |
+| `flags.csv` | the 678 story flags in use: what is true when one is on, its address and bit, who sets it, who asks for it |
+| `sounds.csv` | the 496 sounds, music tracks and streams with a number: when each one plays, which function plays it, which clip of the sound files it is, length and volume |
+| `animations.csv` | the 1,156 animations in 78 files: whose they are, which move, when it plays, which function starts it, length, loop, travel |
 | `bugs.csv` | bugs of the original game, found by reading the code; hardly any was tried in the game (those say "seen in the game") |
 | [`AGENTS.md`](AGENTS.md) | for AI assistants and scripts: where to look, what the columns mean, what is missing. Working with an AI? Give it this repository and point it there first |
 | `functions.csv`, `data.csv`, `sh4_map.json` | everything, for your own tools. GitHub cannot show files of this size: use "Download raw file", or read the same on the [page](https://gear2ndgandalf.github.io/sh4-function-map/) |
@@ -37,6 +41,14 @@ room, time, health, position) were followed through Room 302 and the subway worl
 - The places come from the game's room lists and scripts, not from playing. `(by an event)`: an event of the story gives it, and we did not follow in which room. `(we found no place)`: it may still be somewhere.
 - The things that only the "all weapons" mode puts in Room 302, and refills, are left out.
 - Names of items and memos are the game's. Names of enemies are the game's, the players' or ours (column `name_from`); names of rooms are ours.
+
+## Doors, story flags, sounds and animations: how to read them
+
+- The column `basis` says how we know: `code` = read in the code or in a table of the game, `likely` = a conclusion, `unknown` = the number exists, but we do not know what it is for. All of it was read, not played: no sound was listened to and no animation was watched for these lists.
+- **Doors:** "Always open" means that the door has no lock of its own. A scene in the room can still stop Henry. In the prison tower only two floors turn (2nd and 3rd by the names of the rooms, 3 and 4 inside the game). The place is where the door stands in that room (x, y, z).
+- **Story flags** are 2,560 switches in memory from `0x13D80A0` on, one bit each: flag n is bit n & 7 of byte n / 8. The columns `address` and `bit` have it worked out. The save file holds them too. **Save the game in a spare slot before you change one:** a flag that is on too early can skip a scene or leave a door shut for good. `safe_to_change` says what we know about it. The flag of an event mostly comes on when the event ends, often only when Henry leaves the room. "(no event has this key)" means that the game has a rule for the flag, but no event that uses the rule.
+- **Sounds:** a number stands for one to six clips of `sound.pac`, or for a stream in `bgm.sh4`, `se.sh4` and others. `seconds` is the length at the speed at which the game plays it.
+- **Animations:** `clip` is the number inside the file, counted from 0. One second has 30 frames. `moves` is how far the clip itself carries the body, seen from the model (forward, side, up). Weapon names are mostly Henry's; Eileen's weapons share his clips on the enemies. "No use found" means that we found nothing that plays it.
 
 ## Addresses: in the file and in memory
 
