@@ -13,6 +13,7 @@ room, time, health, position) were followed through Room 302 and the subway worl
 
 | File | For |
 |---|---|
+| [`START.md`](START.md) | **Begin here if you want to mod:** where Henry's health, place, pockets, the enemies in the room and the story flags lie, and which function to call to hurt, heal, teleport, give an item or play a sound |
 | `index.html` | Look things up: scroll everything by part of the game, by name or by address, or search by name, by word or by any address; who calls a function, what it calls, which data it uses, which arguments it takes, the fields inside the game's structures, and the items, enemies and rooms with their numbers. Works offline. Online: <https://gear2ndgandalf.github.io/sh4-function-map/> |
 | [`cheat-table/`](cheat-table/) | **For playing:** a table for Cheat Engine with cheats, cameras, a randomizer, new enemies, all story flags and sounds by name, and "Play as..." (nearly every enemy and ghost, Eileen, Cynthia). Its page there says how to start. **For modders:** its Lua and assembler show working hooks, offsets inside the data of Henry and the enemies, and calls of the game's functions |
 | `sh4_symbols.CT` | Cheat Engine: names in the disassembler (Memory View), and values that can be changed, as records (single numbers and short tables; the rest is in `values.csv`) |
@@ -24,7 +25,7 @@ room, time, health, position) were followed through Room 302 and the subway worl
 | `values.csv` | the values that can be changed, with the effect and the limits |
 | `items.csv` | the 172 items, weapons and memos: number, damage, how many in one pickup, what wears out, and the rooms where they are |
 | `enemies.csv` | the 35 enemies, ghosts and enemy objects: number, hit points, speed, damage, what they are weak to, the rooms where they stand, and where their numbers lie in memory |
-| `rooms.csv` | the 213 rooms: number of the world, number of the room, name |
+| `rooms.csv` | the 213 rooms: number of the world (the functions call it `stage`), number of the room, name |
 | `doors.csv` | the 361 doors: which two rooms they join, what each one asks for (key, story flag, one side first) or that it never opens, and where it stands; then 73 other ways between rooms (holes, stairs, drops, events) |
 | `flags.csv` | the 678 story flags in use: what is true when one is on, its address and bit, who sets it, who asks for it |
 | `sounds.csv` | the 496 sounds, music tracks and streams with a number: when each one plays, which function plays it, which clip of the sound files it is, length and volume |
@@ -44,10 +45,10 @@ room, time, health, position) were followed through Room 302 and the subway worl
 
 ## Doors, story flags, sounds and animations: how to read them
 
-- The column `basis` says how we know: `code` = read in the code or in a table of the game, `likely` = a conclusion, `unknown` = the number exists, but we do not know what it is for. All of it was read, not played: no sound was listened to and no animation was watched for these lists.
+- The column `basis` says how we know: `code` = read in the code or in a table of the game, `likely` = a conclusion, `unknown` = the number exists, but we do not know what it is for. All of it was read in the code and the tables, not told by ear or eye: no animation was watched for these lists. The 489 sounds that the cheat table can play were later started once each in the running game, and each was heard, but nobody has compared their names with what one hears.
 - **Doors:** "Always open" means that the door has no lock of its own. A scene in the room can still stop Henry. In the prison tower only two floors turn (2nd and 3rd by the names of the rooms, 3 and 4 inside the game). The place is where the door stands in that room (x, y, z).
 - **Story flags** are 2,560 switches in memory from `0x13D80A0` on, one bit each: flag n is bit n & 7 of byte n / 8. The columns `address` and `bit` have it worked out. The save file holds them too. **Save the game in a spare slot before you change one:** a flag that is on too early can skip a scene or leave a door shut for good. `safe_to_change` says what we know about it. The flag of an event mostly comes on when the event ends, often only when Henry leaves the room. "(no event has this key)" means that the game has a rule for the flag, but no event that uses the rule.
-- **Sounds:** a number stands for one to six clips of `sound.pac`, or for a stream in `bgm.sh4`, `se.sh4` and others. `seconds` is the length at the speed at which the game plays it.
+- **Sounds:** a number stands for one to six clips of `sound.pac` (counted from 0), or for a stream in `bgm.sh4`, `se.sh4` and others. The cheat table plays 489 of the 496 numbers and switches 571 of the 678 flags: the rest cannot be played by themselves, or have no known use. `seconds` is the length at the speed at which the game plays it.
 - **Animations:** `clip` is the number inside the file, counted from 0. One second has 30 frames. `moves` is how far the clip itself carries the body, seen from the model (forward, side, up). Weapon names are mostly Henry's; Eileen's weapons share his clips on the enemies. "No use found" means that we found nothing that plays it.
 
 ## Addresses: in the file and in memory

@@ -58,7 +58,7 @@ The code names a file or an entry by a resource id `0xF0EEFkkk`: `kkk` = number 
 
 ## Which file holds what
 
-`##` = the letters of a world: `rl` Room 302, `sb` Subway, `fr` Forest, `mz` Water Prison, `bd` Building, `ie`, `cm` probably the two Apartment Worlds, `hs` Hospital, `ls` final boss, `gt` probably the passages behind the holes, `st` probably the spiral staircase.
+`##` = the letters of a world: `rl` Room 302, `sb` Subway, `fr` Forest, `mz` Water Prison, `bd` Building, `ie`, `cm` Apartment (first and second visit), `hs` Hospital, `ls` final boss, `gt` probably the passages behind the holes, `st` probably the spiral staircase.
 
 | Files | Contents |
 |---|---|

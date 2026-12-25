@@ -7,6 +7,7 @@ A table for [Cheat Engine](https://www.cheatengine.org) 7.7. It needs no add-ons
 1. Open `Silent Hill 4.CT` in Cheat Engine. If it asks to run the Lua script, click Yes.
 2. Start the game, before or after. The table finds it by itself; the first line says when it is ready.
 3. Tick a box, or double-click a number and type a new one. Click a line once: the second line explains it.
+4. A line whose name ends in "..." opens a window: tick its box. In the group "Picture and sound", **"Sounds..."** lists every sound; pick one and press "Play" or "Stop". In the group "Story", **"Story flags..."** lists what has happened in the story; pick a line, read what it does and press "Switch on or off". It reaches your save only when you save in the game.
 
 Only the GOG version is supported. With any other version the table says so and changes nothing.
 

@@ -8,6 +8,7 @@ How to use this repository to help somebody mod or study Silent Hill 4: The Room
 
 | You need | Look in |
 |---|---|
+| **The usual first questions:** Henry's health, place and pockets, the enemies in the room, the current room, how to hurt, heal, teleport, give an item, play a sound, run code once a frame | `START.md`, one page: read it first |
 | A function: what it does, who calls it, what it calls, which data it uses | `functions.csv`, one line each |
 | How a function is called: arguments, result, calling convention | `functions.csv`: `returns`, `arguments`, `call` (read the warning on `registers` below) |
 | What lies at an offset inside Henry's, an enemy's or any other block of the game | `structures.csv`, one line per field; `data.csv` says in `type` which structure stands at an address (`gPlayer` is `Player[2]`) |
@@ -16,7 +17,7 @@ How to use this repository to help somebody mod or study Silent Hill 4: The Room
 | How a hook is placed and how the game's own functions are called from a mod, in code that runs | `cheat-table/Silent Hill 4.CT`: its Lua and assembler run in the game (see below) |
 | An item, weapon or memo: number, damage, where it lies | `items.csv`, one line each |
 | An enemy or ghost: number, hit points, speed, damage, where it stands | `enemies.csv`, one line for each type and look |
-| The number of a room | `rooms.csv`: `world` and `room` together |
+| The number of a room | `rooms.csv`: `world` and `room` together. `stage` in the functions and data is the same number as `world` |
 | A door: what it joins, what it asks for | `doors.csv`: `world` and `door` together; ways without a door have an empty `door` |
 | A story flag: what it means, who sets it and asks for it | `flags.csv`, one line for each flag in use |
 | A sound: when it plays, its clip, its length | `sounds.csv`, one line for each number |
@@ -44,11 +45,11 @@ To find what holds an address: the row with `address <= x < address + size`.
 - `call`: `cdecl` (arguments on the stack, last one first, the caller removes them; result in eax, a `float` or `double` in st(0)), `stdcall` (the function removes them), `thiscall (Name@ecx)` (the object in ecx, the rest on the stack, the function removes them), `fastcall`, or **`registers`**: the original compiler gave this internal function a convention of its own. Each argument marked `@eax`, `@esi` and so on goes in that register, the others on the stack, last one first, and the caller removes those. A C function pointer cannot call it: write a small assembler piece, or call a `cdecl` function that uses it (`called_by`). A hook on it finds its arguments in the same places.
 - `data.csv`: the same first columns, `type`, `effect_of_a_change`, `used_by`, `at_start` (`read only`, `value from the file`, or `zero, filled by the game`).
 - `items.csv`: `number` (hexadecimal) and `decimal`, `name`, `kind`, `pieces` in one pickup, `damage`, `damage_kind`, `attack_ids` (rows of the attack table), `wears_out`, `found_in`, `story_flag` (memos: the flag that is set when Henry has it), `notes`.
-- `enemies.csv`: `type`, `look` (some types have several, with numbers of their own), `name`, `name_from` (`game`, `players`, `ours`), `ghost`, `hit_points`, `speed`, `fast_speed`, `damage`, `weak_to`, `placed_in`, `stat_row` (address of the row for easy; normal is 0x28 bytes on, hard 0x50), `update_function`, `notes`. An empty number means that the code of this enemy does not read it: an empty `damage` means that it strikes by an attack id. `weak_to` only knows the table of rates; an enemy's own code may change damage too.
+- `enemies.csv`: `type`, `look` (some types have several, with numbers of their own), `name`, `name_from` (`game`, `players`, `ours`), `ghost`, `hit_points`, `speed`, `fast_speed`, `damage`, `weak_to`, `placed_in`, `stat_row` (address of the row for easy; normal is 0x28 bytes on, hard 0x50; in the exe file: address - 0x401A00; the fields are `EnemyStat` in `structures.csv`), `update_function`, `notes`. An empty number means that the code of this enemy does not read it: an empty `damage` means that it strikes by an attack id. `weak_to` only knows the table of rates; an enemy's own code may change damage too.
 - `rooms.csv`: `world`, `world_name`, `room`, `name`.
 - `doors.csv`: `world`, `door` (its number in that world), `room_a` / `room_b` with names, `opens` (a sentence), `lock` (its kind), `needs_item`, `story_flags`, `check_function` (a function that has a say in it), `lock_row` (address of its row in the lock tables: door, kind, six numbers), `place_a` / `place_b` (x, y, z in each room), `notes`, `basis`. `lock` = `event`: a way that is no door.
 - `flags.csv`: `flag` (hexadecimal) and `decimal`, `address` and `bit`, `name`, `meaning` (when it is on), `set_by`, `cleared_by`, `tested_by` (functions), `in_tables` (tables and room scripts that name it), `rooms`, `safe_to_change`, `basis`. The event keys are 12-bit numbers of the events; `0x8C4 needs it off` means that this event only starts while the flag is off. `EventKeyCondCheck` and `EventKeyApplyEffect` do that for nearly all flags, when an event ends. `(no event has this key)`: the rule stands in the table, but no event uses it.
-- `sounds.csv`: `sound` and `decimal`, `name`, `kind`, `when`, `played_by`, `clips`, `seconds`, `volume` (0 to 127), `rate_hz`, `group`, `basis`.
+- `sounds.csv`: `sound` and `decimal`, `name`, `kind`, `when`, `played_by`, `clips` (numbers in the file named there, counted from 0), `seconds`, `volume` (0 to 127), `rate_hz`, `group`, `basis`.
 - `animations.csv`: `bank` (the file in `data`), `who`, `clip`, `name`, `when`, `used_by`, `frames` (30 in a second), `seconds`, `loops`, `moves` (how far the clip itself carries the body), `basis`.
 - `basis`: `code` = read in the code or a table, `likely` = a conclusion, `unknown` = in use or in the files, purpose not known. Do not state a `likely` or `unknown` line as a fact.
 - Numbers `a / b / c` are easy / normal / hard, or one for all three. The damage of a weapon is instead normal / charged blow, of Eileen's weapons first / second attack / on an enemy that is down. `found_in` and `placed_in` read `World: rooms; World, second visit: rooms`; the second visit names only rooms that the first does not. They come from the game's room lists and scripts; `(by an event)` and `(we found no place)` are gaps in our knowledge, not proof that the thing is nowhere.
@@ -58,6 +59,7 @@ To find what holds an address: the row with `address <= x < address + size`.
 
 `Silent Hill 4.CT` is text. Useful places to search for in it:
 
+- `patches = {{`: what most simple cheats change, as address, bytes before, bytes after. They stand in one line of 500,000 letters that begins with `local T, LIST, BY`: take only the letters around a word, for example `grep -o '.\{40\}no_damage.\{120\}'`.
 - `M.A = {`: addresses of the game's state, Henry's position, the list of enemies.
 - `original = {`: the original bytes of a place that is changed, beside its address (`site`) and what goes there.
 - `0x4F0CD3`: how it gets a turn in the game's own thread once a frame. Call the game's functions from there, never from a thread of your own.

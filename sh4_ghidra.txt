@@ -8742,10 +8742,10 @@ sTwinAttackCooldown 00617CC4 l
 sTwinStates 00617CD8 l
 sWheelRadius 00617D30 l
 sWheelStateFuncs 00617D40 l
-rooms 00617D60 l
-rooms_617E30 00617E30 l
-rooms_617E70 00617E70 l
-rooms_617F50 00617F50 l
+sWheelPathsStage5 00617D60 l
+sWheelPathsUnused 00617E30 l
+sWheelPathsStage7 00617E70 l
+sWheelPathsStage2And12 00617F50 l
 sEventRecordItem1 00618004 l
 sEventRecordItem2 00618030 l
 sEventRecordItem3 0061805C l
@@ -11333,8 +11333,8 @@ sMapDoorMarksToSet 006542A8 l
 sMapDoorMarksToGet 006542DC l
 sMapStageUpdateFuncs 00654310 l
 sMapShuffleRoomRects 00654344 l
-sMapExtraPics 00654360 l
-sMapExtraPics_654390 00654390 l
+sMapMarkerCorners 00654360 l
+sMapExtraPics 00654390 l
 sMapPrisonCellPos 006543D0 l
 sMapPrisonHolePos 006543F0 l
 sMapDoorFrameUv 00654410 l
@@ -12628,7 +12628,7 @@ gHauntDbgCursor 010A54C0 l
 gHauntDbgItem 010A54C4 l
 gHauntDbgFrame 010A54C8 l
 sHauntDebugDraw 010A54CC l
-ring 010A54D0 l
+gHauntRemnants 010A54D0 l
 gHauntCleared 010A5620 l
 gHauntEnabled 010A5624 l
 sCrackLastPos 010A5630 l

@@ -2,19 +2,19 @@
 
 **What it is:** each room of the game is one container file in `data\` (container and texture banks: see `textures.md`). The first two letters say which world it belongs to. Every world also has a file `<letters>gb.bin` with textures that all its rooms share.
 
-| Stage | Files | World | Table of rooms |
+| Stage (the `world` of `rooms.csv`) | Files | World | Table of rooms |
 |---|---|---|---|
 | 1 | `rl00a` to `rl06b` ... | Room 302; the last letter is the state of the room | 0x62E0B8 |
 | 2 | `sb01` to `sb25` | Subway | 0x62E420 |
 | 3 | `fr01` to `fr23` | Forest | 0x62E6F8 |
 | 4 | `mz01` to `mz43` | Water Prison | 0x62E998 |
 | 5 | `bd01` to `bd28` | Building | 0x62EE68 |
-| 6 | `ie01` to `ie24` | probably the Apartment World | 0x62F198 |
+| 6 | `ie01` to `ie24` | Apartment | 0x62F198 |
 | 7 | `hs01` to `hs34` | Hospital | 0x62F458 |
-| 8 | `cm01` to `cm25` (no `cm22`) | probably the later version of the Apartment World | 0x62F830 |
+| 8 | `cm01` to `cm25` (no `cm22`) | Apartment, second visit | 0x62F830 |
 | 9 | `ls01`, `ls02` | the final boss (room 2) | 0x62FB08 |
-| 10 | `gt01` to `gt12` | probably the passages behind the holes | 0x62FB60 |
-| 11 | `st01` to `st07` | probably the spiral staircase | 0x62FCD0 |
+| 10 | `gt01` to `gt12` | the passages behind the holes | 0x62FB60 |
+| 11 | `st01` to `st07` | the spiral stairs | 0x62FCD0 |
 
 ## Which entry is what
 

@@ -50220,19 +50220,19 @@
       <Address>00617D40</Address>
     </SymbolEntry>
     <SymbolEntry>
-      <Name>rooms</Name>
+      <Name>sWheelPathsStage5</Name>
       <Address>00617D60</Address>
     </SymbolEntry>
     <SymbolEntry>
-      <Name>rooms_617E30</Name>
+      <Name>sWheelPathsUnused</Name>
       <Address>00617E30</Address>
     </SymbolEntry>
     <SymbolEntry>
-      <Name>rooms_617E70</Name>
+      <Name>sWheelPathsStage7</Name>
       <Address>00617E70</Address>
     </SymbolEntry>
     <SymbolEntry>
-      <Name>rooms_617F50</Name>
+      <Name>sWheelPathsStage2And12</Name>
       <Address>00617F50</Address>
     </SymbolEntry>
     <SymbolEntry>
@@ -60584,11 +60584,11 @@
       <Address>00654344</Address>
     </SymbolEntry>
     <SymbolEntry>
-      <Name>sMapExtraPics</Name>
+      <Name>sMapMarkerCorners</Name>
       <Address>00654360</Address>
     </SymbolEntry>
     <SymbolEntry>
-      <Name>sMapExtraPics_654390</Name>
+      <Name>sMapExtraPics</Name>
       <Address>00654390</Address>
     </SymbolEntry>
     <SymbolEntry>
@@ -65764,7 +65764,7 @@
       <Address>010A54CC</Address>
     </SymbolEntry>
     <SymbolEntry>
-      <Name>ring</Name>
+      <Name>gHauntRemnants</Name>
       <Address>010A54D0</Address>
     </SymbolEntry>
     <SymbolEntry>

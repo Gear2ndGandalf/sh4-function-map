@@ -52468,25 +52468,25 @@
    "module": "silent hill 4.exe",
    "address": "0x217D60",
    "manual": true,
-   "text": "rooms"
+   "text": "sWheelPathsStage5"
   },
   {
    "module": "silent hill 4.exe",
    "address": "0x217E30",
    "manual": true,
-   "text": "rooms_617E30"
+   "text": "sWheelPathsUnused"
   },
   {
    "module": "silent hill 4.exe",
    "address": "0x217E70",
    "manual": true,
-   "text": "rooms_617E70"
+   "text": "sWheelPathsStage7"
   },
   {
    "module": "silent hill 4.exe",
    "address": "0x217F50",
    "manual": true,
-   "text": "rooms_617F50"
+   "text": "sWheelPathsStage2And12"
   },
   {
    "module": "silent hill 4.exe",
@@ -68014,13 +68014,13 @@
    "module": "silent hill 4.exe",
    "address": "0x254360",
    "manual": true,
-   "text": "sMapExtraPics"
+   "text": "sMapMarkerCorners"
   },
   {
    "module": "silent hill 4.exe",
    "address": "0x254390",
    "manual": true,
-   "text": "sMapExtraPics_654390"
+   "text": "sMapExtraPics"
   },
   {
    "module": "silent hill 4.exe",
@@ -75784,7 +75784,7 @@
    "module": "silent hill 4.exe",
    "address": "0xCA54D0",
    "manual": true,
-   "text": "ring"
+   "text": "gHauntRemnants"
   },
   {
    "module": "silent hill 4.exe",
@@ -85698,7 +85698,7 @@
    "module": "silent hill 4.exe",
    "address": "0x3E930",
    "manual": true,
-   "text": "Curse tier from the shown curse: 0 below 0.25, 1 from 0.25, 2 from 0.5, 3 from 0.7."
+   "text": "How far Eileen is possessed, as she looks: curse tier from the shown curse: 0 below 0.25, 1 from 0.25, 2 from 0.5, 3 from 0.7."
   },
   {
    "module": "silent hill 4.exe",
@@ -87048,7 +87048,7 @@
    "module": "silent hill 4.exe",
    "address": "0x4C6A0",
    "manual": true,
-   "text": "1 when bit 0 or 1 of talk byte 19 of her record is set. The conditions of two endings use it."
+   "text": "1 when Eileen has reached Walter in the final fight (bit 0 or 1 of talk byte 19 of her record). The conditions of two endings use it."
   },
   {
    "module": "silent hill 4.exe",
@@ -99642,19 +99642,19 @@
    "module": "silent hill 4.exe",
    "address": "0xCEDD0",
    "manual": true,
-   "text": "Condition of ending 1: Eileen's arrived mark is not set and at least 80 percent of the hauntings are cleared."
+   "text": "Condition of ending 1, Escape: Eileen's arrived mark is not set and at least 80 percent of the hauntings are cleared."
   },
   {
    "module": "silent hill 4.exe",
    "address": "0xCEDF0",
    "manual": true,
-   "text": "Condition of ending 2: Eileen's arrived mark is not set. The table asks it after ending 1, so the hauntings are not cleared."
+   "text": "Condition of ending 2, Mother: Eileen's arrived mark is not set. The table asks it after ending 1, so the hauntings are not cleared."
   },
   {
    "module": "silent hill 4.exe",
    "address": "0xCEE00",
    "manual": true,
-   "text": "Condition of ending 3: at least 80 percent of the hauntings are cleared; the table asks it only when Eileen's arrived mark is set. Probably the ending \"Eileen's Death\"."
+   "text": "Condition of ending 3, probably Eileen's Death: at least 80 percent of the hauntings are cleared; the table asks it only when Eileen's arrived mark is set."
   },
   {
    "module": "silent hill 4.exe",
@@ -99666,7 +99666,7 @@
    "module": "silent hill 4.exe",
    "address": "0xCEEE0",
    "manual": true,
-   "text": "Chooses the ending: clears the ending flags and sets that of the first row whose condition holds. Row 4 always holds, so ending 5 is never chosen here."
+   "text": "Chooses the ending after the final fight: clears the ending flags and sets that of the first row of sEndingRows whose condition holds: 1 Escape, 2 Mother, 3 Eileen's Death, 4 21 Sacraments. Row 4 always holds, so ending 5 is never..."
   },
   {
    "module": "silent hill 4.exe",
@@ -99678,7 +99678,7 @@
    "module": "silent hill 4.exe",
    "address": "0xCEF60",
    "manual": true,
-   "text": "The number of the chosen ending, 1 to 5; 4 when none was chosen."
+   "text": "The number of the chosen ending: 1 Escape, 2 Mother, 3 Eileen's Death, 4 21 Sacraments, 5 the unused one; 4 when none was chosen."
   },
   {
    "module": "silent hill 4.exe",
@@ -107304,7 +107304,7 @@
    "module": "silent hill 4.exe",
    "address": "0xF0C50",
    "manual": true,
-   "text": "One frame of a room: starts the fade in on the first one, takes the checkpoint if one is armed and story flag 0x5DD is set, runs the stage's frame function and keeps the camera's collision body at the camera."
+   "text": "One frame of a room: starts the fade in on the first one, takes the checkpoint if one is armed and story flag 0x5DD is set, runs the stage's frame function and keeps the camera's collision body at the camera. Runs once in every frame of..."
   },
   {
    "module": "silent hill 4.exe",
@@ -108372,7 +108372,7 @@
    "module": "silent hill 4.exe",
    "address": "0xF5900",
    "manual": true,
-   "text": "Puts a new item in the pockets. Returns 1 if there is no room. Memos are not stored."
+   "text": "Puts a new item in the pockets (inventory). Returns 1 if there is no room, else 0. Memos are not stored. The item belt on the screen is not renewed: HudBeltAdd does both."
   },
   {
    "module": "silent hill 4.exe",
@@ -108696,19 +108696,19 @@
    "module": "silent hill 4.exe",
    "address": "0xF7180",
    "manual": true,
-   "text": "Requests a change to a room of the current stage, arriving at door 0."
+   "text": "Teleport: requests a change to a room of the current world (stage), arriving at door 0. Writes nextRoom and nextDoor of gGame and holds the player still."
   },
   {
    "module": "silent hill 4.exe",
    "address": "0xF7220",
    "manual": true,
-   "text": "Requests a change to a room of the current stage, arriving at a given door."
+   "text": "Teleport: requests a change to a room of the current world (stage), arriving at a given door. Writes nextRoom and nextDoor of gGame and holds the player still."
   },
   {
    "module": "silent hill 4.exe",
    "address": "0xF72B0",
    "manual": true,
-   "text": "Requests a change to a room of another stage."
+   "text": "Teleport: requests a change to a room of another world. stage is the world of rooms.csv, room the number in that world; he arrives at door 0. It writes nextStage, the rest is RoomChangeRequest."
   },
   {
    "module": "silent hill 4.exe",
@@ -108774,13 +108774,13 @@
    "module": "silent hill 4.exe",
    "address": "0xF7620",
    "manual": true,
-   "text": "Sets the difficulty; anything outside 1..3 becomes 2."
+   "text": "Sets the difficulty: 1 easy, 2 normal, 3 hard; anything else becomes 2."
   },
   {
    "module": "silent hill 4.exe",
    "address": "0xF7640",
    "manual": true,
-   "text": "The difficulty, 1 to 3."
+   "text": "The difficulty: 1 easy, 2 normal, 3 hard."
   },
   {
    "module": "silent hill 4.exe",
@@ -113190,7 +113190,7 @@
    "module": "silent hill 4.exe",
    "address": "0x116D20",
    "manual": true,
-   "text": "Puts a new item in the pockets and starts state 1 for it. A memo (0x88 .. 0xBB) only sets its story flag."
+   "text": "Gives Henry an item: puts it in the pockets and shows it on the belt. Does nothing when the pockets are full (ask ItemPocketIsFull first). A memo (0x88 .. 0xBB) only sets its story flag."
   },
   {
    "module": "silent hill 4.exe",
@@ -115872,7 +115872,7 @@
    "module": "silent hill 4.exe",
    "address": "0x12D0B0",
    "manual": true,
-   "text": "Takes health from a character. Returns 1 when it died."
+   "text": "Hurts Henry or Eileen: takes health (hit points) from a character without a reaction or a sound. player 0 = Henry, 1 = Eileen. The amount is changed by chance (0.9 to 1.1 times) and divided by the character's defence; nothing happens..."
   },
   {
    "module": "silent hill 4.exe",
@@ -116532,7 +116532,7 @@
    "module": "silent hill 4.exe",
    "address": "0x134590",
    "manual": true,
-   "text": "Walk target of a character for this frame: turns the wanted yaw by the input, then steps along it by the forward input (13 units per 1/30 s at full input, up to twice that when running; the input already carries the frame time). Gives..."
+   "text": "Henry's walk and run speed is made here: the point he wants to reach in this frame, 13 units per 1/30 s at full input and up to twice that when running. The instruction at 0x5345DA multiplies by the constant 13.0. First turns the wanted..."
   },
   {
    "module": "silent hill 4.exe",
@@ -116880,7 +116880,7 @@
    "module": "silent hill 4.exe",
    "address": "0x139920",
    "manual": true,
-   "text": "Adds up the auras of this frame at Henry's position and returns their strength there times the frame time; his update makes damage of it every 5 seconds. Outside stages 1 and 10 an aura counts half through a wall, and not at all more..."
+   "text": "Works out how much the hauntings and ghosts near Henry hurt him: adds up the auras of this frame at his position and returns their strength there times the frame time; PlayerFrameUpdate makes damage of it every 5 seconds, at most 50...."
   },
   {
    "module": "silent hill 4.exe",
@@ -123564,7 +123564,7 @@
    "module": "silent hill 4.exe",
    "address": "0x16C9B0",
    "manual": true,
-   "text": "Starts a sound effect; returns its handle. -1 when the sound system is off, the id is 0 or no trigger control is free; 0 when the sound manager did not start it. The pan is an angle in radians, 0 = middle, positive = right. Sound 0xC614..."
+   "text": "Plays a sound effect by its number (sounds.csv), without a place in the world; returns its handle. -1 when the sound system is off, the id is 0 or no trigger control is free; 0 when the sound manager did not start it. The pan is an..."
   },
   {
    "module": "silent hill 4.exe",
@@ -123576,7 +123576,7 @@
    "module": "silent hill 4.exe",
    "address": "0x16CC40",
    "manual": true,
-   "text": "Starts a sound effect in the middle, with the sound effect volume alone, the master volume left out; returns its handle, or -1 or 0 like the 2D call. Used for door sounds and some menu and event sounds."
+   "text": "Plays a sound effect by its number (sounds.csv) in the middle, with the sound effect volume alone, the master volume left out; returns its handle, or -1 or 0 like the 2D call. The simplest way to start a sound. Used for door sounds and..."
   },
   {
    "module": "silent hill 4.exe",

@@ -464,7 +464,7 @@ address,file_offset,type,name,system,effect_of_a_change
 00653CFC,2516FC,float[3],sHudMedallionLayerMax,hud,"condition at which each of the three medallion pictures starts to fade; must differ from the value of the same index at 0x5C03D4, the difference is a divisor"
 00653D14,251714,float,sHudBeltFadeMax,hud,"opacity of the belt and its cursor in play while they are not fading; the setters limit it to 0 to 1. The chest screen and the item description opened from play set the opacity to 1 every frame, so a lower value can be without effect there"
 00653D18,251718,int[12][2],sHudBeltBrokenPairs,hud,held weapon and its broken form: the slot with the broken item keeps the marker while the first is the held weapon; the loop reads exactly 12 pairs
-00654360,251D60,Vec4[3],sMapExtraPics,menu,"corners (x, y, z, 1) of the position marker around its middle, in canvas pixels: larger values give a larger marker for both Henry and Eileen"
+00654360,251D60,Vec4[3],sMapMarkerCorners,menu,"corners (x, y, z, 1) of the position marker around its middle, in canvas pixels: larger values give a larger marker for both Henry and Eileen"
 00654390,251D90,MapPic[2][2],sMapExtraPics,menu,"position, size and texture rectangle of the two extra pictures of sheet 2 (row 0 with story flag 0x150 clear, row 1 with it set); they are only drawn once story flag 0x153 is set"
 006543D0,251DD0,uint16[8][2],sMapPrisonCellPos,menu,"x, y of the cell symbols of a tower floor, by place; the symbol is 24 x 24"
 006543F0,251DF0,uint16[8][2],sMapPrisonHolePos,menu,"x, y of the hole symbols of a tower floor, by place; the symbol is 16 x 16"
