@@ -9,9 +9,11 @@ How to use this repository to help somebody mod or study Silent Hill 4: The Room
 | You need | Look in |
 |---|---|
 | A function: what it does, who calls it, what it calls, which data it uses | `functions.csv`, one line each |
+| How a function is called: arguments, result, calling convention | `functions.csv`: `returns`, `arguments`, `call` (read the warning on `registers` below) |
+| What lies at an offset inside Henry's, an enemy's or any other block of the game | `structures.csv`, one line per field; `data.csv` says in `type` which structure stands at an address (`gPlayer` is `Player[2]`) |
 | A variable, a table or a constant | `data.csv`, one line each; `used_by` leads back to the functions |
 | A number that can be changed, with its limits | `values.csv` |
-| How a hook is placed, which offsets inside Henry's or an enemy's data are used, how the game's own functions are called | `cheat-table/Silent Hill 4.CT`: its Lua and assembler run in the game (see below) |
+| How a hook is placed and how the game's own functions are called from a mod, in code that runs | `cheat-table/Silent Hill 4.CT`: its Lua and assembler run in the game (see below) |
 | The number of an item, or the names of enemies | `cheat-table/languages/en.txt`: `item.09` is item 0x09 (hexadecimal) |
 | A file of the game (models, maps, animations, sound, messages, saves) | `formats/*.md` |
 | A known fault of the original game | `bugs.csv` |
@@ -23,13 +25,19 @@ Do not print these whole, they have up to 4 MB: `index.html` (the web page; it h
     f = F['PlayerDamage']; print(f['address'], f['size'], f['description'], '| called by', f['called_by'][:300])
     print([n for n, r in F.items() if 'damage' in (n + r['description']).lower()][:40])
 
+    T = list(csv.DictReader(open('structures.csv', encoding='utf-8')))
+    for t in T:
+        if t['structure'] == 'Player': print(t['offset'], t['type'], t['name'], '|', t['meaning'])
+
 To find what holds an address: the row with `address <= x < address + size`.
 
 ## The columns
 
-- `functions.csv`: `address` in memory (hexadecimal, as in Cheat Engine), `file_offset`, `size` in bytes, `name`, `system` (part of the game), `name_is` (`shown` by the code, or `probable`), `description`, `called_by`, `calls`, `address_taken_by` (handed on as a callback), `listed_in` (tables that hold its address), `uses_data`, `previous`, `next`, `same_code_as` (one address, several names: a hook hits all of them), `note`. Lists are names with spaces between.
+- `structures.csv`: `structure`, `structure_size` in bytes, `system`, `offset` (hexadecimal, from the start of the structure), `type`, `name`, `size` in bytes, `meaning`. A line without a name is a part nobody has worked out: do not build on it. In a union the fields share their offsets. A type that ends in `*` is a pointer of 4 bytes; look up the structure it names.
+- `functions.csv`: `address` in memory (hexadecimal, as in Cheat Engine), `file_offset`, `size` in bytes, `name`, `system` (part of the game), `name_is` (`shown` by the code, or `probable`), `description`, `returns`, `arguments` (types and names in order; `none`; `...` for any number), `call`, `called_by`, `calls`, `address_taken_by` (handed on as a callback), `listed_in` (tables that hold its address), `uses_data`, `previous`, `next`, `same_code_as` (one address, several names: a hook hits all of them), `note`. Lists are names with spaces between.
+- `call`: `cdecl` (arguments on the stack, last one first, the caller removes them; result in eax, a `float` or `double` in st(0)), `stdcall` (the function removes them), `thiscall (Name@ecx)` (the object in ecx, the rest on the stack, the function removes them), `fastcall`, or **`registers`**: the original compiler gave this internal function a convention of its own. Each argument marked `@eax`, `@esi` and so on goes in that register, the others on the stack, last one first, and the caller removes those. A C function pointer cannot call it: write a small assembler piece, or call a `cdecl` function that uses it (`called_by`). A hook on it finds its arguments in the same places.
 - `data.csv`: the same first columns, `type`, `effect_of_a_change`, `used_by`, `at_start` (`read only`, `value from the file`, or `zero, filled by the game`).
-- `sh4_map.json`: `f` functions, `d` data, `x` names of library functions, `b` bugs, `p` format pages. Short keys: `a` address, `o` file offset, `s` size, `n` name, `m` system, `g` how sure the name is, `d` description, `cb` called by, `c` calls, `tk` address taken by, `tb` listed in, `u` uses data, `ub` used by, `p` / `q` previous / next, `also` same code as, `nt` note, `t` type, `e` effect of a change, `st` at the start. Here the lists are addresses.
+- `sh4_map.json`: `f` functions, `d` data, `s` structures, `x` names of library functions, `b` bugs, `p` format pages. Short keys: `a` address, `o` file offset, `s` size, `n` name, `m` system, `g` how sure the name is, `d` description, `cb` called by, `c` calls, `tk` address taken by, `tb` listed in, `u` uses data, `ub` used by, `p` / `q` previous / next, `also` same code as, `nt` note, `t` type, `e` effect of a change, `st` at the start, `r` returns, `ar` arguments, `cv` call, `oa` other arguments under the other names, `y` the structure of a data entry. In `s`: `f` the fields as `[offset, type, name, size, meaning]`, `ub` functions that take it, `dt` data of this kind, `po` structures it is part of or that point to it. Here the lists are addresses.
 
 ## The cheat table as an example
 
@@ -43,7 +51,7 @@ To find what holds an address: the row with `address <= x < address + size`.
 ## What is not in here
 
 - No source code and no function bodies.
-- No list of arguments, types or calling conventions, and no tables of the fields inside the game's structures. Work them out from the disassembly of the person's own exe (load `sh4_ghidra.txt`, then the names are there), or from the cheat table. Say that you worked it out, and check it in the running game.
+- Types, offsets and arguments come from a compiler's record and were compared with the exe, but the names and meanings are ours, worked out by reading. Lines without a name in `structures.csv` are not known.
 - Most descriptions come from reading the code, not from trying it. README says what was tried.
 
 ## Before you give somebody a patch
