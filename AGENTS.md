@@ -13,7 +13,8 @@ How to use this repository to help somebody mod or study Silent Hill 4: The Room
 | How a function is called: arguments, result, calling convention | `functions.csv`: `returns`, `arguments`, `call` (read the warning on `registers` below) |
 | What lies at an offset inside Henry's, an enemy's or any other block of the game | `structures.csv`, one line per field; `data.csv` says in `type` which structure stands at an address (`gPlayer` is `Player[2]`) |
 | A variable, a table or a constant | `data.csv`, one line each; `used_by` leads back to the functions |
-| A number that can be changed, with its limits | `values.csv` |
+| A number that can be changed, what it is now, its limits | `values.csv` |
+| A cheat as bytes to write (no damage, endless ammunition, walk through walls, no fog, choose the ending ...) | `patches.csv` |
 | How a hook is placed and how the game's own functions are called from a mod, in code that runs | `cheat-table/Silent Hill 4.CT`: its Lua and assembler run in the game (see below) |
 | An item, weapon or memo: number, damage, where it lies | `items.csv`, one line each |
 | An enemy or ghost: number, hit points, speed, damage, where it stands | `enemies.csv`, one line for each type and look |
@@ -44,6 +45,8 @@ To find what holds an address: the row with `address <= x < address + size`.
 - `functions.csv`: `address` in memory (hexadecimal, as in Cheat Engine), `file_offset`, `size` in bytes, `name`, `system` (part of the game), `name_is` (`shown` by the code, or `probable`), `description`, `returns`, `arguments` (types and names in order; `none`; `...` for any number), `call`, `called_by`, `calls`, `address_taken_by` (handed on as a callback), `listed_in` (tables that hold its address), `uses_data`, `previous`, `next`, `same_code_as` (one address, several names: a hook hits all of them), `note`. Lists are names with spaces between.
 - `call`: `cdecl` (arguments on the stack, last one first, the caller removes them; result in eax, a `float` or `double` in st(0)), `stdcall` (the function removes them), `thiscall (Name@ecx)` (the object in ecx, the rest on the stack, the function removes them), `fastcall`, or **`registers`**: the original compiler gave this internal function a convention of its own. Each argument marked `@eax`, `@esi` and so on goes in that register, the others on the stack, last one first, and the caller removes those. A C function pointer cannot call it: write a small assembler piece, or call a `cdecl` function that uses it (`called_by`). A hook on it finds its arguments in the same places.
 - `data.csv`: the same first columns, `type`, `effect_of_a_change`, `used_by`, `at_start` (`read only`, `value from the file`, or `zero, filled by the game`).
+- `values.csv`: `address`, `file_offset`, `type`, `name`, `system`, `value_in_the_exe`, `effect_of_a_change`. `value_in_the_exe` is what the exe file holds: numbers divided by commas, rows of a table by ` | `. A structure stands as its numbers in the order of `structures.csv`; flags that share one word are one number with `0x`; empty filler is left out. "(170 numbers)" means that the table is too long to write out: read it at `file_offset`. "unknown" stands before bytes whose meaning we do not know, "... (252 more bytes)" where only the beginning has a known shape. While the game runs, a value that is not read only can differ.
+- `patches.csv`: `cheat`, `choice`, `address`, `file_offset`, `function`, `bytes_before`, `bytes_after`, `when` (`while on`, or `once, in memory`: a value written once, with no place in the exe), `effect`. A cheat needs all of its lines, with a `choice` all lines of that choice. Compare `bytes_before` first.
 - `items.csv`: `number` (hexadecimal) and `decimal`, `name`, `kind`, `pieces` in one pickup, `damage`, `damage_kind`, `attack_ids` (rows of the attack table), `wears_out`, `found_in`, `story_flag` (memos: the flag that is set when Henry has it), `notes`.
 - `enemies.csv`: `type`, `look` (some types have several, with numbers of their own), `name`, `name_from` (`game`, `players`, `ours`), `ghost`, `hit_points`, `speed`, `fast_speed`, `damage`, `weak_to`, `placed_in`, `stat_row` (address of the row for easy; normal is 0x28 bytes on, hard 0x50; in the exe file: address - 0x401A00; the fields are `EnemyStat` in `structures.csv`), `update_function`, `notes`. An empty number means that the code of this enemy does not read it: an empty `damage` means that it strikes by an attack id. `weak_to` only knows the table of rates; an enemy's own code may change damage too.
 - `rooms.csv`: `world`, `world_name`, `room`, `name`.
@@ -59,7 +62,7 @@ To find what holds an address: the row with `address <= x < address + size`.
 
 `Silent Hill 4.CT` is text. Useful places to search for in it:
 
-- The word `patches`, an equals sign and two opening braces: what most simple cheats change, as address, bytes before, bytes after. They stand in one line of 500,000 letters that begins with `local T, LIST, BY`: take only the letters around a word, for example `grep -o '.\{40\}no_damage.\{120\}'`.
+- Simple cheats that only change bytes: do not dig in the table, they stand in `patches.csv`. The rest stands in one line of 500,000 letters that begins with `local T, LIST, BY`: take only the letters around a word, for example `grep -o '.\{40\}move_speed.\{120\}'`.
 - `M.A = {`: addresses of the game's state, Henry's position, the list of enemies.
 - `original = {`: the original bytes of a place that is changed, beside its address (`site`) and what goes there.
 - `0x4F0CD3`: how it gets a turn in the game's own thread once a frame. Call the game's functions from there, never from a thread of your own.
@@ -67,7 +70,7 @@ To find what holds an address: the row with `address <= x < address + size`.
 
 ## What is not in here
 
-- No source code and no function bodies.
+- No source code and no function bodies. The only bytes of the game's code are the short ones in `patches.csv`.
 - Types, offsets and arguments come from a compiler's record and were compared with the exe, but the names and meanings are ours, worked out by reading. Lines without a name in `structures.csv` are not known.
 - Most descriptions come from reading the code, not from trying it. README says what was tried.
 

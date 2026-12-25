@@ -65,6 +65,8 @@ Call from the game's own thread only (see the next part). All of these are `cdec
 
 A change of room by memory alone is what these functions do inside: they write the next world to `0xFD5AA0`, the next room to `0xFD5AA4` and the door to `0xFD5AA8`, and hold Henry still. We have only tried it with the functions.
 
+**Ready-made changes.** `patches.csv` has 28 cheats as bytes before and after: no damage, endless ammunition, weapons that never break, walk through walls, no fog, choose the ending and others. `values.csv` has some 600 numbers that can be changed, with what stands there now.
+
 ## My code once in every frame
 
 `0x4F0CD3`, inside `RoomFrameUpdate`, is a call (5 bytes) of `GameExitCheck` (`0x4F06D0`, no arguments). Lead that call to your function and call `GameExitCheck` from there. It runs once in every frame of play: not in the title, while loading, in a cutscene or in a pause. The cheat table uses the same place, so the two do not go together.

@@ -1,0 +1,53 @@
+cheat,choice,address,file_offset,function,bytes_before,bytes_after,when,effect
+No damage,,0052D0D8,12C2D8,PlayerDamage,75 43,EB 43,while on,Nothing hurts Henry.
+Room 302 does not hurt,,005391EB,1383EB,PlayerFrameUpdate,E8 C0 3E FF FF,33 C0 90 90 90,while on,Hauntings in Room 302 no longer take health. You still see and hear them.
+Instant charge attack,,00544D69,143F69,PlayerItemGetChargeRate,E8 F2 60 01 00 D8 0D 0C 7E 5B 00 D8 74 24 04,D9 E8 90 90 90 D8 0D 0C 7E 5B 00 90 90 90 90,while on,Weapons that can charge always strike with full power.
+Endless ammunition,,0053DFAA,13D1AA,PlayerGunTakeRound,E8 01 8F FD FF,90 90 90 90 90,while on,A loaded gun never gets empty. An empty one must be loaded once.
+Endless ammunition,,0053DFC6,13D1C6,PlayerGunTakeRound,E8 E5 8E FD FF,90 90 90 90 90,while on,A loaded gun never gets empty. An empty one must be loaded once.
+Endless healing items,,0053030A,12F50A,PlayerItemUse,E8 21 6B FE FF,90 90 90 90 90,while on,"Drinks, ampoules and medical kits are not used up."
+Endless Holy Candles,,005402A1,13F4A1,PlayerCandleUse,E8 0A 6C FD FF,90 90 90 90 90,while on,Placing a candle does not use it up.
+Endless Holy Candles,,0054072B,13F92B,PlayerCandleUseRoom302,E8 80 67 FD FF,90 90 90 90 90,while on,Placing a candle does not use it up.
+Weapons never break,,004F5C76,F4E76,ItemGetWear,74 2C,EB 2C,while on,"Golf clubs and bottles stay whole. ""Belt"" repairs broken ones."
+Medallion never breaks,,004F5C6B,F4E6B,ItemGetWear,DD D8,C3 90,while on,A Saint Medallion in use lasts forever.
+Endless Swords of Obedience,,00543683,142883,PlayerSwordUpdate,E8 28 38 FD FF,90 90 90 90 90,while on,Pinning a ghost does not use the sword up.
+Nobody steals,,004635C0,627C0,EnemyStealItem,81 EC 94 01 00 00,33 C0 C3 90 90 90,while on,Gum Heads no longer take things from the belt.
+Eileen takes no damage,,0043EB70,3DD70,EileenDamageHp,83 EC 08,C3 90 90,while on,She still flinches when she is hit.
+Eileen takes no damage,,0043EAD0,3DCD0,EileenSlotHpSub,55 8B EC,C3 90 90,while on,She still flinches when she is hit.
+Eileen stays uncursed,,0043FB87,3ED87,EileenHpCurseDamageUpdate,D8 46 08,D8 E0 90,while on,"Her marks fade within seconds. In the final fight she then walks slowest, which gives you more time."
+Eileen stays uncursed,,0043E790,3D990,EileenCurseComputeTarget,83 EC 08,D9 EE C3,while on,"Her marks fade within seconds. In the final fight she then walks slowest, which gives you more time."
+Eileen always follows,,00449F54,49154,EileenRoomExitUpdatePartyMode,7A 19 D8 1D 58 80 5B 00 DF E0 F6 C4 05 7A 0E,90 90 D8 1D 58 80 5B 00 DF E0 F6 C4 05 90 90,while on,She comes through the door with Henry from anywhere in the room.
+Enemies hurt each other,,0044F8AE,4EAAE,EnemyReceiveHit,01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01 01,03 03 03 03 03 03 03 03 03 03 03 03 03 03 03 03 03 03 03 03 03 03 03 03 03 03 03 03 03,while on,"Their attacks also hurt other enemies they touch, bosses too. They do not hunt each other."
+Enemies hurt each other,,0044F8D2,4EAD2,EnemyReceiveHit,01,03,while on,"Their attacks also hurt other enemies they touch, bosses too. They do not hunt each other."
+Walk through walls,,005338A0,132AA0,PlayerBodyPushOut,55,C3,while on,"Henry only. Doors and scenes he walks into still work. Untick it only while he stands in the open, or he is stuck."
+Walk through walls,,00533A41,132C41,PlayerWallFloorCollide,0F 84 27 03 00 00,E9 28 03 00 00 90,while on,"Henry only. Doors and scenes he walks into still work. Untick it only while he stands in the open, or he is stuck."
+Walk through walls,,0052E016,12D216,Room302PlayerUpdate,E8 75 4F 03 00,90 90 90 90 90,while on,"Henry only. Doors and scenes he walks into still work. Untick it only while he stands in the open, or he is stuck."
+Walk without floor,,00533D75,132F75,PlayerWallFloorCollide,8D 7C 24 24,8B F8 90 90,while on,"Use it with ""Walk through walls"". Untick it only while Henry stands over a floor."
+Skip every movie,,00521140,120340,MovieSkipAllowed,E8 0B E5 04 00 8B 0D A8 68 3D 01,B8 01 00 00 00 C3 90 90 90 90 90,while on,Ending movies can be skipped the first time too.
+Choose the ending,Escape,0044C6A0,4B8A0,EileenHasArrivedAtWalter,E8 CB 14 00 00 8A 40 13,B8 00 00 00 00 C3 90 90,while on,Set it before the final fight ends. Your save remembers this ending as seen.
+Choose the ending,Escape,00547380,146580,HauntingIsGoodEnding,E8 7B FF FF FF D8 1D 58 7D 5B 00,B8 01 00 00 00 C3 90 90 90 90 90,while on,Set it before the final fight ends. Your save remembers this ending as seen.
+Choose the ending,Mother,0044C6A0,4B8A0,EileenHasArrivedAtWalter,E8 CB 14 00 00 8A 40 13,B8 00 00 00 00 C3 90 90,while on,Set it before the final fight ends. Your save remembers this ending as seen.
+Choose the ending,Mother,00547380,146580,HauntingIsGoodEnding,E8 7B FF FF FF D8 1D 58 7D 5B 00,B8 00 00 00 00 C3 90 90 90 90 90,while on,Set it before the final fight ends. Your save remembers this ending as seen.
+Choose the ending,Eileen's Death,0044C6A0,4B8A0,EileenHasArrivedAtWalter,E8 CB 14 00 00 8A 40 13,B8 01 00 00 00 C3 90 90,while on,Set it before the final fight ends. Your save remembers this ending as seen.
+Choose the ending,Eileen's Death,00547380,146580,HauntingIsGoodEnding,E8 7B FF FF FF D8 1D 58 7D 5B 00,B8 01 00 00 00 C3 90 90 90 90 90,while on,Set it before the final fight ends. Your save remembers this ending as seen.
+Choose the ending,21 Sacraments,0044C6A0,4B8A0,EileenHasArrivedAtWalter,E8 CB 14 00 00 8A 40 13,B8 01 00 00 00 C3 90 90,while on,Set it before the final fight ends. Your save remembers this ending as seen.
+Choose the ending,21 Sacraments,00547380,146580,HauntingIsGoodEnding,E8 7B FF FF FF D8 1D 58 7D 5B 00,B8 00 00 00 00 C3 90 90 90 90 90,while on,Set it before the final fight ends. Your save remembers this ending as seen.
+No zoom while running,,00501570,100770,CameraRunZoomFov,D9 05 14 37 08 01,D9 E8 C3 90 90 90,while on,The game's camera keeps its view when Henry runs. The three views above never zoom.
+Freeze camera,,004EF7CA,EE9CA,CameraPlayFrame,E8 41 1F F3 FF,90 90 90 90 90,while on,"The picture stays where it is until you untick it, whichever camera is on."
+No film grain,,00432F60,32160,EffectNoiseDrawLevels,A1 28 A1 FC 00,E9 EB 48 13 00,while on,Also removes scratches and flicker.
+No red ghost picture,,00432D60,31F60,EffectFilterQueueAdd,55 8B EC,33 C0 C3,while on,The picture no longer turns red or coarse near ghosts. They still hurt.
+No fog,,0055E3C9,15D5C9,FogSetRange,8B 5C 24 0C A3 44 75 2E 01 8B 44 24 14 50 8B D1 52 A2 4D 75 2E 01 8B 44 24 10 53 50 89 0D 48 75 2E 01 88 1D 4C 75 2E 01 E8 5A 40 EC FF 0F B6 54 24 24,31 DB 90 90 A3 44 75 2E 01 31 C0 90 90 50 8B D1 52 A2 4D 75 2E 01 8B 44 24 10 53 50 89 0D 48 75 2E 01 88 1D 4C 75 2E 01 E8 5A 40 EC FF 31 D2 90 90 90,while on,"Dark rooms get clearer too. After unticking, the fog returns in the next room."
+No fog,,00ED83F4,,,,00 00 80 3F,"once, in memory",Goes with the lines above.
+No fog,,00ED83F8,,,,00 00 00 00,"once, in memory",Goes with the lines above.
+No fog,,013D6218,,,,00 00 80 3F,"once, in memory",Goes with the lines above.
+No fog,,013D621C,,,,00 00 00 00,"once, in memory",Goes with the lines above.
+No fog,,012E7554,,,,00 00 80 3F,"once, in memory",Goes with the lines above.
+No fog,,012E7558,,,,00 00 00 00,"once, in memory",Goes with the lines above.
+No fog,,012E754C,,,,00 00,"once, in memory",Goes with the lines above.
+No blur in cutscenes,,00566AE0,165CE0,ScreenFxDofApply,A1 1C FA 37 01,33 C0 33 D2 C3,while on,Near and far things stay sharp.
+No black bars in cutscenes,,004EFC56,EEE56,GameFrameOverlays,E8 15 4C 00 00,90 90 90 90 90,while on,You may see things the bars were meant to hide.
+Hide health and items,,004F4A20,F3C20,HudDraw,A0 30 9C 07 01,C3 90 90 90 90,while on,"The belt still works, you just do not see it."
+Game runs on in the background,,00415040,14240,WinMain,74 26,EB 26,while on,"The game no longer hides itself when you switch to another window, and it goes on. Pause first if there are enemies. Is ticked by itself; untick it and it stays off."
+Sound in the background,,004095FE,87FE,SndPack::Play2D,81 C2 C0 00 00 00,81 C2 C0 80 00 00,while on,You hear the game while another window is in front. Sounds that are already running follow after the next door. Is ticked by itself; untick it and it stays off.
+Sound in the background,,00409B02,8D02,SndPack::Play3D,05 90 00 00 00,05 90 80 00 00,while on,You hear the game while another window is in front. Sounds that are already running follow after the next door. Is ticked by itself; untick it and it stays off.
+Sound in the background,,0040A14C,934C,SndPack::PlayMusic,C7 44 24 38 C0 00 00 00,C7 44 24 38 C0 80 00 00,while on,You hear the game while another window is in front. Sounds that are already running follow after the next door. Is ticked by itself; untick it and it stays off.
+Sound in the background,,0040A723,9923,SndVoice::CreateBuffer,C7 44 24 20 C0 00 00 00,C7 44 24 20 C0 80 00 00,while on,You hear the game while another window is in front. Sounds that are already running follow after the next door. Is ticked by itself; untick it and it stays off.

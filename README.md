@@ -22,7 +22,8 @@ room, time, health, position) were followed through Room 302 and the subway worl
 | `sh4_ghidra.txt` | Ghidra: Script Manager > ImportSymbolsScript.py (tried with Ghidra 12.0.4: all names arrive) |
 | `formats/` | how the game's files are built: models, animations, textures, maps, messages, sounds, saves, and an overview of the folders |
 | `structures.csv` | what lies where inside Henry, the enemies, the camera, the save and 900 other blocks of the game: offset, type, name, meaning; what nobody knows yet is marked |
-| `values.csv` | the values that can be changed, with the effect and the limits |
+| `values.csv` | the values that can be changed: what the exe holds now, the effect of a change and the limits |
+| `patches.csv` | 28 cheats as plain changes of the code: address, place in the exe, bytes before and after |
 | `items.csv` | the 172 items, weapons and memos: number, damage, how many in one pickup, what wears out, and the rooms where they are |
 | `enemies.csv` | the 35 enemies, ghosts and enemy objects: number, hit points, speed, damage, what they are weak to, the rooms where they stand, and where their numbers lie in memory |
 | `rooms.csv` | the 213 rooms: number of the world (the functions call it `stage`), number of the room, name |
@@ -42,6 +43,11 @@ room, time, health, position) were followed through Room 302 and the subway worl
 - The places come from the game's room lists and scripts, not from playing. `(by an event)`: an event of the story gives it, and we did not follow in which room. `(we found no place)`: it may still be somewhere.
 - The things that only the "all weapons" mode puts in Room 302, and refills, are left out.
 - Names of items and memos are the game's. Names of enemies are the game's, the players' or ours (column `name_from`); names of rooms are ours.
+
+## Values and patches: how to read them
+
+- **Values:** `value_in_the_exe` is what the exe file holds: numbers divided by commas, rows of a table by ` | `. A structure stands as its numbers in the order of `structures.csv`; flags that share one word are one number with `0x`; empty filler is left out. "(170 numbers)" means that the table is too long to write out: read it at `file_offset`. "unknown" stands before bytes whose meaning we do not know, "... (252 more bytes)" where only the beginning has a known shape. While the game runs, a value that is not read only can differ. The hit points of the enemies are easier to read in `enemies.csv`.
+- **Patches:** each line replaces `bytes_before` by the same number of `bytes_after` at `address` (in memory) or `file_offset` (in the exe). A cheat with several lines needs all of them; with a `choice`, all lines of that one choice. `once, in memory` is a value that is written once after switching on; it has no place in the exe. Compare the bytes before you write: if they differ, another mod or another version is there. These are the changes that the cheat table makes in the running game. We have not tried them as a lasting change of the exe file; keep a copy of the exe. The cheats that need code of their own (speed, size, "Play as..." and others) are not in the list.
 
 ## Doors, story flags, sounds and animations: how to read them
 
@@ -77,6 +83,6 @@ A change in the file is there from the first instruction on. A change in memory 
 ## License
 
 [MIT](LICENSE): use it, change it, share it and build on it, also in your own mods and tools; keep the copyright line with copies. It covers what we made: names, descriptions, tables, the page and the cheat table.
-It does not cover the game: Silent Hill 4, its files and its code belong to Konami.
+It does not cover the game: Silent Hill 4, its files and its code belong to Konami, also the few bytes of it in `patches.csv`.
 
 Unofficial, made by fans, not connected with Konami.

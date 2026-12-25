@@ -98,9 +98,9 @@ address,file_offset,size,type,name,system,description,effect_of_a_change,used_by
 005BAE48,1B9448,24,struct,sGumHeadSoundsAnim0A,enemy,,,GumHeadSetAnim,read only
 005BAE60,1B9460,16,struct,sGumHeadAnchorAnim0B,enemy,,,GumHeadSetAnim,read only
 005BAE70,1B9470,24,struct,sGumHeadSoundsAnim0B,enemy,,,GumHeadSetAnim,read only
-005BAE88,1B9488,40,short[16],sGumHeadCurveAnim10,enemy,,"steps of animation 0x10 (0x14 with an item), one per frame, in 1/256 units, along the front of the Gum Head; the count in front of them must stay 16",GumHeadSetAnim,read only
+005BAE88,1B9488,40,short[20],sGumHeadCurveAnim10,enemy,,"first the count (16, 0, 0, 0), then the steps of animation 0x10 (0x14 with an item), one per frame, in 1/256 units, along the front of the Gum Head; the count must stay 16",GumHeadSetAnim,read only
 005BAEB0,1B94B0,16,struct,sGumHeadSoundsAnim10,enemy,,,GumHeadSetAnim,read only
-005BAEC0,1B94C0,68,short[30],sGumHeadCurveAnim11,enemy,,"steps of the jump back (animation 0x11), one per frame, in 1/256 units, negative = backwards; the count in front of them must stay 30",GumHeadSetAnim,read only
+005BAEC0,1B94C0,68,short[34],sGumHeadCurveAnim11,enemy,,"first the count (30, 0, 0, 0), then the steps of the jump back (animation 0x11), one per frame, in 1/256 units, negative = backwards; the count must stay 30",GumHeadSetAnim,read only
 005BAF04,1B9504,16,struct,sGumHeadSoundsAnim11,enemy,,,GumHeadSetAnim,read only
 005BAF14,1B9514,56,struct,sGumHeadCurveAnim12,enemy,,,GumHeadSetAnim,read only
 005BAF4C,1B954C,16,struct,sGumHeadSoundsAnim12,enemy,,,GumHeadSetAnim,read only
@@ -3756,7 +3756,7 @@ address,file_offset,size,type,name,system,description,effect_of_a_change,used_by
 00699D08,297708,108,DemoTrackType[9],sDemoChannelTypes80,event,A row of the channel tables at 0x699C48 (types 0..15) and 0x699D08 (types 0x80 and up),,CutsceneApplyStreamChannels,value from the file
 00699DA0,2977A0,224,HitPairFunc[7][8],sHitPairTable,hit,"The pair table: row = kind of the first shape, column = kind of the second, the first never of the higher kind. NULL = the pair is never tested.",,HitShapesTouch,value from the file
 00699E90,297890,16,Vec4A,sLineHitPos,hit,The point HitMapLinePoly tests last.,,HitMapLinePoly,value from the file
-00699EA0,2978A0,36,float,sLineHitRadius,hit,Element 0 is the radius (1.0) of the small sphere which HitMapLinePoly hands to the sphere query. No code is known to read the other eight.,element 0: radius of the small sphere with which HitMapLinePoly looks for the polygon at the point where a line enters solid space (only with a collision file that has a plane tree); with too small a value it can find no polygon there and return NULL,,value from the file
+00699EA0,2978A0,36,float[9],sLineHitRadius,hit,Element 0 is the radius (1.0) of the small sphere which HitMapLinePoly hands to the sphere query. No code is known to read the other eight.,element 0: radius of the small sphere with which HitMapLinePoly looks for the polygon at the point where a line enters solid space (only with a collision file that has a plane tree); with too small a value it can find no polygon there and return NULL,,value from the file
 00699FE0,2979E0,4,float,sGfxNextRhw,sprite,1 / w of the next queued vertex; below 0 = use 1.0. GfxQueueVertex resets it after one vertex.,,GfxQueueVertex GfxQueueVertexCopy GfxSetNextRhw,value from the file
 00699FE4,2979E4,4,int,sGfxTexAlphaOn,sprite,"1 = the alpha of the texture counts in a flush, 0 = only that of the vertices: the first argument of RenderSetTexFunc for a flush with a texture. 1 at start.",,GfxTexAlphaOff GfxTexAlphaOn GfxFlush2dBatch,value from the file
 00699FF8,2979F8,64,char[64],sFlickerTable,sprite,"Flicker strength per phase, 0 .. 32.","signed bytes, strength steps of the white flicker (ScreenFxFlicker): each call takes the entry 1 to 40 places farther on, wrapping at 64, so the count must stay 64; an entry is multiplied by the level and divided by 128",ScreenFxFlicker,value from the file
