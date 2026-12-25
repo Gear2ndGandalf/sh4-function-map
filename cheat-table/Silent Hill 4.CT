@@ -3216,8 +3216,9 @@ local function wishes()                         -- {[task] = what the player wan
   return out
 end
 local function far(work)                        -- the game's own number (work+70) stands still while the enemy is frozen
-  local sum = 0
-  for i = 0, 8, 4 do sum = sum + ((readFloat(work + 0xB0 + i) or 0) - (readFloat(A.pos + i) or 0)) ^ 2 end
+  local sum, model = 0, readInteger(work + 0x30) or 0
+  local at = model ~= 0 and model + 0x10 or work   -- where its model stands; without one: where the game has it
+  for i = 0, 8, 4 do sum = sum + ((readFloat(at + i) or 0) - (readFloat(A.pos + i) or 0)) ^ 2 end
   return math.sqrt(sum)
 end
 local function read()
@@ -3233,9 +3234,10 @@ local function read()
     if kind and kind &gt;= 1 and kind &lt;= 18 and hp and hp ~= 0 and state ~= 16 then
       local now, max, rec = readFloat(hp), readFloat(hp + 4), readInteger(task + 0x41C) or 0
       if now and max and max &gt; 0 then
-        local m = mine[task]
+        local m, spawn = mine[task], require_sh4('spawn')
+        variant = spawn.look(kind, variant, readInteger(rec + 0x40))
         out[#out + 1] = {task = task, work = work, hp = hp, now = now, max = max, far = far(work), kind = kind, variant = variant, state = state,
-          name = require_sh4('spawn').name(kind, variant, readInteger(rec + 0x2C)), id = readInteger(rec + 0x2C) or 0, mode = (readInteger(rec + 0x40) or 0) &amp; 15, item = readInteger(rec + 0x48) or 0,
+          name = spawn.name(kind, variant, readInteger(rec + 0x2C)), id = readInteger(rec + 0x2C) or 0, mode = (readInteger(rec + 0x40) or 0) &amp; 15, item = readInteger(rec + 0x48) or 0,
           index = readInteger(rec + 0x4C) or 0, stage = readInteger(A.stage), room = readInteger(A.room), wish = m and m.work == work and m or {flags = 0, ticks = 256, size = 0}}
       end
     end
@@ -4233,24 +4235,24 @@ function F.list(number, name, least)            -- from now on the game finds th
 end
 
 ---------------------------------------------------------------- the kinds
--- kind, variant, files (F000F...), bones, where it is at home (worlds), a remark, whether it also comes by chance, a person of the story
+-- kind, variant, files (F000F...), bones, the worlds whose rooms the game puts it in, a remark, whether it also comes by chance, a person of the story
 local KINDS, BY = {}, {}
 for _, k in ipairs{
-  {10, 0, {0x68}, 190, {2, 3, 5, 6}, nil, true}, {10, 1, {0x68}, 190, {}, nil, true},
+  {10, 0, {0x68}, 190, {2, 3, 5, 6}, nil, true}, {10, 1, {0x68}, 190, {2, 3, 5, 6}, nil, true},
   {3, 0, {0xB9}, 150, {3, 4, 5, 6, 7}, nil, true},
-  {8, 0, {0xBD}, 185, {4, 8}, nil, true}, {8, 1, {0xBD}, 185, {8}, nil, true},
-  {7, 0, {0x71, 0x11F}, 185, {5}, nil, true}, {7, 1, {0x71, 0x11F}, 185, {5}, nil, true},
-  {2, 0, {0x66, 0x67}, 18, {2, 4, 5, 7}, 'stands', true}, {2, 1, {0x66, 0x67}, 18, {4, 5}, 'stands'},
-  {9, 0, {0x6E}, 20, {4, 5, 6}, 'clings', true}, {9, 3, {0x6E}, 20, {4}, 'clings'},
-  {5, 3, {0xEA, 0xEC}, 115, {5, 8}, 'walls'},
-  {6, 0, {0x20B}, 48, {7}, 'wheels', true}, {6, 1, {0x20B}, 48, {7}, 'wheels', true},
+  {8, 0, {0xBD}, 185, {3, 4, 8}, nil, true}, {8, 1, {0xBD}, 185, {8}, nil, true},
+  {7, 0, {0x71, 0x11F}, 185, {2, 3, 5}, nil, true}, {7, 1, {0x71, 0x11F}, 185, {5}, nil, true},
+  {2, 0, {0x66, 0x67}, 18, {4, 7}, 'stands', true}, {2, 1, {0x66, 0x67}, 18, {4, 5}, 'stands'},
+  {9, 0, {0x6E}, 20, {2, 5, 6}, 'clings', true}, {9, 3, {0x6E}, 20, {4}, 'clings'},
+  {5, 3, {0xEA, 0xEC}, 115, {2, 4, 8}, 'walls'},
+  {6, 0, {0x20B}, 48, {7}, 'wheels', true}, {6, 1, {0x20B}, 48, {5, 7}, 'wheels', true},
   {17, 0, {0x20, 0xE8, 0xE7, 0x122}, 90, {7, 8}},
-  {11, 0, {0x20, 0x6A, 0xBB, 0x121}, 98, {2, 6, 8}, 'ghost', true}, {11, 1, {0x20, 0x123, 0xBB, 0x121}, 98, {5}, 'ghost', true},
-  {11, 2, {0x20, 0xBE, 0xBB, 0x121}, 98, {5}, 'ghost', true}, {11, 3, {0x20, 0x6B, 0xBB, 0x121}, 98, {2}, 'ghost', true},
-  {12, 1, {0x20, 0x6D, 0x6C}, 228, {2, 6}, 'ghost', true}, {13, 1, {0x20, 0xBA, 0xB8}, 90, {3, 6}, 'ghost', true},
-  {12, 0, {0x20, 0x70, 0x6C}, 228, {}, 'ghost', false, true}, {13, 0, {0x20, 0xBC, 0xBF, 0xB8}, 90, {}, 'ghost', false, true},
-  {14, 0, {0x20, 0xEB}, 113, {}, 'ghost', false, true}, {15, 0, {0x20, 0xE9, 0xE7, 0x122}, 90, {8}, 'ghost', false, true},
-  {16, 0, {0x72}, 145, {8}, 'deathless', false, true},
+  {11, 0, {0x20, 0x6A, 0xBB, 0x121}, 98, {2, 3, 6, 8}, 'ghost', true}, {11, 1, {0x20, 0x123, 0xBB, 0x121}, 98, {5}, 'ghost', true},
+  {11, 2, {0x20, 0xBE, 0xBB, 0x121}, 98, {3, 5}, 'ghost', true}, {11, 3, {0x20, 0x6B, 0xBB, 0x121}, 98, {2, 3}, 'ghost', true},
+  {12, 1, {0x20, 0x6D, 0x6C}, 228, {2, 6}, 'ghost', true}, {13, 1, {0x20, 0xBA, 0xB8}, 90, {3, 5, 6}, 'ghost', true},
+  {12, 0, {0x20, 0x70, 0x6C}, 228, {2, 5, 8}, 'ghost', false, true}, {13, 0, {0x20, 0xBC, 0xBF, 0xB8}, 90, {3, 5}, 'ghost', false, true},
+  {14, 0, {0x20, 0xEB}, 113, {4, 8}, 'ghost', false, true}, {15, 0, {0x20, 0xE9, 0xE7, 0x122}, 90, {5, 8}, 'ghost', false, true},
+  {16, 0, {0x72}, 145, {2, 3, 4, 8}, 'deathless', false, true},
 } do
   local r = {kind = k[1], variant = k[2], files = k[3], bones = k[4], home = k[5], remark = k[6], chance = k[7] or false, person = k[8] or false}
   KINDS[#KINDS + 1] = r; BY[r.kind * 4 + r.variant] = r
@@ -4265,6 +4267,12 @@ local function stool(id)                        -- 0 Toadstool, 1 Whitestool: go
   local s, r = readInteger(A.stage), readInteger(A.room) or 0
   return (s == 4 and r &gt;= 0x23 or s == 5 and r == 0xB) and 1 or 0
 end
+function M.look(kind, variant, made)            -- the variant in EnemyWork is always 0 for a Tremer and a dog; made: how it was made, +40 of its record
+  local look = (made or 0) &gt;&gt; 8 &amp; 15
+  if kind == 10 then return look end
+  if kind == 9 then return (look &gt; 2 or readInteger(A.stage) == 4) and 3 or 0 end      -- every one in the Water Prison World has the second colour
+  return variant
+end
 function M.name(kind, variant, id) return called(kind, kind == 2 and stool(id) or variant) end   -- of one that is here; id: which one
 function M.again(kind, variant, id)             -- the look with which the table can make one that is here once more
   if kind == 2 then return stool(id) end
@@ -4273,7 +4281,7 @@ function M.again(kind, variant, id)             -- the look with which the table
 end
 M.KINDS = setmetatable({}, {__index = function(_, i)   -- the names in the present language
   local k = KINDS[i]
-  return k and {kind = k.kind, variant = k.variant, name = called(k.kind, k.variant), bones = k.bones, chance = k.chance, person = k.person}
+  return k and {kind = k.kind, variant = k.variant, name = called(k.kind, k.variant), bones = k.bones, chance = k.chance, person = k.person, home = k.home}
 end, __len = function() return #KINDS end})
 
 ---------------------------------------------------------------- the code in the game
@@ -4995,17 +5003,17 @@ end
 function M.window()
   if not X.inPlay() then return S.say(T('msg.play_first')) end
   W.show{key = 'new_enemy', title = T('foes.new_title'), note = T('foes.new_note'), live = true,
-    columns = {{T('column.enemy'), 190}, {T('column.home'), 250}, {T('column.note'), 420}},
+    columns = {{T('column.enemy'), 190}, {T('column.home'), 330}, {T('column.note'), 340}},
     rows = function()
       local out, h = {}, G.known and G.alive() and around()
       for i, k in ipairs(KINDS) do
         local home = {}
-        for _, w in ipairs(k.home) do home[#home + 1] = T('world.' .. w) end
+        for _, w in ipairs(k.home) do home[#home + 1] = T('home.' .. w) end
         local ok, why = true, nil
         if h then ok, why = M.check(k.kind, k.variant, h) end
         local note = ok and '' or T('spawn.not', why)
         if k.remark then note = T('spawn.' .. k.remark) .. (note ~= '' and '. ' .. note or '') end
-        out[i] = {cells = {called(k.kind, k.variant), #home &gt; 2 and T('spawn.worlds', #home) or #home &gt; 0 and table.concat(home, ', ') or T('spawn.scenes'), note}, data = k, id = k}
+        out[i] = {cells = {called(k.kind, k.variant), table.concat(home, ', '), note}, data = k, id = k}
       end
       return out
     end,
@@ -5943,6 +5951,7 @@ local function beings()                         -- those in this room
       local record = readInteger(task + 0x41C)
       local start = record and record ~= 0 and readInteger(record + 0x40)   -- how it was made
       local id = start and readInteger(record + 0x2C)
+      variant = spawn.look(kind, variant, start)
       if kind ~= 16 or (start and start &amp; 15 ~= 7 and start &amp; 15 ~= 8) then   -- the last fight's Walter and his bodies work differently
         out[#out + 1] = {mode = 1, kind = kind, variant = spawn.again(kind, variant, id), task = task, work = work, name = spawn.name(kind, variant, id),
           health = now and health(now, readFloat(hp + 4) or 0) or '-', can = can(kind), far = far(work), look = kind}
@@ -8793,8 +8802,13 @@ foes.new_note = It appears where Henry stood a moment ago, or beside him. It is 
 foes.new_room = Henry has left the room. Try again here.
 foes.new_make = Put it here
 foes.new_done = It is here.
-spawn.worlds = {1} worlds
-spawn.scenes = Only in scenes, or unused
+home.2 = Subway
+home.3 = Forest
+home.4 = Water Prison
+home.5 = Building
+home.6 = Apartment
+home.7 = Hospital
+home.8 = Apartment (second visit)
 spawn.stands = Stands still
 spawn.clings = Clings to the floor
 spawn.wheels = Rolls to and fro on a level way
