@@ -13,7 +13,7 @@ room, time, health, position) were followed through Room 302 and the subway worl
 
 | File | For |
 |---|---|
-| `index.html` | Look things up: scroll everything by part of the game, by name or by address, or search by name, by word or by any address; who calls a function, what it calls, which data it uses, which arguments it takes, and the fields inside the game's structures. Works offline. Online: <https://gear2ndgandalf.github.io/sh4-function-map/> |
+| `index.html` | Look things up: scroll everything by part of the game, by name or by address, or search by name, by word or by any address; who calls a function, what it calls, which data it uses, which arguments it takes, the fields inside the game's structures, and the items, enemies and rooms with their numbers. Works offline. Online: <https://gear2ndgandalf.github.io/sh4-function-map/> |
 | [`cheat-table/`](cheat-table/) | **For playing:** a table for Cheat Engine with cheats, cameras, a randomizer, new enemies, and "Play as..." (nearly every enemy and ghost, Eileen, Cynthia). Its page there says how to start. **For modders:** its Lua and assembler show working hooks, offsets inside the data of Henry and the enemies, and calls of the game's functions |
 | `sh4_symbols.CT` | Cheat Engine: names in the disassembler (Memory View), and values that can be changed, as records (single numbers and short tables; the rest is in `values.csv`) |
 | `sh4_x32dbg.dd32` | x32dbg: open the exe in it and, while it is paused, choose File menu, Database, Import database. Labels and comments. (Attached to a running game, x32dbg did not take the import when we tried.) |
@@ -22,9 +22,21 @@ room, time, health, position) were followed through Room 302 and the subway worl
 | `formats/` | how the game's files are built: models, animations, textures, maps, messages, sounds, saves, and an overview of the folders |
 | `structures.csv` | what lies where inside Henry, the enemies, the camera, the save and 900 other blocks of the game: offset, type, name, meaning; what nobody knows yet is marked |
 | `values.csv` | the values that can be changed, with the effect and the limits |
+| `items.csv` | the 172 items, weapons and memos: number, damage, how many in one pickup, what wears out, and the rooms where they are |
+| `enemies.csv` | the 35 enemies, ghosts and enemy objects: number, hit points, speed, damage, what they are weak to, the rooms where they stand, and where their numbers lie in memory |
+| `rooms.csv` | the 213 rooms: number of the world, number of the room, name |
 | `bugs.csv` | bugs of the original game, found by reading the code; hardly any was tried in the game (those say "seen in the game") |
 | [`AGENTS.md`](AGENTS.md) | for AI assistants and scripts: where to look, what the columns mean, what is missing. Working with an AI? Give it this repository and point it there first |
 | `functions.csv`, `data.csv`, `sh4_map.json` | everything, for your own tools. GitHub cannot show files of this size: use "Download raw file", or read the same on the [page](https://gear2ndgandalf.github.io/sh4-function-map/) |
+
+## Items, enemies and rooms: how to read the numbers
+
+- Three numbers with `/` between are easy / normal / hard; one number is the same at all three. The exception is the damage of a weapon: normal / charged blow, and for Eileen's weapons first / second attack / on an enemy that is down.
+- Damage and hit points are the numbers in the game's tables. In a fight the game then changes the damage by chance and by what the enemy is weak to.
+- Rooms are numbers inside a world, `rooms.csv` has their names. "Second visit" and "second half" stand only for what is not there earlier. Some things are there at one difficulty only.
+- The places come from the game's room lists and scripts, not from playing. `(by an event)`: an event of the story gives it, and we did not follow in which room. `(we found no place)`: it may still be somewhere.
+- The things that only the "all weapons" mode puts in Room 302, and refills, are left out.
+- Names of items and memos are the game's. Names of enemies are the game's, the players' or ours (column `name_from`); names of rooms are ours.
 
 ## Addresses: in the file and in memory
 

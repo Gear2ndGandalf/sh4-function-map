@@ -1,0 +1,214 @@
+world,world_name,room,name
+1,Room 302,1,Living room
+1,Room 302,2,Bedroom
+1,Room 302,3,Bathroom
+1,Room 302,4,Laundry room
+1,Room 302,5,Hidden room
+2,Subway World,1,Station hall with dead-end exit
+2,Subway World,2,Passage by the toilets
+2,Subway World,3,Toilets
+2,Subway World,4,Ticket hall
+2,Subway World,5,Blocked street exit
+2,Subway World,7,Stairs to the platforms
+2,Subway World,8,Platform A
+2,Subway World,9,Platform B with vending machine
+2,Subway World,10,Passage with hole
+2,Subway World,11,Side passage
+2,Subway World,12,Lower passage
+2,Subway World,13,Long escalator
+2,Subway World,14,Lower platform with train
+2,Subway World,15,Train car 1
+2,Subway World,16,Train car 2
+2,Subway World,17,Train car 3
+2,Subway World,18,Train car 4
+2,Subway World,19,"Start of the second visit, hole"
+2,Subway World,20,"Ticket hall, later version"
+2,Subway World,21,"Platform B, later version"
+2,Subway World,22,"Lower platform, train moved"
+2,Subway World,23,Room by the tunnel with hole
+2,Subway World,24,Station office
+2,Subway World,25,"Ticket hall, second visit"
+3,Forest World,1,Cliff path
+3,Forest World,2,Path with danger sign
+3,Forest World,3,Factory site
+3,Forest World,4,"Factory site, second part"
+3,Forest World,5,Jasper's car
+3,Forest World,6,Mother Stone
+3,Forest World,7,Forest path 7
+3,Forest World,8,Wish House gate
+3,Forest World,9,Wish House yard
+3,Forest World,10,Forest path 10
+3,Forest World,11,Work site with drum cans
+3,Forest World,12,Forest path 12
+3,Forest World,13,Looping path
+3,Forest World,14,Forest path 14
+3,Forest World,15,Forest path 15
+3,Forest World,16,Toluca Lake shore
+3,Forest World,17,Clearing with root arm
+3,Forest World,18,Path with candlesticks
+3,Forest World,19,Graveyard
+3,Forest World,20,Inside Wish House
+3,Forest World,21,Wish House: Jasper's room
+3,Forest World,22,Under Wish House: altar
+3,Forest World,23,Burnt Wish House yard
+4,Water Prison World,1,1st floor corridor
+4,Water Prison World,2,1st floor cell (room 2)
+4,Water Prison World,3,1st floor surveillance room
+4,Water Prison World,4,1st floor cell (room 4)
+4,Water Prison World,5,1st floor cell (room 5)
+4,Water Prison World,6,1st floor cell (room 6)
+4,Water Prison World,7,1st floor cell (room 7)
+4,Water Prison World,8,1st floor cell (room 8)
+4,Water Prison World,9,1st floor cell (room 9)
+4,Water Prison World,10,1st floor cell (room 10)
+4,Water Prison World,11,2nd floor corridor
+4,Water Prison World,12,2nd floor cell (room 12)
+4,Water Prison World,13,2nd floor surveillance room
+4,Water Prison World,14,2nd floor cell (room 14)
+4,Water Prison World,15,2nd floor cell (room 15)
+4,Water Prison World,16,2nd floor cell (room 16)
+4,Water Prison World,17,2nd floor cell (room 17)
+4,Water Prison World,18,2nd floor cell (room 18)
+4,Water Prison World,19,2nd floor cell (room 19)
+4,Water Prison World,20,2nd floor cell (room 20)
+4,Water Prison World,21,3rd floor corridor
+4,Water Prison World,22,3rd floor cell (room 22)
+4,Water Prison World,23,3rd floor surveillance room
+4,Water Prison World,24,3rd floor cell (room 24)
+4,Water Prison World,25,3rd floor cell (room 25)
+4,Water Prison World,26,3rd floor cell (room 26)
+4,Water Prison World,27,3rd floor cell (room 27)
+4,Water Prison World,28,3rd floor cell (room 28)
+4,Water Prison World,29,3rd floor cell (room 29)
+4,Water Prison World,30,3rd floor cell (room 30)
+4,Water Prison World,31,"Outer stairs, upper part"
+4,Water Prison World,32,Waterwheel room
+4,Water Prison World,33,Roof with sluice gate
+4,Water Prison World,34,"Entrance, 1st floor outside"
+4,Water Prison World,35,Basement corridor
+4,Water Prison World,36,Dining room
+4,Water Prison World,37,Basement side room
+4,Water Prison World,38,Kitchen
+4,Water Prison World,39,Death chamber
+4,Water Prison World,40,"Outer stairs, lower part"
+4,Water Prison World,41,Generator room 1
+4,Water Prison World,42,Generator room 2
+4,Water Prison World,43,Room by the roof with hole
+5,Building World,1,Roof with car
+5,Building World,2,Stairs 2
+5,Building World,3,Landing with hole
+5,Building World,4,Corridor to the elevator
+5,Building World,5,Storeroom with boxes
+5,Building World,6,Yard with garbage
+5,Building World,7,Birthday cake room
+5,Building World,8,Sports shop
+5,Building World,9,Back room of sports shop
+5,Building World,10,Passage 10
+5,Building World,11,Room with falling water
+5,Building World,12,Elevator
+5,Building World,13,Room by the elevator
+5,Building World,14,Bar with billiard table
+5,Building World,15,Behind the door 207
+5,Building World,16,Collapsed stairway with door 207
+5,Building World,17,Passage with fan
+5,Building World,18,Starting roof
+5,Building World,19,Stairs above the sports shop
+5,Building World,20,Stairs by the pet shop
+5,Building World,21,Long stairs with many doors
+5,Building World,22,Stairs 22
+5,Building World,23,Pet shop
+5,Building World,24,Clock room
+5,Building World,25,Stairs 25
+5,Building World,26,Passage 26
+5,Building World,27,"Room with broken wall, hole"
+5,Building World,28,"Pet shop, second visit"
+6,Apartment World,1,Entrance hall and stairs
+6,Apartment World,2,"1st floor corridor, east"
+6,Apartment World,3,"1st floor corridor, west"
+6,Apartment World,4,Room 103
+6,Apartment World,5,Room 102
+6,Apartment World,6,Room 101
+6,Apartment World,7,Room 106
+6,Apartment World,8,Room 107
+6,Apartment World,9,Room 105 (superintendent)
+6,Apartment World,10,Room 104
+6,Apartment World,11,"2nd floor corridor, east"
+6,Apartment World,12,"2nd floor corridor, west"
+6,Apartment World,13,Room 203
+6,Apartment World,14,Room 202
+6,Apartment World,15,Room 201
+6,Apartment World,16,Room 206
+6,Apartment World,17,Room 207 (Richard)
+6,Apartment World,18,Room 205
+6,Apartment World,19,Room 204
+6,Apartment World,20,Room 303 (Eileen)
+6,Apartment World,22,Room 301 (Mike)
+6,Apartment World,23,Room 304
+6,Apartment World,24,3rd floor corridor
+7,Hospital,1,Operating room
+7,Hospital,2,Ward with wheeled bed
+7,Hospital,3,1st floor room 3
+7,Hospital,4,1st floor corridor
+7,Hospital,5,Medical supply room
+7,Hospital,6,Room with hole
+7,Hospital,7,Examination room
+7,Hospital,8,Stairs between the floors
+7,Hospital,9,Office
+7,Hospital,10,Eileen's room
+7,Hospital,11,2nd floor: wet with rain
+7,Hospital,12,2nd floor room 12
+7,Hospital,13,2nd floor: trap floor
+7,Hospital,14,2nd floor: cage with key
+7,Hospital,15,2nd floor: dried flowers
+7,Hospital,16,2nd floor: long cord
+7,Hospital,17,2nd floor: wire net
+7,Hospital,18,2nd floor room 18
+7,Hospital,19,2nd floor: dead body
+7,Hospital,20,2nd floor: giant head
+7,Hospital,21,2nd floor: swinging things
+7,Hospital,22,2nd floor: sterile room 1
+7,Hospital,23,2nd floor: sterile room 2
+7,Hospital,24,2nd floor: skin and medicines
+7,Hospital,25,2nd floor: X-rays
+7,Hospital,26,2nd floor: padded walls
+7,Hospital,27,2nd floor: broken bed
+7,Hospital,28,2nd floor: legs under cloth
+7,Hospital,29,2nd floor: afternoon light
+7,Hospital,30,2nd floor: skin
+7,Hospital,31,2nd floor room 31
+7,Hospital,32,2nd floor corridor
+7,Hospital,33,Elevator
+7,Hospital,34,"Stairs down, end of hospital"
+8,"Apartment World, second visit",1,Entrance hall and stairs
+8,"Apartment World, second visit",2,"1st floor corridor, east"
+8,"Apartment World, second visit",3,"1st floor corridor, west"
+8,"Apartment World, second visit",4,Room 103
+8,"Apartment World, second visit",5,Room 102
+8,"Apartment World, second visit",6,Room 101
+8,"Apartment World, second visit",7,Room 106
+8,"Apartment World, second visit",8,Room 107
+8,"Apartment World, second visit",9,Room 105 (superintendent)
+8,"Apartment World, second visit",10,Room 104
+8,"Apartment World, second visit",11,"2nd floor corridor, east"
+8,"Apartment World, second visit",12,"2nd floor corridor, west"
+8,"Apartment World, second visit",13,Room 203
+8,"Apartment World, second visit",14,Room 202
+8,"Apartment World, second visit",15,Room 201
+8,"Apartment World, second visit",16,Room 206
+8,"Apartment World, second visit",17,Room 207 (Richard)
+8,"Apartment World, second visit",18,Room 205
+8,"Apartment World, second visit",19,Room 204
+8,"Apartment World, second visit",20,Room 303 (Eileen)
+8,"Apartment World, second visit",21,Room 302
+8,"Apartment World, second visit",23,Room 304
+8,"Apartment World, second visit",24,3rd floor corridor
+8,"Apartment World, second visit",25,Room 302 of the past
+9,Final battle,1,Room before the final fight
+9,Final battle,2,Final fight
+11,Spiral stairs,1,Spiral stairs: Hospital to Subway
+11,Spiral stairs,2,Spiral stairs: Subway to Forest
+11,Spiral stairs,3,Spiral stairs: after the Forest
+11,Spiral stairs,4,Spiral stairs: Water Prison to Building
+11,Spiral stairs,5,"Spiral stairs: last one, to Apartments"
+11,Spiral stairs,6,Landing before the Water Prison
+11,Spiral stairs,7,Passage after the Building

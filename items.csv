@@ -1,0 +1,173 @@
+number,decimal,name,kind,pieces,damage,damage_kind,attack_ids,wears_out,found_in,story_flag,notes
+0x01,1,Pistol Bullets,ammunition,12 / 10 / 8,,,,,"Subway World: 5, 7, 11; Subway World, second visit: 8; Forest World: 3; Forest World, second visit: 11; Water Prison World: 5, 26; Water Prison World, second visit: 2, 17, 22, 37; Building World: 4, 9; Building World, second visit: 23, 24; Apartment World: 6, 23; Hospital: 12, 24; Apartment World, second visit: 1, 2, 6, 17",,The pistol holds as many as one pickup gives.
+0x02,2,Revolver Bullets,ammunition,6,,,,,"Forest World, second visit: 16; Building World, second visit: 1, 13; Hospital: 31; Apartment World, second visit: 20",,The revolver holds 6.
+0x03,3,Silver Bullets,ammunition,,10,silver bullet,0x2F,,"Subway World, second visit: 5; Forest World, second visit: 17; Hospital: 10",,The pistol holds 1 of them. Loaded silver bullets always use attack id 0x2F.
+0x04,4,Holy Candle,useful item,,,,,,"Subway World, second visit: 11, 18, 19; Forest World, second visit: 1, 7, 23; Water Prison World, second visit: 8, 12, 27; Building World, second visit: 1, 4, 6, 9; Hospital: 15; Apartment World, second visit: 7, 16",,At most 10 in one belt slot.
+0x05,5,Sword of Obedience,useful item,,,,,,"Subway World, second visit: 22; Water Prison World: 16; Building World: 7, 13; Apartment World, second visit: 14",,Pins a ghost that is down.
+0x06,6,(no name),useful item,,,,,,(we found no place),,A leftover without a name.
+0x07,7,(no name),useful item,,,,,,(by an event),,A leftover without a name.
+0x08,8,Saint Medallion,useful item,,,,,,"Subway World, second visit: 16; Forest World, second visit: 6; Water Prison World: 40; Water Prison World, second visit: 36; Building World, second visit: 5; Hospital: 29; Apartment World, second visit: 15",,Wears out by time near ghosts and hauntings (condition 100) and stays number 0x08.
+0x09,9,Nutrition Drink,healing,,,,,,"Subway World: 14; Subway World, second visit: 3, 5, 7, 12, 22; Forest World: 6; Forest World, second visit: 1, 4, 10, 11, 12, 15, 18; Water Prison World, second visit: 10, 24, 34, 36; Building World: 11; Building World, second visit: 1, 2, 3, 23, 25; Hospital: 2, 22, 27; Apartment World, second visit: 4, 5, 8, 9, 15, 18, 19, 23",,Heals 40 / 28 / 22 of 100.
+0x0A,10,Ampoule,healing,,,,,,"Hospital: 3; Apartment World, second visit: 7",,Heals 50 at once and then 80 / 60 / 50 more over time.
+0x0B,11,Portable Medical Kit,healing,,,,,,"Subway World, second visit: 7; Forest World: 16; Water Prison World, second visit: 32; Building World, second visit: 4, 27; Apartment World: 7; Hospital: 7; Apartment World, second visit: 7, 10",,"Heals 75 / 60 / 45 percent of the missing health, but at least 50 / 35 / 30."
+0x10,16,Pistol,weapon,,19,bullet,0x02,,Room 302: 1,,The amount in its belt slot is the number of rounds loaded.
+0x11,17,Richard's Revolver,weapon,,59,bullet,0x03,,"Apartment World: 17; Apartment World, second visit: 17",,The amount in its belt slot is the number of rounds loaded.
+0x12,18,Steel Pipe,weapon,,12 / 26,blow,0x04 / 0x05,,Room 302: 3,,
+0x13,19,Cutting Knife,weapon,,6 / 9,cut / thrust,0x06 / 0x07,,Hospital: 5,,
+0x14,20,Aluminium Bat,weapon,,20 / 60,blow,0x08 / 0x09,,Building World: 8,,
+0x15,21,Driver,weapon,,30 / 47,blow,0x0A / 0x0B,"10 of 100 per hit, then 0x16","Building World, second visit: 18",,
+0x16,22,Driver (broken),weapon,,,,,,,,What is left of 0x15 when it breaks; cannot be used.
+0x17,23,3-Wood,weapon,,28.5 / 46.5,blow,0x0C / 0x0D,"10 of 100 per hit, then 0x18","Building World, second visit: 8",,
+0x18,24,3-Wood (broken),weapon,,,,,,,,What is left of 0x17 when it breaks; cannot be used.
+0x19,25,3-Iron,weapon,,27 / 46,blow,0x0E / 0x0F,"10 of 100 per hit, then 0x1A","carried by a Gum Head in Building World, second visit: 25",,
+0x1A,26,3-Iron (broken),weapon,,,,,,,,What is left of 0x19 when it breaks; cannot be used.
+0x1B,27,4-Iron,weapon,,26 / 45.5,blow,0x10 / 0x11,"10 of 100 per hit, then 0x1C",Hospital: 17,,
+0x1C,28,4-Iron (broken),weapon,,,,,,,,What is left of 0x1B when it breaks; cannot be used.
+0x1D,29,5-Iron,weapon,,25 / 45,blow,0x12 / 0x13,"10 of 100 per hit, then 0x1E",Building World: 8,,
+0x1E,30,5-Iron (broken),weapon,,,,,,,,What is left of 0x1D when it breaks; cannot be used.
+0x1F,31,6-Iron,weapon,,24 / 44.5,blow,0x14 / 0x15,"10 of 100 per hit, then 0x20",Forest World: 18,,
+0x20,32,6-Iron (broken),weapon,,,,,,,,What is left of 0x1F when it breaks; cannot be used.
+0x21,33,7-Iron,weapon,,23 / 44,blow,0x16 / 0x17,"10 of 100 per hit, then 0x22","carried by a Gum Head in Building World, second visit: 25",,
+0x22,34,7-Iron (broken),weapon,,,,,,,,What is left of 0x21 when it breaks; cannot be used.
+0x23,35,8-Iron,weapon,,22 / 43.5,blow,0x18 / 0x19,"10 of 100 per hit, then 0x24","carried by a Gum Head in Building World, second visit: 25",,
+0x24,36,8-Iron (broken),weapon,,,,,,,,What is left of 0x23 when it breaks; cannot be used.
+0x25,37,9-Iron,weapon,,21.5 / 43,blow,0x1A / 0x1B,"10 of 100 per hit, then 0x26","Subway World: 14; Subway World, second visit: 22",,
+0x26,38,9-Iron (broken),weapon,,,,,,,,What is left of 0x25 when it breaks; cannot be used.
+0x27,39,Pitching Wedge,weapon,,21 / 42,blow,0x1C / 0x1D,"10 of 100 per hit, then 0x28",carried by a Gum Head in Building World: 5,,
+0x28,40,Pitching Wedge (broken),weapon,,,,,,,,What is left of 0x27 when it breaks; cannot be used.
+0x29,41,Sand Wedge,weapon,,21.5 / 41,blow,0x1E / 0x1F,"10 of 100 per hit, then 0x2A","carried by a Gum Head in Building World, second visit: 25",,
+0x2A,42,Sand Wedge (broken),weapon,,,,,,,,What is left of 0x29 when it breaks; cannot be used.
+0x2B,43,Putter,weapon,,21 / 40,blow,0x20 / 0x21,"10 of 100 per hit, then 0x2C","Apartment World: 17; Apartment World, second visit: 17",,
+0x2C,44,Putter (broken),weapon,,,,,,,,What is left of 0x2B when it breaks; cannot be used.
+0x2D,45,Wine Bottle,weapon,,9,blow,0x22,"10 of 100 per hit, then 0x2E",Room 302: 1,,
+0x2E,46,Broken Wine Bottle,weapon,,13,thrust,0x23,,,,What is left of 0x2D when it breaks; still a weapon.
+0x2F,47,Spade,weapon,,20 / 40,blow / thrust,0x24 / 0x25,,Building World: 13,,
+0x30,48,Rusty Axe,weapon,,20 / 45,cut,0x26 / 0x27,,Building World: 14,,
+0x31,49,Pickaxe of Despair,weapon,,60 / 130,thrust,0x28 / 0x29,,"Forest World, second visit: 11",,
+0x32,50,Stun Gun,weapon,,5,spray or shock,0x2A,,Water Prison World: 14,,
+0x33,51,Bug Spray,weapon,,5,spray or shock,0x2B,,"Apartment World: 13; Apartment World, second visit: 13",,
+0x34,52,Torch,weapon,,10,blow,0x2E,,"Forest World, second visit: 19",,Has to be lit before it burns.
+0x35,53,Chainsaw,weapon,,2.5 / 8.1,cut,0x2C / 0x2D,,Forest World: 5,,There only after any ending was seen once.
+0x3C,60,Keys of Liberation,story item,,,,,,Room 302: 5,,
+0x3D,61,Lynch Street Line Coin,story item,,,,,,Subway World: 3,,
+0x3E,62,Chocolate Milk,story item,,,,,,Room 302: 1,,
+0x3F,63,Blood-Inscribed Spade,story item,,,,,,Forest World: 9,,
+0x40,64,Rusted Bloody Key,story item,,,,,,Forest World: 17,,Carrying it changes events in the Forest World.
+0x41,65,Red Paper,story item,,,,,,(we found no place),,
+0x42,66,Red Paper,story item,,,,,,Apartment World: 22,,
+0x43,67,Red Paper,story item,,,,,,Apartment World: 9,,
+0x44,68,Red Paper,story item,,,,,,(we found no place),,
+0x45,69,Red Paper,story item,,,,,,(we found no place),,
+0x46,70,Red Paper,story item,,,,,,(we found no place),,
+0x47,71,Torn Red Paper,story item,,,,,,Apartment World: 9,,
+0x48,72,Torn Red Paper,story item,,,,,,Apartment World: 5,,
+0x49,73,Torn Red Paper,story item,,,,,,Apartment World: 13,,
+0x4A,74,Superintendent's Key,story item,,,,,,Apartment World: 22,,
+0x4B,75,Locker Key #106,story item,,,,,,Apartment World: 22,,
+0x4C,76,"""Skinned Mike"" Cassette",story item,,,,,,Apartment World: 18,,
+0x4D,77,Doll Key,story item,,,,,,Room 302: 2,,Carrying it changes events in the Apartment World.
+0x4E,78,Succubus Talisman,story item,,,,,,"Room 302, second half: 1",,
+0x4F,79,Hospital Room Key,story item,,,,,,Hospital: 14,,
+0x50,80,(no name),story item,,,,,,"Room 302, second half: 1",,Only stands for the place in Room 302 where a page of the Red Diary and the Small Key are found.
+0x51,81,Small Key,story item,,,,,,"Room 302, second half: 1",,
+0x52,82,Cynthia's Commuter Ticket,story item,,,,,,Subway World: 20,,
+0x53,83,Shabby Doll,story item,,,,,,Apartment World: 1,,
+0x54,84,Apartment Keys,story item,,,,,,Apartment World: 9,,
+0x55,85,Crested Medallion,story item,,,,,,"Forest World, second visit: 16",,
+0x56,86,Pickaxe of Hope,story item,,,,,,"Apartment World, second visit: 21",,
+0x57,87,Umbilical Cord,story item,,,,,,"Apartment World, second visit: 9",,
+0x58,88,Spear of the Holy Mother,story item,,,,,,(by an event),,The final battle puts it on the belt and takes it away again.
+0x59,89,(no name),story item,,,,,,"Room 302, second half: 1",,Only stands for the place in Room 302 where Kid's Letter and the Toy Key are found.
+0x5A,90,Toy Key,story item,,,,,,"Room 302, second half: 1",,
+0x5B,91,Filthy Coin,story item,,,,,,"Subway World, second visit: 18",,
+0x5C,92,1 Coin,story item,,,,,,(by an event),,
+0x5D,93,Murder Scene Key,story item,,,,,,Subway World: 21,,
+0x5E,94,Train Handle,story item,,,,,,Subway World: 24,,
+0x5F,95,Doll's Head,story item,,,,,,"Forest World, second visit: 15",,
+0x60,96,Doll's Right Arm,story item,,,,,,"Forest World, second visit: 1",,
+0x61,97,Doll's Left Arm,story item,,,,,,"Forest World, second visit: 7",,
+0x62,98,Doll's Right Leg,story item,,,,,,"Forest World, second visit: 10",,
+0x63,99,Doll's Left Leg,story item,,,,,,"Forest World, second visit: 18",,
+0x64,100,Water Prison Generator Room Key,story item,,,,,,(by an event),,
+0x65,101,Prisoner's Shirt,story item,,,,,,Water Prison World: 39,,
+0x66,102,Billiard Ball,story item,,,,,,"Building World, second visit: 11",,
+0x67,103,Stuffed Cat,story item,,,,,,"Building World, second visit: 7",,
+0x68,104,Volleyball,story item,,,,,,"Building World, second visit: 5",,
+0x69,105,Cake Candles,story item,,,,,,"Building World, second visit: 8",,
+0x6A,106,Cake Candles,story item,,,,,,(we found no place),,
+0x6B,107,Ghost's Key,story item,,,,,,(by an event),,
+0x6C,108,Dirty Stone,story item,,,,,,(we found no place),,
+0x6D,109,Dirty Stone,story item,,,,,,(we found no place),,
+0x6E,110,Dirty Stone,story item,,,,,,(we found no place),,
+0x6F,111,Dirty Stone,story item,,,,,,(we found no place),,
+0x70,112,Dirty Stone,story item,,,,,,(we found no place),,
+0x71,113,Channelling Stone,story item,,,,,,(we found no place),,
+0x72,114,Channelling Stone,story item,,,,,,(we found no place),,
+0x73,115,Channelling Stone,story item,,,,,,(we found no place),,
+0x74,116,Channelling Stone,story item,,,,,,(we found no place),,
+0x75,117,Channelling Stone,story item,,,,,,(we found no place),,
+0x76,118,Temptation Placard,story item,,,,,,Subway World: 25,,
+0x77,119,Source Placard,story item,,,,,,Forest World: 20,,
+0x78,120,Watchfulness Placard,story item,,,,,,Water Prison World: 38,,
+0x79,121,Chaos Placard,story item,,,,,,Building World: 16,,
+0x7A,122,Albert's Sports Key,story item,,,,,,Building World: 23,,
+0x7B,123,Nurse's Uniform,story item,,,,,,"Apartment World, second visit: 20",,There only after ending 1 or 2 was seen once and while the nurse outfit is still locked; carried at ending 1 or 2 it unlocks the outfit.
+0x7C,124,Water Prison Exit Key,story item,,,,,,Water Prison World: 32,,
+0x7D,125,(no name),story item,,,,,,(we found no place),,A leftover without a name.
+0x80,128,Eileen's Bag,Eileen's weapon,,10 / 8 / 20,blow / only on a fallen enemy,0x34 / 0x35 / 0x38,,Hospital: 4,,The third damage is for an enemy that is down.
+0x81,129,Submachine Gun,Eileen's weapon,,8,bullet,0x48,,"Apartment World: 5; Apartment World, second visit: 5",,There only with a best score of 90 or more.
+0x82,130,Nightstick,Eileen's weapon,,30 / 25,blow,0x39 / 0x3A,,"Water Prison World, second visit: 23",,
+0x83,131,Riding Crop,Eileen's weapon,,15 / 15 / 20,blow / only on a fallen enemy,0x3E / 0x3F / 0x42,,"Subway World, second visit: 7",,The third damage is for an enemy that is down.
+0x84,132,Chain,Eileen's weapon,,20 / 20 / 20,blow / only on a fallen enemy,0x43 / 0x44 / 0x47,,"Forest World, second visit: 23",,The third damage is for an enemy that is down.
+0x88,136,First Letter,memo,,,,,,Room 302: 1,101,
+0x89,137,Book Scrap,memo,,,,,,Room 302: 1,102,
+0x8A,138,Red Diary - April 8,memo,,,,,,Room 302: 1,103,
+0x8B,139,Red Diary - April 4,memo,,,,,,Room 302: 1,104,
+0x8C,140,Holy Scripture Scrap,memo,,,,,,Forest World: 20,105,
+0x8D,141,Mike's Diary,memo,,,,,,Apartment World: 22,106,
+0x8E,142,Superintendent's Memo,memo,,,,,,Room 302: 1,107,
+0x8F,143,Superintendent's Diary (Umbilical Cord),memo,,,,,,Apartment World: 9,108,
+0x90,144,Red Diary - May 2,memo,,,,,,Room 302: 1,109,
+0x91,145,Red Diary - May 14,memo,,,,,,Room 302: 1,110,
+0x92,146,Red Diary - May 20,memo,,,,,,Room 302: 1,111,
+0x93,147,Red Diary Scrap,memo,,,,,,Room 302: 1,112,
+0x94,148,Red Diary Scrap (cont.),memo,,,,,,Room 302: 1,113,
+0x95,149,Mike's Love Letter,memo,,,,,,Room 302: 1,114,
+0x96,150,Red Diary - July 13,memo,,,,,,"Room 302, second half: 1",115,
+0x97,151,Red Diary - July 20,memo,,,,,,"Room 302, second half: 1",116,
+0x98,152,Descent of the Holy Mother-The 21 Sacraments,memo,,,,,,Forest World: 22,117,
+0x99,153,Crimson Tome,memo,,,,,,(by an event),118,
+0x9A,154,Old Picture Book,memo,,,,,,(by an event),119,
+0x9B,155,Red Diary - June 11,memo,,,,,,"Room 302, second half: 1",120,
+0x9C,156,Red Diary - June 14,memo,,,,,,"Room 302, second half: 1",121,
+0x9D,157,Red Diary - ??/??,memo,,,,,,"Room 302, second half: 1",122,
+0x9E,158,Red Diary - July 17,memo,,,,,,"Room 302, second half: 1",134,
+0x9F,159,Red Diary - July 18,memo,,,,,,"Room 302, second half: 1",135,
+0xA0,160,Red Diary - July 23,memo,,,,,,Room 302: 1,137,
+0xA1,161,Red Diary - July 25,memo,,,,,,"Room 302, second half: 1",139,
+0xA2,162,Red Diary - July 28,memo,,,,,,"Room 302, second half: 1",149,
+0xA3,163,Red Diary - July 29,memo,,,,,,"Room 302, second half: 1",150,
+0xA4,164,Red Diary - August 2,memo,,,,,,(by an event),138,
+0xA5,165,Red Diary - August 3,memo,,,,,,(by an event),145,
+0xA6,166,Red Diary - August 4,memo,,,,,,(by an event),146,
+0xA7,167,Red Diary - August 5,memo,,,,,,(by an event),147,
+0xA8,168,Red Diary - August 7,memo,,,,,,"Room 302, second half: 1",151,
+0xA9,169,Superintendent's Diary (Man with the Coat),memo,,,,,,Spiral stairs: 5,136,
+0xAA,170,Joseph's Letter,memo,,,,,,"Room 302, second half: 4",123,
+0xAB,171,Joseph's Article,memo,,,,,,Apartment World: 22,148,
+0xAC,172,Nurse's Memo,memo,,,,,,(by an event),124,
+0xAD,173,Kid's Letter,memo,,,,,,"Room 302, second half: 1",133,
+0xAE,174,Note from the Bloody Prisoner's Shirt,memo,,,,,,"Room 302, second half: 3",125,
+0xAF,175,Bartender's Memo,memo,,,,,,Building World: 14,126,
+0xB0,176,Later Bartender's Memo,memo,,,,,,"Building World, second visit: 14",127,
+0xB1,177,Reminisces,memo,,,,,,"Building World, second visit: 3",128,
+0xB2,178,Jasper's Memo Pad,memo,,,,,,Forest World: 5,140,
+0xB3,179,Jasper's Burned Memo,memo,,,,,,"Forest World, second visit: 23",141,
+0xB4,180,Wheelchair Doll Text,memo,,,,,,(by an event),152,
+0xB5,181,Exploration Memo,memo,,,,,,Water Prison World: 1,142,
+0xB6,182,Guard's Diary,memo,,,,,,Water Prison World: 34,143,
+0xB7,183,Waterwheel Room Plate Message,memo,,,,,,Water Prison World: 32,144,
+0xB8,184,Prison Diary,memo,,,,,,Water Prison World: 24,129,
+0xB9,185,1F Surveillance Room Report,memo,,,,,,Water Prison World: 3,130,
+0xBA,186,2F Surveillance Room Report,memo,,,,,,Water Prison World: 13,131,
+0xBB,187,Secret Number Memo,memo,,,,,,Water Prison World: 23,132,
