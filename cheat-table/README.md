@@ -21,8 +21,8 @@ Only the GOG version is supported. With any other version the table says so and 
 | Enemies | a window with every enemy in the room (defeat, knock down, pin, freeze, speed, size, fetch, remove, bring back), new enemy from anywhere in the game, arena with rounds, ambushes, defeat all, size of all, ignore Henry, hurt each other, health factor, stand still |
 | Travel | go to a room by name, save a spot and return, walk through walls, fly |
 | Randomizer | one seed for all: items, extra finds, weapons, key items, hall doors, all open doors, extra enemies (none to three in a room), sounds, music, fog, one surprise in every room; a line that says what it does where you are, and a list of where everything is |
-| Story | story flags by name, difficulty, ending, endings seen, results screen, unlocks, skip every movie |
-| Camera and picture | shoulder camera, first person, free camera, no zoom while running, no scripted angles, upside down, width of view, distance, freeze, film grain, fog, bars, brightness, game speed |
+| Story | 571 story flags by name or number, each with what it stands for, difficulty, ending, endings seen, results screen, unlocks, skip every movie |
+| Picture and sound | a list of every sound of the game to play and stop, shoulder camera, first person, free camera, no zoom while running, no scripted angles, upside down, width of view, distance, freeze, film grain, fog, bars, brightness, game speed |
 | Table and window | the game stays on the screen and keeps its sound while you use another window (on by itself), reset everything |
 
 The menu "Silent Hill 4" keeps what is on now for every start, copies your save, resets everything and changes the language. "Compact Mode" hides the scan part of Cheat Engine and shows only the table.
@@ -78,6 +78,12 @@ Copy `languages/en.txt`, name the copy by its language (`de.txt`, `fr.txt`), tra
 ## Tried
 
 Tried in the game (December 2026, GOG version without mods, Cheat Engine 7.7). "First" to "fourth" are the versions of this table.
+
+**Story flags and sounds (25 December):**
+
+- **Sounds:** all 489 that the table can play were started once in the running game, and each was heard (measured at the game's sound output). Stop, a door, the game's menu, a cutscene, closing the window, "Reset everything", closing Cheat Engine and a crash of it were tried while a sound played: the sounds of the place came back each time. After a crash the sound goes on until the next door. A second piece of music begins when the one before has faded out, up to two seconds later. The cutscene was only the game's own cutscene mode, not a scene of the story.
+- **Story flags:** the list, the search, the groups, the explanations, and one harmless flag switched off and on. What each of the 571 flags does was read from the game's code, not tried.
+- **Found and fixed on the way:** when one list window was closed, another open one could lose all its lines (all versions had this).
 
 **Fourth version:**
 
