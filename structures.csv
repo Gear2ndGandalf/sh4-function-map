@@ -53,7 +53,7 @@ AmbientParams,112,effect,0x010,unsigned char[4],tint,4,"rgb of the full-canvas t
 AmbientParams,112,effect,0x014,,,12,not known
 AmbientParams,112,effect,0x020,Vec4A,wind,16,motion per second (times the mote's speed); w not blended
 AmbientParams,112,effect,0x030,Vec4A,boxMin,16,box relative to the camera; w not blended
-AmbientParams,112,effect,0x040,Vec4A,boxMax,16,
+AmbientParams,112,effect,0x040,Vec4A,boxMax,16,"Corner with the largest x, y and z of the box in which the floating dust motes move, in game units; measured from the camera only on the axes the box follows, else from the world origin. A mote that leaves comes back in on the other side."
 AmbientParams,112,effect,0x050,float,range,4,"view depth: full at range * 0.3125, gone at range * 0.1625"
 AmbientParams,112,effect,0x054,float,scaleY,4,vertical scale of the mote's ring
 AmbientParams,112,effect,0x058,float,spin,4,factor of each mote's spin speed
@@ -83,8 +83,8 @@ AnimSoundEvent,4,enemy,0x000,unsigned short,frame,2,
 AnimSoundEvent,4,enemy,0x002,char,dir,1,"> 0: only when playing forward, < 0: only backward, 0: both"
 AnimSoundEvent,4,enemy,0x003,unsigned char,bone,1,the sound is placed at this bone
 AnimSoundTable,12,enemy,0x000,int,sound,4,passed to SoundPlayAtPos; 0 = SoundPlayFootstep chooses the footstep sound of the floor
-AnimSoundTable,12,enemy,0x004,int,num,4,
-AnimSoundTable,12,enemy,0x008,AnimSoundEvent[1],events,4,
+AnimSoundTable,12,enemy,0x004,int,num,4,"Number of entries in the event list, that is how many animation frames trigger a sound (footsteps and the like)."
+AnimSoundTable,12,enemy,0x008,AnimSoundEvent[1],events,4,"List of sound triggers: each names an animation frame, the play direction it counts for, and the bone the sound comes from. The table's sound, or the floor's footstep sound, plays when the frame is passed."
 Arena,16,system,0x000,char *,base,4,
 Arena,16,system,0x004,char *,cur,4,end of the last allocation
 Arena,16,system,0x008,char *,end,4,
@@ -114,7 +114,7 @@ ArmState,288,enemy,0x0C0,Vec4[2],rot,32,rotation (quaternion) of each hand
 ArmState,288,enemy,0x0E0,float[2],pitch,8,"the pitch angle of the last frame; 2^127 after a reset, which means none yet"
 ArmState,288,enemy,0x0E8,float[2],hit_time,8,"grows by the frame time on a hit, halves without one. Below 0.5 the tip is carried along with 0.7 of the move of its point"
 ArmState,288,enemy,0x0F0,float[2],hit_limit,8,"hit_time starts again at 0 above this; 0.5 to 1.5 at random, 0 after a reset"
-ArmState,288,enemy,0x0F8,ArmParam *,param,4,
+ArmState,288,enemy,0x0F8,ArmParam *,param,4,"Settings of this ghost's arms: length limits, hand length, collision radius, angle limits (radians), drag and top speed. Set when the arms are set up."
 ArmState,288,enemy,0x0FC,int,mode,4,"1, 2, 4 (move to return_pos), 6 (set by mode 4 when both arrived); 5 and above stop"
 ArmState,288,enemy,0x100,int,sway_on,4,"1 = the sway gets random pushes (MathSpringUpdate), 0 = it dies away"
 ArmState,288,enemy,0x104,int,reset,4,GhostArmStateUpdate calls GhostArmStateReset first
@@ -158,19 +158,19 @@ BonePoint,112,effect,0x020,EffectSwirlCtl,fx,80,
 Box,68,hud,0x000,float,x,4,
 Box,68,hud,0x004,float,y,4,
 Box,68,hud,0x008,float,w,4,
-Box,68,hud,0x00C,float,h,4,
+Box,68,hud,0x00C,float,h,4,"Height of the menu box or cursor rectangle on screen, in canvas pixels; y is its top edge."
 Box,68,hud,0x010,float,prevX,4,rectangle before the last BoxSetRect
-Box,68,hud,0x014,float,prevY,4,
-Box,68,hud,0x018,float,prevW,4,
-Box,68,hud,0x01C,float,prevH,4,
+Box,68,hud,0x014,float,prevY,4,Top edge (y) of the box before its last move; start of the fading trail drawn from the old to the new rectangle.
+Box,68,hud,0x018,float,prevW,4,Width of the box before its last move or resize; used for the trail between the old and the new rectangle.
+Box,68,hud,0x01C,float,prevH,4,Height of the box before its last move or resize; used for the trail between the old and the new rectangle.
 Box,68,hud,0x020,float,border,4,"the fill reaches this far past the rectangle, the frame is half as wide; 2.0 at init"
 Box,68,hud,0x024,int,mode,4,index of the handler table 0x653B68
 Box,68,hud,0x028,unsigned int,color,4,colour of the outer edge of the trail frame
 Box,68,hud,0x02C,unsigned int,prevColor,4,colour of the inner edge
 Box,68,hud,0x030,,,4,not known
 Box,68,hud,0x034,int,frame,4,counted up by every update
-Box,68,hud,0x038,int,active,4,
-Box,68,hud,0x03C,int,drawTrail,4,
+Box,68,hud,0x038,int,active,4,"1 = the box is updated and drawn, 0 = it is switched off. 1 after setup; changed by BoxEnable and BoxDisable."
+Box,68,hud,0x03C,int,drawTrail,4,"1 = draw the faint trail between the old and the new rectangle when the box has moved or changed size, 0 = no trail. 1 after setup."
 Box,68,hud,0x040,int,,4,purpose not known: 0x10 at init
 BoxCornersA,32,enemy,0x000,Vec4,min,16,
 BoxCornersA,32,enemy,0x010,Vec4,max,16,
@@ -185,7 +185,7 @@ ButtonConfig,464,menu,0x014,int,option17,4,"OptionsConfig byte 0x17, written bac
 ButtonConfig,464,menu,0x018,KeyConfig,edit,216,the bindings being edited; saved on leaving
 ButtonConfig,464,menu,0x0F0,KeyConfig,saved,216,the bindings when the screen opened
 ButtonConfig,464,menu,0x1C8,int,fade,4,"0 = shown .. 0x80 = black, in steps of 8"
-ButtonConfig,464,menu,0x1CC,unsigned char,revert,1,
+ButtonConfig,464,menu,0x1CC,unsigned char,revert,1,"1 = leave the button configuration screen with the old key bindings and options, because the player answered no to the question about changing them; 0 = keep the edited ones."
 ButtonConfig,464,menu,0x1CD,,,3,not known
 Camera,656,camera,0x000,Mtx44,world,64,"rows: right, down, forward, eye"
 Camera,656,camera,0x040,float,fov,4,"radians, 0.01 .. 3.1315928"
@@ -231,18 +231,18 @@ CamFrameInfo,192,camera,0x0B4,int,openingSet,4,1 once the opening view of Room 3
 CamFrameInfo,192,camera,0x0B8,,,8,not known
 CamLayerLine,8,camera,0x000,float,z,4,
 CamLayerLine,8,camera,0x004,int,layer,4,
-CamList,20,camera,0x000,int,stage,4,
-CamList,20,camera,0x004,int,room,4,
+CamList,20,camera,0x000,int,stage,4,Stage (world) number this camera list belongs to; compared with the current stage when a room's cameras are looked up.
+CamList,20,camera,0x004,int,room,4,Room number within the stage this camera list belongs to; compared with the current room when its cameras are looked up.
 CamList,20,camera,0x008,CamRecord *,recs,4,kind 0 and 1: the records
 CamList,20,camera,0x008,CamPlacement *,placements,4,kind 2: the placed templates (CameraInstantiateTemplateRecords)
-CamList,20,camera,0x00C,int,count,4,
+CamList,20,camera,0x00C,int,count,4,Number of cameras in the room's list. A list of placed templates is cut to 15.
 CamList,20,camera,0x010,int,kind,4,"0, 1 = the records, 2 = placements of templates (CameraInstantiateTemplateRecords)"
-CamPlacement,36,camera,0x000,CamRecord *,rec,4,
+CamPlacement,36,camera,0x000,CamRecord *,rec,4,"The camera template that is copied into the room; its zones and points are then mirrored, turned and moved by this placement."
 CamPlacement,36,camera,0x004,Vec3,pivot,12,subtracted before the rotation
-CamPlacement,36,camera,0x010,Vec3,pos,12,
-CamPlacement,36,camera,0x01C,float,rotY,4,
-CamPlacement,36,camera,0x020,short,mirrorX,2,
-CamPlacement,36,camera,0x022,short,mirrorZ,2,
+CamPlacement,36,camera,0x010,Vec3,pos,12,"Position in the room where the camera template is put (x, y, z in game units), after the pivot was subtracted and the turn and mirroring applied."
+CamPlacement,36,camera,0x01C,float,rotY,4,"Turn of the placed camera template about the vertical axis, in radians."
+CamPlacement,36,camera,0x020,short,mirrorX,2,"1 = the camera template is mirrored along its x axis before it is turned and placed, 0 = not mirrored."
+CamPlacement,36,camera,0x022,short,mirrorZ,2,"1 = the camera template is mirrored along its z axis before it is turned and placed, 0 = not mirrored."
 CamRail,48,camera,0x000,Vec4,target,16,
 CamRail,48,camera,0x010,Vec4,eye,16,
 CamRail,48,camera,0x020,int,first,4,1 until the first update
@@ -446,7 +446,7 @@ ChestRectA,16,menu,0x008,float,w,4,
 ChestRectA,16,menu,0x00C,float,h,4,
 ChunkPool,16,anim,0x000,void *,head,4,first chunk
 ChunkPool,16,anim,0x004,int,size,4,item size rounded up to 16
-ChunkPool,16,anim,0x008,int,chunk_size,4,
+ChunkPool,16,anim,0x008,int,chunk_size,4,Size in bytes of one memory chunk of the pool: room for 32 items plus 16 bytes for the used-item bits and the link to the next chunk.
 ChunkPool,16,anim,0x00C,int,count,4,items in use
 CinemaBar,152,hud,0x000,Sprite2,spr,120,
 CinemaBar,152,hud,0x078,unsigned int,color,4,
@@ -457,8 +457,8 @@ CinemaBar,152,hud,0x088,int,h,4,
 CinemaBar,152,hud,0x08C,int,show,4,
 CinemaBar,152,hud,0x090,int,ready,4,the sprite has been set up
 CinemaBar,152,hud,0x094,,,4,not known
-CollBox,32,enemy,0x000,Vec4,min,16,
-CollBox,32,enemy,0x010,Vec4,max,16,
+CollBox,32,enemy,0x000,Vec4,min,16,"Corner of the collision box with the smallest x, y and z, in game units. The sides of the box are parallel to the axes."
+CollBox,32,enemy,0x010,Vec4,max,16,"Corner of the collision box with the largest x, y and z, in game units. The sides of the box are parallel to the axes."
 CollBoxA,32,collision,0x000,Vec4,min,16,
 CollBoxA,32,collision,0x010,Vec4,max,16,
 CollBoxNode,44,collision,0x000,float,max_x,4,
@@ -490,8 +490,8 @@ CollSegment,32,collision,0x000,Vec4,a,16,
 CollSegment,32,collision,0x010,Vec4,b,16,
 CollSegmentA,32,collision,0x000,Vec4,a,16,
 CollSegmentA,32,collision,0x010,Vec4,b,16,
-CollSphere,20,enemy,0x000,Vec4,pos,16,
-CollSphere,20,enemy,0x010,float,radius,4,
+CollSphere,20,enemy,0x000,Vec4,pos,16,"Centre of the collision sphere (x, y, z in game units)."
+CollSphere,20,enemy,0x010,float,radius,4,"Radius of the collision sphere, in game units."
 CollSphereA,32,collision,0x000,Vec4,pos,16,
 CollSphereA,32,collision,0x010,float,radius,4,
 CollSphereA,32,collision,0x014,,,12,not known
@@ -504,8 +504,8 @@ CTextureRenderer,384,movie,0x16C,unsigned char *[2],m_buf,8,the two 640 x 480 x 
 CTextureRenderer,384,movie,0x174,int,m_index,4,the buffer DoRenderSample writes
 CTextureRenderer,384,movie,0x178,int,m_newFrame,4,1 while a written frame was not fetched
 CTextureRenderer,384,movie,0x17C,,,4,not known
-CutDemoHandler,20,event,0x000,int,id,4,
-CutDemoHandler,20,event,0x004,void (*)(Task *),start,4,
+CutDemoHandler,20,event,0x000,int,id,4,Number of the cutscene these special callbacks belong to; compared with the running cutscene's number to find its handler.
+CutDemoHandler,20,event,0x004,void (*)(Task *),start,4,"Function called when the cutscene starts, for example to load an extra model or set up a screen effect; 0 = none."
 CutDemoHandler,20,event,0x008,void (*)(Task *),frame,4,CutDemoFrame: only when the cutscene frame differs from the previous one
 CutDemoHandler,20,event,0x00C,void (*)(Task *),end,4,when the cutscene ends
 CutDemoHandler,20,event,0x010,void (*)(Task *),draw,4,in the drawing part of each frame
@@ -677,9 +677,9 @@ DemoHeader,40,event,0x010,int,blockSize,4,bytes of one frame block
 DemoHeader,40,event,0x014,int,headerSize,4,bytes of this header with its records
 DemoHeader,40,event,0x018,Vec4,offset,16,added to every position channel
 DemoLight,256,event,0x000,char[112],bone,112,the object's SgBone: where the light is
-DemoLight,256,event,0x070,SgLight,light,80,
-DemoLight,256,event,0x0C0,Vec4,color,16,
-DemoLight,256,event,0x0D0,int,kind,4,
+DemoLight,256,event,0x070,SgLight,light,80,"The renderer light that is filled during the scene from this cutscene light track: position, direction, colour, range and cone."
+DemoLight,256,event,0x0C0,Vec4,color,16,"Colour of the cutscene light (red, green, blue as floats). For a light that casts shadows, w is the shadow strength and not part of the colour."
+DemoLight,256,event,0x0D0,int,kind,4,"Light type of the cutscene light, in the renderer's numbering; 1 at setup, 4 = cone (spot) light. Objects 250 and 251 are always given types 6 and 5 instead."
 DemoLight,256,event,0x0D4,float[6],value,24,"DemoLightGetValue(obj, i, out)"
 DemoLight,256,event,0x0EC,int,id,4,object id of the track (200..299)
 DemoLight,256,event,0x0F0,int,handle,4,"handle of the renderer's light, -1 = not created yet"
@@ -691,12 +691,12 @@ DemoPlayer,240,event,0x0E4,DemoHeader *,header,4,set in state 2 of CutsceneUpdat
 DemoPlayer,240,event,0x0E8,,,8,not known
 DemoStream,52,event,0x000,DemoHeader *,header,4,buffer of the header
 DemoStream,52,event,0x004,char *[3],block,12,buffers of three frame blocks
-DemoStream,52,event,0x010,int,headerDone,4,
+DemoStream,52,event,0x010,int,headerDone,4,"1 = the header of the cutscene file has been read, 0 = the next piece of data handed in must begin with the header."
 DemoStream,52,event,0x014,int[3],full,12,the block buffer holds a whole block
 DemoStream,52,event,0x020,int,write,4,block buffer being filled
 DemoStream,52,event,0x024,char *,src,4,data handed in and not used yet
-DemoStream,52,event,0x028,int,remaining,4,
-DemoStream,52,event,0x02C,int,need,4,
+DemoStream,52,event,0x028,int,remaining,4,Bytes of the cutscene data piece handed in that are not used yet; at 0 the reader wants the next piece of the file.
+DemoStream,52,event,0x02C,int,need,4,Bytes still missing to complete the cutscene frame block that is being filled; starts at the full block size.
 DemoStream,52,event,0x030,int,read,4,oldest full block buffer
 DemoTrackChannel,8,system,0x000,short,type,2,row of the channel tables
 DemoTrackChannel,8,system,0x002,short,index,2,passed to the row's resolve function
@@ -728,14 +728,14 @@ DemoTrackType,12,event,0x008,"void * (*)(void *, unsigned int)",resolve,4,
 DofState,40,sprite,0x000,int[4],level,16,depth-buffer values of the four blur planes (clamped to the camera's z range)
 DofState,40,sprite,0x010,,,4,not known
 DofState,40,sprite,0x014,float[5],dist,20,"view distances of the planes: centre - n * step, clamped to near .. far"
-DogChain,96,enemy,0x000,unsigned int,flags,4,
+DogChain,96,enemy,0x000,unsigned int,flags,4,"State bits of this link of the Sniffer Dog's chain: 1 = nothing between it and the link before, 2 = it hits the world, 4 = it hits while the link before is free, 8 = bent past its limit."
 DogChain,96,enemy,0x004,unsigned int,flags2,4,"the flags of the step before (DogChainStep); bit 0: jitter, bit 1: no velocity"
 DogChain,96,enemy,0x008,,,8,not known
-DogChain,96,enemy,0x010,Vec4,pos,16,
+DogChain,96,enemy,0x010,Vec4,pos,16,"World position of this link of the Sniffer Dog's chain, in game units. Link 0 is fixed to the dog, the others hang from the link before."
 DogChain,96,enemy,0x020,Vec4,old,16,pos before the step (DogChainStep)
-DogChain,96,enemy,0x030,Vec4,vel,16,
+DogChain,96,enemy,0x030,Vec4,vel,16,"Velocity of this chain link; 0 while it touches the world, else the horizontal offset from its old position to the link before. It is written but seems to have no effect."
 DogChain,96,enemy,0x040,float,weight,4,5.0 (DogChainInit); DogChainStep adds weight * 19.6 to pos.y
-DogChain,96,enemy,0x044,float,length,4,
+DogChain,96,enemy,0x044,float,length,4,"Distance to the next link of the Sniffer Dog's chain in game units, measured from the model's bones at the start and kept constant. Not set for the last link."
 DogChain,96,enemy,0x048,float,limit,4,bend angle limit (DogChainSetLimits)
 DogChain,96,enemy,0x04C,SgBone *,bone,4,bone 0x1A + index (DogChainInit)
 DogChain,96,enemy,0x050,Vec4,rot,16,world rotation of the bone at the start (DogChainInit)
@@ -744,17 +744,17 @@ DogChainHit,20,enemy,0x010,float,dist,4,
 DoorLink,8,door,0x000,unsigned char,room,1,the room the door is in
 DoorLink,8,door,0x001,unsigned char,door,1,door id
 DoorLink,8,door,0x002,unsigned char,roomA,1,"first destination: room and door of arrival, 0xFF = none"
-DoorLink,8,door,0x003,unsigned char,doorA,1,
+DoorLink,8,door,0x003,unsigned char,doorA,1,Door of arrival in the first destination room; goes with the first room number. 0xFF = no first destination.
 DoorLink,8,door,0x004,unsigned char,roomB,1,"second destination, 0xFF = none"
-DoorLink,8,door,0x005,unsigned char,doorB,1,
+DoorLink,8,door,0x005,unsigned char,doorB,1,Door of arrival in the second destination room; goes with the second room number. 0xFF = no second destination.
 DoorLink,8,door,0x006,,,2,not known
-DoorLock,32,door,0x000,int,door,4,
+DoorLock,32,door,0x000,int,door,4,"Number of the door that is locked, within the stage; -1 ends the list. A door can have several locks, and all must be open."
 DoorLock,32,door,0x004,int,type,4,0..6
-DoorLock,32,door,0x008,int[6],arg,24,
+DoorLock,32,door,0x008,int[6],arg,24,"Six values whose meaning depends on the lock type. One-sided and key locks: story flag that means open, room it opens from, messages and (key locks) key item. Other types: message, or story flags to test."
 DoorView,24,event,0x000,int,view,4,"cutscene id; 0 = the plain view, 0x3E7 = the plain view that sets flag"
 DoorView,24,event,0x004,int (*)(void),cond,4,NULL or 0 = the row is not taken
 DoorView,24,event,0x008,int,flag,4,story flag set by the finish handler (0 = none)
-DoorView,24,event,0x00C,unsigned int *,files,4,
+DoorView,24,event,0x00C,unsigned int *,files,4,"List of the files (models, textures, scene data) that the view through the door peephole or the wall hole needs; loaded by its event."
 DoorView,24,event,0x010,void (*)(void),start,4,"called when the row is taken, NULL = none"
 DoorView,24,event,0x014,unsigned char,skip,1,copied to DoorViewWork.skip
 DoorView,24,event,0x015,,,3,not known
@@ -828,15 +828,15 @@ EffectDropParams,28,effect,0x00C,float,floorY,4,a drop below it (y greater) land
 EffectDropParams,28,effect,0x010,int,,4,"purpose not known: not written by the creators, not read"
 EffectDropParams,28,effect,0x014,float,size,4,splash quad size at the end of its life; <= 0: no splash quad
 EffectDropParams,28,effect,0x018,float,life,4,seconds of the splash; the particle is killed after it
-EffectEmitter,160,effect,0x000,EffectDesc,desc,128,
+EffectEmitter,160,effect,0x000,EffectDesc,desc,128,"Settings and running state of the particle emitter: spawn area, direction, speed, spread, interval, delay, limit, texture file and counters. Copied from the caller's block on creation."
 EffectEmitter,160,effect,0x080,void *,user,4,"copy of the caller's parameter block, or NULL"
-EffectEmitter,160,effect,0x084,char *,particles,4,
-EffectEmitter,160,effect,0x088,int,stride,4,
+EffectEmitter,160,effect,0x084,char *,particles,4,"Memory block with all particles of this emitter, one after the other; count and particle size are in the neighbouring fields."
+EffectEmitter,160,effect,0x088,int,stride,4,Size of one particle in bytes; the distance from one particle to the next in the emitter's memory block.
 EffectEmitter,160,effect,0x08C,int,count,4,"pool size: 64, fewer if the arena is short"
-EffectEmitter,160,effect,0x090,"void (*)(void *, EffectEmitter *, void *)",spawn,4,
+EffectEmitter,160,effect,0x090,"void (*)(void *, EffectEmitter *, void *)",spawn,4,"Function that sets up one new particle (position, speed, look) each time the emitter spawns one."
 EffectEmitter,160,effect,0x094,"int (*)(void *, int, EffectEmitter *, void *)",done,4,returns 1 to end the emitter; may be NULL
-EffectEmitter,160,effect,0x098,"void (*)(void *, int, EffectEmitter *, void *)",update,4,
-EffectEmitter,160,effect,0x09C,"void (*)(void *, int, EffectEmitter *, void *)",draw,4,
+EffectEmitter,160,effect,0x098,"void (*)(void *, int, EffectEmitter *, void *)",update,4,"Function that moves and ages all particles of the emitter, called on every update step after spawning."
+EffectEmitter,160,effect,0x09C,"void (*)(void *, int, EffectEmitter *, void *)",draw,4,Function that draws all particles of the emitter; not called while the start delay hides the emitter.
 EffectEmitterRow,32,effect,0x000,Vec4,pos,16,
 EffectEmitterRow,32,effect,0x010,float,width,4,Length of the line on z that the particles come from
 EffectEmitterRow,32,effect,0x014,float,size,4,
@@ -1051,7 +1051,7 @@ EileenIdleVariant,12,eileen,0x006,short,weight,2,chance weight of the roll
 EileenIdleVariant,12,eileen,0x008,float,speed,4,
 EileenMonsterMemory,8,eileen,0x000,int,id,4,what EnemyGetSpawnId returns for the enemy's task; 0 = free
 EileenMonsterMemory,8,eileen,0x004,int,timer,4,"ticks left, 300 when set"
-EileenPath,608,eileen,0x000,PointList,route,520,
+EileenPath,608,eileen,0x000,PointList,route,520,"Route Eileen follows: up to 32 points, their number, and whether they are room or stage coordinates. Filled by the route search."
 EileenPath,608,eileen,0x208,,,8,not known
 EileenPath,608,eileen,0x210,PointList *,list,4,"&route, set by EileenPathReset"
 EileenPath,608,eileen,0x214,,,12,not known
@@ -1132,8 +1132,8 @@ EileenTalkReaction,6,eileen,0x005,,,1,not known
 EileenTalkSlot,52,eileen,0x000,int,delay,4,ticks before check is asked at all
 EileenTalkSlot,52,eileen,0x004,int,counter,4,counts down while check says yes; below 0 the slot wants to start
 EileenTalkSlot,52,eileen,0x008,int,hold,4,what counter is reset to
-EileenTalkSlot,52,eileen,0x00C,void (*)(EileenTalkSlot *),init,4,
-EileenTalkSlot,52,eileen,0x010,int (*)(EileenWork *),check,4,
+EileenTalkSlot,52,eileen,0x00C,void (*)(EileenTalkSlot *),init,4,"Function that sets the starting delay and waiting time of this kind of Eileen's spoken lines, called when the slot is set up or reset; 0 = none."
+EileenTalkSlot,52,eileen,0x010,int (*)(EileenWork *),check,4,"Function that tests whether Eileen may say this kind of line now (distance to Henry, danger, story flags ...): 1 = yes, 0 = no. Asked every tick once the delay is over."
 EileenTalkSlot,52,eileen,0x014,"int (*)(EileenWork *, EileenTalkSlot *)",start,4,1 = started
 EileenTalkSlot,52,eileen,0x018,"int (*)(EileenWork *, EileenTalkSlot *)",run,4,NULL = slot not in use
 EileenTalkSlot,52,eileen,0x01C,int,active,4,"1 = started, run is called every tick"
@@ -1349,7 +1349,7 @@ EnemyActionState,8,enemy,0x004,int,state,4,
 EnemyBar,48,enemy,0x000,Vec4,pos,16,
 EnemyBar,48,enemy,0x010,Vec4[2],end,32,
 EnemyBoneHold,20,enemy,0x000,Vec3,pos,12,world position of the end bone while free is 0
-EnemyBoneHold,20,enemy,0x00C,SgIkHandle *,ik,4,
+EnemyBoneHold,20,enemy,0x00C,SgIkHandle *,ik,4,Inverse kinematics chain (for example a leg or arm) of the enemy whose target bone is held in place or let go.
 EnemyBoneHold,20,enemy,0x010,int,free,4,"1 = the bone follows the animation, 0 = it is held at pos"
 EnemyCapsuleList,16,enemy,0x000,PoolList,list,12,
 EnemyCapsuleList,16,enemy,0x00C,int,lastId,4,"id given last, 0 = none yet"
@@ -1462,10 +1462,10 @@ EnemyPath,576,enemy,0x234,int,valid,4,
 EnemyPath,576,enemy,0x238,,,8,not known
 EnemyPathMark,4,enemy,0x000,short,index,2,
 EnemyPathMark,4,enemy,0x002,unsigned short,kind,2,
-EnemyPathNode,32,enemy,0x000,EnemyPathPoint,point,16,
+EnemyPathNode,32,enemy,0x000,EnemyPathPoint,point,16,"Position of the path or table point, with a small type code. Stage coordinates for a stage path (kind 0), room coordinates for the other kinds."
 EnemyPathNode,32,enemy,0x010,int,kind,4,"0 / 1 = on a path of that kind (0 = stage, 1 = room coordinates), 2 / 3 = a point of the two extra tables"
-EnemyPathNode,32,enemy,0x014,int,index,4,
-EnemyPathNode,32,enemy,0x018,int,valid,4,
+EnemyPathNode,32,enemy,0x014,int,index,4,"Number of the point: its row in the table of wall points or free points, which also marks it as taken by an enemy; 0 for a point on a path."
+EnemyPathNode,32,enemy,0x018,int,valid,4,"1 = this place holds a usable point, 0 = empty, because no route or point was found."
 EnemyPathNode,32,enemy,0x01C,,,4,not known
 EnemyPathPoint,16,enemy,0x000,float,x,4,
 EnemyPathPoint,16,enemy,0x004,float,y,4,
@@ -1521,7 +1521,7 @@ EnemySense,64,enemy,0x02C,float,near_range,4,of the plain range test that follow
 EnemySense,64,enemy,0x030,float,angle,4,half angle of the view cone
 EnemySense,64,enemy,0x034,float,height,4,"added to the eye, with the aim height of the target"
 EnemySense,64,enemy,0x038,int,mode,4,Test: 0 = seen or near; 1 = the same on the ground plane; 2 = neither seen nor near; 3 = the same on the ground plane
-EnemySense,64,enemy,0x03C,int,target,4,
+EnemySense,64,enemy,0x03C,int,target,4,"Who the enemy looks for: 0 = Henry (the player), 1 = Eileen, 2 = Cynthia, -1 = nobody."
 EnemyStat,40,enemy,0x000,float,maxHp,4,EnemyStatGetMaxHp: MmCreate passes it to EnemyHpInit as hp_max
 EnemyStat,40,enemy,0x004,float,gauge,4,EnemyStatGetGauge: MmCreate passes it to EnemyHpInit as gauge_max
 EnemyStat,40,enemy,0x008,float,gaugeRegen,4,"EnemyStatGetGaugeRegen: per second, EnemyGaugeRegen (0x450000) adds it to the gauge"
@@ -1566,10 +1566,10 @@ EnemyTexFuncs,16,enemy,0x008,void (*)(void),load,4,may be NULL
 EnemyTexFuncs,16,enemy,0x00C,void (*)(void),unload,4,may be NULL
 EnemyTexMarks,136,enemy,0x000,unsigned int[17],a,68,
 EnemyTexMarks,136,enemy,0x044,unsigned int[17],b,68,
-EnemyTexPiece,28,enemy,0x000,float,u0,4,
-EnemyTexPiece,28,enemy,0x004,float,v0,4,
-EnemyTexPiece,28,enemy,0x008,float,u1,4,
-EnemyTexPiece,28,enemy,0x00C,float,v1,4,
+EnemyTexPiece,28,enemy,0x000,float,u0,4,"Left edge of the texture piece, as a fraction of the texture width (0 to 1 = the whole texture)."
+EnemyTexPiece,28,enemy,0x004,float,v0,4,"Top edge of the texture piece, as a fraction of the texture height (0 to 1 = the whole texture)."
+EnemyTexPiece,28,enemy,0x008,float,u1,4,"Right edge of the texture piece, as a fraction of the texture width (0 to 1 = the whole texture)."
+EnemyTexPiece,28,enemy,0x00C,float,v1,4,"Bottom edge of the texture piece, as a fraction of the texture height (0 to 1 = the whole texture)."
 EnemyTexPiece,28,enemy,0x010,int,slot,4,texture slot 0 .. 16
 EnemyTexPiece,28,enemy,0x014,int,clamp,4,Low word of a PlayStation 2 CLAMP register: 5 = clamp to the texture; EnemyTexPieceSetPixels sets clamping to the pixel rectangle
 EnemyTexPiece,28,enemy,0x018,int,flags,4,"bits 0-1: quarter turns, bits 2-3: mirror (xor on the corner number)"
@@ -1829,10 +1829,10 @@ EventLink,12,event,0x004,EventLink *,next,4,
 EventLink,12,event,0x008,EventInst *,inst,4,
 EventLookList,260,event,0x000,Task *[64],tasks,256,
 EventLookList,260,event,0x100,int,count,4,
-EventObj,80,event,0x000,EventRecord *,record,4,
-EventObj,80,event,0x004,Task *,task,4,
+EventObj,80,event,0x000,EventRecord *,record,4,"The event this object in the room starts (examine, pick up, use ...), with its conditions. A pickup may have none; other kinds are removed without one."
+EventObj,80,event,0x004,Task *,task,4,The task (game actor) this event object belongs to; its type tells pickups and other kinds apart.
 EventObj,80,event,0x008,EventObj *,prev,4,Previous object in the list
-EventObj,80,event,0x00C,EventObj *,next,4,
+EventObj,80,event,0x00C,EventObj *,next,4,Next event object in the list of all event objects of the room; 0 = this is the last one.
 EventObj,80,event,0x010,Vec4,pos,16,"Position of the object. A second pickup or examine request never replaces the first one, whatever the distance."
 EventObj,80,event,0x020,short,difficulty,2,"Difficulty mask, 0xF = all"
 EventObj,80,event,0x022,short,item,2,item id
@@ -1898,8 +1898,8 @@ EventVoice,24,event,0x00C,EventVoiceLine *,lines,4,
 EventVoice,24,event,0x010,short,index,2,
 EventVoice,24,event,0x012,unsigned short,frame,2,frames in the current line
 EventVoice,24,event,0x014,int,alpha,4,
-EventVoiceLine,8,event,0x000,short,bank,2,
-EventVoiceLine,8,event,0x002,short,id,2,
+EventVoiceLine,8,event,0x000,short,bank,2,"Message bank of the line's subtitle; -1 = a pause without text, -2 = end of the voice sequence."
+EventVoiceLine,8,event,0x002,short,id,2,Number of the subtitle message within its bank; not used for a pause or the end entry.
 EventVoiceLine,8,event,0x004,float,time,4,seconds until the next line
 EventWork,56,event,0x000,EventRecord,rec,44,"The running event's own copy of its event record (condition, functions, files, arguments); it can be changed while the event runs."
 EventWork,56,event,0x02C,int,flags,4,"Switches of the running event, one bit each, for example: 2 fade out first, 4 fade in at the end, 8 not counted as running, 16 no story effect at the end, 0x20 player locked, 0x40 player takes no damage, 0x200 HUD off, 0x800 HUD not switched back on at the end, 0x2000 HUD on."
@@ -2153,8 +2153,8 @@ EvQuadProp,160,event,0x090,,,4,not known
 EvQuadProp,160,event,0x094,HitPolyPoint *,quad,4,
 EvQuadProp,160,event,0x098,int,hit,4,Handle returned by HitTableAdd
 EvQuadProp,160,event,0x09C,,,4,not known
-EvRecordTailEntry,8,event,0x000,int,code,4,
-EvRecordTailEntry,8,event,0x004,int (*)(void),cond,4,
+EvRecordTailEntry,8,event,0x000,int,code,4,Code word of an unused list entry; 0xFFFF ends the list. The high half is probably a story flag; nothing in the game reads these lists.
+EvRecordTailEntry,8,event,0x004,int (*)(void),cond,4,"Function that tests story flags as the entry's condition, 0 = none. Nothing in the game reads these lists."
 EvRoomObj,288,event,0x000,Vec4A,pos,16,
 EvRoomObj,288,event,0x010,Model,model,240,
 EvRoomObj,288,event,0x100,int,index,4,the row
@@ -2173,9 +2173,9 @@ EvRoomObjRow,64,event,0x038,unsigned int,anime,4,0 = none: the object moves inst
 EvRoomObjRow,64,event,0x03C,int,room,4,
 EvSceneObj,24,event,0x000,SgEmObject,obj,20,
 EvSceneObj,24,event,0x014,int,drawn,4,1 while the update runs its state 1: EventCutsceneDLate draws the object then
-EvSetFiles,12,event,0x000,unsigned int,model,4,
-EvSetFiles,12,event,0x004,unsigned int,texture,4,
-EvSetFiles,12,event,0x008,unsigned int,anime,4,
+EvSetFiles,12,event,0x000,unsigned int,model,4,File id of the prop's 3D model.
+EvSetFiles,12,event,0x004,unsigned int,texture,4,File id of the prop's textures.
+EvSetFiles,12,event,0x008,unsigned int,anime,4,"File id of the prop's animation. The game loads it without a test for 0, so every entry needs one."
 EvShotWork,96,event,0x000,int,sound,4,
 EvShotWork,96,event,0x004,,,12,not known
 EvShotWork,96,event,0x010,Vec4,dir,16,
@@ -2283,9 +2283,9 @@ EvWallRow,64,event,0x030,int,stream,4,"scene stream started by state 2, 0 = none
 EvWallRow,64,event,0x034,EventVoiceLine *,voice,4,"voice lines started by state 2, NULL = none"
 EvWallRow,64,event,0x038,int,flag,4,story flag: set = the object is gone
 EvWallRow,64,event,0x03C,,,4,not known
-EvWinAnim,12,event,0x000,unsigned int,file,4,
-EvWinAnim,12,event,0x004,unsigned char[4],next,4,
-EvWinAnim,12,event,0x008,unsigned char[4],weight,4,
+EvWinAnim,12,event,0x000,unsigned int,file,4,File id of the animation played by this figure in the window scene.
+EvWinAnim,12,event,0x004,unsigned char[4],next,4,"Up to four animations that can follow this one, as row numbers in the same figure's list; one is picked by weight when the animation ends. Some figures that move together take another figure's pick instead."
+EvWinAnim,12,event,0x008,unsigned char[4],weight,4,"Chance in percent of each of the four following animations; together 100, and 0 = that place is not used."
 EvWindowPassWork,336,event,0x000,int,timer,4,frames to wait before the next pass
 EvWindowPassWork,336,event,0x004,,,12,not known
 EvWindowPassWork,336,event,0x010,Vec4,start,16,
@@ -3082,19 +3082,19 @@ FilmScratch,24,sprite,0x008,int,range,4,5 .. 20: the random step is rand % range
 FilmScratch,24,sprite,0x00C,int,step,4,-1 or 1
 FilmScratch,24,sprite,0x010,int,u,4,"64 .. 120, written once, not read by the drawing"
 FilmScratch,24,sprite,0x014,int,life,4,frames left; 0 = free
-Flame,124,enemy,0x000,Vec3,pos,12,
+Flame,124,enemy,0x000,Vec3,pos,12,Position of the flame in the world. A strip flame follows the burning bone; an ember flies on its own.
 Flame,124,enemy,0x00C,int,type,4,FLAME_*; 0 = free
 Flame,124,enemy,0x010,Flame *,next,4,next of the list
-Flame,124,enemy,0x014,FlameList *,list,4,
+Flame,124,enemy,0x014,FlameList *,list,4,The group of flames this one belongs to; it names the bone that burns.
 Flame,124,enemy,0x018,Vec3[4],u.trail,48,"the points behind pos, each one easing towards the one before it"
-Flame,124,enemy,0x018,FlameEmber,u.ember,24,
+Flame,124,enemy,0x018,FlameEmber,u.ember,24,"Data of an ember (spark) flying off the fire: velocity, age, animation frame and frame time. Only for the ember type; other flames keep their trail points here."
 Flame,124,enemy,0x048,float,width,4,of the strip
 Flame,124,enemy,0x04C,float,height,4,the rise of the trail is height * 0.5 * (0.25 + 0.75 * alpha)
 Flame,124,enemy,0x050,float,chance,4,"above it a random number picks animation 1, below animation 0"
 Flame,124,enemy,0x054,float,bright,4,"128 * the argument: base alpha bright * (1 - fade), times time / dur0 in phase 0 and 0.5 - 0.5 * time / dur2 in phase 2, then converted and clamped above (FlameDrawStrip)"
 Flame,124,enemy,0x058,float,alpha,4,"set per list (FlameListSetAlpha, FlameListSetAlpha2)"
 Flame,124,enemy,0x05C,float,fade,4,eased towards 1 - alpha (MathSpringUpdate); also the age of a new ember
-Flame,124,enemy,0x060,float,fadeSpeed,4,
+Flame,124,enemy,0x060,float,fadeSpeed,4,"Current speed at which the fade value changes; working value of the spring that eases the flame in and out, 0 at the start."
 Flame,124,enemy,0x064,float,animTime,4,time into the animation frame
 Flame,124,enemy,0x068,float,dur0,4,length of phase 0 (it fades in)
 Flame,124,enemy,0x06C,float,dur1,4,length of phase 1 (it throws embers)
@@ -3249,10 +3249,10 @@ GfxBatch,12,sprite,0x008,unsigned int,count,4,vertices queued
 GfxVertex,28,sprite,0x000,float,x,4,
 GfxVertex,28,sprite,0x004,float,y,4,
 GfxVertex,28,sprite,0x008,float,z,4,
-GfxVertex,28,sprite,0x00C,float,rhw,4,
-GfxVertex,28,sprite,0x010,unsigned int,color,4,
-GfxVertex,28,sprite,0x014,float,u,4,
-GfxVertex,28,sprite,0x018,float,v,4,
+GfxVertex,28,sprite,0x00C,float,rhw,4,"1 divided by the vertex's depth (w), for perspective-correct texturing by Direct3D; 1.0 for flat screen graphics."
+GfxVertex,28,sprite,0x010,unsigned int,color,4,Vertex colour with alpha. The game's own order is 0xAABBGGRR with 0x80 as full strength; it is converted to Direct3D's 0xAARRGGBB when queued.
+GfxVertex,28,sprite,0x014,float,u,4,"Horizontal texture coordinate, 0 = left edge and 1 = right edge of the texture."
+GfxVertex,28,sprite,0x018,float,v,4,"Vertical texture coordinate, 0 = top edge and 1 = bottom edge of the texture."
 GhostAction,12,enemy,0x000,Vec4 *,point_b,4,the second point argument
 GhostAction,12,enemy,0x004,Vec4 *,point_a,4,the first point argument
 GhostAction,12,enemy,0x008,float,range,4,
@@ -3297,18 +3297,18 @@ GhostIntoWallParam,28,enemy,0x010,float,far_dist,4,How far the ghost goes on beh
 GhostIntoWallParam,28,enemy,0x014,float,reach,4,Distance at which the ghost starts into the wall; also added to the wall's half depth to give the speed through it
 GhostIntoWallParam,28,enemy,0x018,int,sound,4,
 GhostOutOfWallParam,52,enemy,0x000,int,anim,4,AnimPlay / AnimBlendTime id of the appearance
-GhostOutOfWallParam,52,enemy,0x004,int,no_step,4,
+GhostOutOfWallParam,52,enemy,0x004,int,no_step,4,"How the ghost comes out of the wall: 0 = it is put in front of the wall at once, not 0 = it is moved out steadily while the animation plays."
 GhostOutOfWallParam,52,enemy,0x008,int,anim_base,4,AnimPlay(base + random % count)
-GhostOutOfWallParam,52,enemy,0x00C,int,anim_count,4,
+GhostOutOfWallParam,52,enemy,0x00C,int,anim_count,4,Number of animations to choose from at random once the ghost is out of the wall; they follow each other from the base animation id.
 GhostOutOfWallParam,52,enemy,0x010,float,speed,4,times the frame time: MathVectorLimitLength length
-GhostOutOfWallParam,52,enemy,0x014,float,forward,4,
+GhostOutOfWallParam,52,enemy,0x014,float,forward,4,"How far the ghost comes out of the wall: a distance in game units when it is put there at once, or a speed in units per second when it is moved steadily."
 GhostOutOfWallParam,52,enemy,0x018,float,near_dist,4,Distance under which the target counts as near
-GhostOutOfWallParam,52,enemy,0x01C,float,back,4,
+GhostOutOfWallParam,52,enemy,0x01C,float,back,4,"Distance behind the ghost, in game units, at which its hidden starting point behind the wall is set."
 GhostOutOfWallParam,52,enemy,0x020,,,4,not known
-GhostOutOfWallParam,52,enemy,0x024,float,leave_chance,4,
-GhostOutOfWallParam,52,enemy,0x028,float,height,4,
+GhostOutOfWallParam,52,enemy,0x024,float,leave_chance,4,"Chance (0 to 1) that the ghost ends its appearance, tested every tick once it is fully out; the wall is then closed and the wall point given back."
+GhostOutOfWallParam,52,enemy,0x028,float,height,4,"Floating height of the ghost over the floor once it is out of the wall, in game units; negative = above the floor."
 GhostOutOfWallParam,52,enemy,0x02C,int,frame,4,AnimGetFrame at or past it ends the appearance
-GhostOutOfWallParam,52,enemy,0x030,int,sound,4,
+GhostOutOfWallParam,52,enemy,0x030,int,sound,4,Sound id played at the ghost when it appears at the wall.
 GhostSort,8,ghost,0x000,int,key,4,
 GhostSort,8,ghost,0x004,int,index,4,
 GhostSound,12,enemy,0x000,char,state,1,"0 none, 1 follows the task (SoundPlayAtEnemy), 2 at GhostWork.pos (SoundPlayAtPos)"
@@ -3424,9 +3424,9 @@ HairFloorA,48,enemy,0x000,MoverFloor,f,48,
 HairObj,24,enemy,0x000,Task *,model,4,first helper model task; the allocations of HairAlloc hang on it
 HairObj,24,enemy,0x004,Task *,model2,4,second helper model task
 HairObj,24,enemy,0x008,Task *,owner,4,the ghost (HairCreate)
-HairObj,24,enemy,0x00C,HairChain *,chains,4,
+HairObj,24,enemy,0x00C,HairChain *,chains,4,"The ghost's hanging strands of hair: one entry per strand with its simulated points, its bones and its mode."
 HairObj,24,enemy,0x010,EnemyCapsuleList *,coll,4,HairCreateColl; freed with EnemyCapsuleListFree; handed to EnemyCapsuleWorldBegin
-HairObj,24,enemy,0x014,int,num_chains,4,
+HairObj,24,enemy,0x014,int,num_chains,4,Number of hair strands (bone chains) of the ghost.
 HairPoint,40,enemy,0x000,float[3],pos,12,HairReset: the bone's position (EnemyGetBonePos)
 HairPoint,40,enemy,0x00C,float[3],vel,12,HairReset: the first three words of gMathVecZero
 HairPoint,40,enemy,0x018,Vec4,rot,16,"written by HairReset (the owner's EnemyGetModelRotationPtr), read by HairApply"
@@ -3501,8 +3501,8 @@ HitBody,80,player,0x010,float,radius,4,radius of that sphere; scale of the fallb
 HitBody,80,player,0x014,HitBody *,tree_next,4,next object of the same tree node (QuadObj.next)
 HitBody,80,player,0x018,,,8,not known
 HitBody,80,player,0x020,QuadNode *,node,4,"the tree node the body is linked into, NULL = not in the tree (HitBodyLink adds, HitBodyUnlink removes)"
-HitBody,80,player,0x024,HitShape *[6],shape,24,
-HitBody,80,player,0x03C,unsigned char,shape_count,1,
+HitBody,80,player,0x024,HitShape *[6],shape,24,"The collision shapes (spheres, segments, boxes) that make up the body; only the first ones up to the shape count are in use."
+HitBody,80,player,0x03C,unsigned char,shape_count,1,Number of collision shapes the body has.
 HitBody,80,player,0x03D,,,3,not known
 HitBody,80,player,0x040,Task *,owner,4,"Owner: the task of a moving body (EnemyMoverCreate), or the Attack descriptor of an attack's body"
 HitBody,80,player,0x044,,,12,not known
@@ -3543,11 +3543,11 @@ HitShape,208,hit,0x010,float,u.radius,4,kind 2
 HitShape,208,hit,0x010,Vec4,u.end,16,kind 1
 HitShape,208,hit,0x020,,,48,not known
 HitShape,208,hit,0x050,Vec4,pos2,16,"the geometry relative to the node, used instead of +0x00 when node is set"
-HitShape,208,hit,0x060,float,radius2,4,
+HitShape,208,hit,0x060,float,radius2,4,"Radius of a sphere attached to a bone, in game units; the enemy's size is already multiplied in. A line shape keeps the x of its end point here."
 HitShape,208,hit,0x064,,,60,not known
 HitShape,208,hit,0x0A0,unsigned char,kind,1,"1 = segment (two points), 2 = sphere (point and radius), 5 = box (HitShapeBox); the player's stomp body gets 3 (PlayerStompBodyInit)"
 HitShape,208,hit,0x0A1,,,3,not known
-HitShape,208,hit,0x0A4,int,flags,4,
+HitShape,208,hit,0x0A4,int,flags,4,"Bits that say which collision tests find the shape: 4 = solid, pushes others away, 8 = can be hit by the player's weapons, 0x10 = enemy attack; 0 = found by none."
 HitShape,208,hit,0x0A8,SgBone *,node,4,"the bone the shape is attached to, NULL = none (EnemyMoverSetBoneSphere stores EnemyGetBone(task, bone))"
 HitShape,208,hit,0x0AC,,,4,not known
 HitShape,208,hit,0x0B0,HitBody *,body,4,"the body that owns the shape (HitBodySetShapeCount sets it, HitShapeGetBody returns it)"
@@ -3639,34 +3639,34 @@ HudCursor,648,hud,0x285,unsigned char,visible,1,
 HudCursor,648,hud,0x286,,,2,not known
 HudCursorTrail,68,hud,0x000,float[4][4],rect,64,
 HudCursorTrail,68,hud,0x040,unsigned int,color,4,
-HudGauge,28,system,0x000,float,max,4,
-HudGauge,28,system,0x004,float,value,4,
+HudGauge,28,system,0x000,float,max,4,"Largest value of the gauge, that is a full bar: maximum health for the HP bar, 100 for the weapon charge."
+HudGauge,28,system,0x004,float,value,4,"Current value of the gauge (health or charge), from 0 to the maximum; changes smaller than 1 are ignored, and the bar on screen catches up over some ticks."
 HudGauge,28,system,0x008,float,shown,4,the value before the change that is being shown
 HudGauge,28,system,0x00C,float,delta,4,what is left of the change: from the full difference down to 0
 HudGauge,28,system,0x010,int,state,4,"0: at rest, 1: falling, 2: rising"
 HudGauge,28,system,0x014,int,length,4,"interpolation length, 16 at init, HudGaugeSetLength (1 for the charge); ticks run for time 0 .. length"
-HudGauge,28,system,0x018,int,time,4,
+HudGauge,28,system,0x018,int,time,4,"Ticks since the bar began to show a change; runs up to the set length, then goes back to 0."
 HudGaugeBar,248,hud,0x000,,,128,not known
 HudGaugeBar,248,hud,0x080,Sprite2,change,120,
-HudGaugeWork,512,hud,0x000,HudGauge,hp,28,
+HudGaugeWork,512,hud,0x000,HudGauge,hp,28,"Henry's health bar: maximum and current hit points, and the change being shown."
 HudGaugeWork,512,hud,0x01C,float[4],,16,"purpose not known: 96, 48, 200, 48 (HudGaugeSetup)"
 HudGaugeWork,512,hud,0x02C,,,8,not known
-HudGaugeWork,512,hud,0x034,int,visible,4,
+HudGaugeWork,512,hud,0x034,int,visible,4,"1 = the health and charge gauges may be drawn, 0 = hidden (HUD off, item box). A story flag must be set as well."
 HudGaugeWork,512,hud,0x038,unsigned int,flags,4,bit 1: pulse the fill colour
 HudGaugeWork,512,hud,0x03C,int,idle,4,frames without an HP change or a held key
 HudGaugeWork,512,hud,0x040,int,fadedOut,4,1 = the fade out has ended or was forced
 HudGaugeWork,512,hud,0x044,int,state,4,"0 start, 1 shown, 2 fading out"
 HudGaugeWork,512,hud,0x048,int,,4,"purpose not known: cleared with each state change, not read"
 HudGaugeWork,512,hud,0x04C,,,4,not known
-HudGaugeWork,512,hud,0x050,HudGaugeBar,bar,248,
+HudGaugeWork,512,hud,0x050,HudGaugeBar,bar,248,"The two sprites of the health bar: the filled part, and the piece just lost or gained."
 HudGaugeWork,512,hud,0x148,Sprite2,frame,120,the frame of the gauge
 HudGaugeWork,512,hud,0x1C0,int,shake,4,1 while the gauge shakes after a hit
 HudGaugeWork,512,hud,0x1C4,int,dx,4,-1 .. 1
-HudGaugeWork,512,hud,0x1C8,int,dy,4,
-HudGaugeWork,512,hud,0x1CC,int,shakeCount,4,
-HudGaugeWork,512,hud,0x1D0,int,pulse,4,
-HudGaugeWork,512,hud,0x1D4,HudCharge,charge,44,
-HudIconInfo,5,hud,0x000,unsigned char,item,1,
+HudGaugeWork,512,hud,0x1C8,int,dy,4,"Vertical shake of the health gauge after a hit, -1 to 1 pixels, new at random each frame; 0 at rest."
+HudGaugeWork,512,hud,0x1CC,int,shakeCount,4,"Frames the health gauge has been shaking after a hit; the shake lasts 8 frames, then this goes back to 0."
+HudGaugeWork,512,hud,0x1D0,int,pulse,4,"Frame counter of the health bar's colour pulse; the cycle is 64 frames at full health, 24 below 50 percent and 16 below 30 percent."
+HudGaugeWork,512,hud,0x1D4,HudCharge,charge,44,"The round charge meter (pie) beside the health bar for charged weapon attacks: value, on switch, pulse and colour."
+HudIconInfo,5,hud,0x000,unsigned char,item,1,Item id this inventory icon belongs to; the icon table is searched for it.
 HudIconInfo,5,hud,0x001,char,cell,1,"cell of the atlas, -1 = the whole texture"
 HudIconInfo,5,hud,0x002,char,tex,1,texture index in the file
 HudIconInfo,5,hud,0x003,char,clut,1,palette index in the file
@@ -3677,19 +3677,19 @@ HudIPoint,16,hud,0x008,,,8,not known
 HudRect,24,system,0x000,int,x,4,
 HudRect,24,system,0x004,int,y,4,
 HudRect,24,system,0x008,int,w,4,
-HudRect,24,system,0x00C,int,h,4,
+HudRect,24,system,0x00C,int,h,4,"Height of the menu entry's rectangle, in canvas pixels."
 HudRect,24,system,0x010,HudRect *,next,4,"the rectangles of a list form a ring of their own (MenuWidgetAddRect links them, MenuWidgetAssignRects walks next)"
-HudRect,24,system,0x014,HudRect *,prev,4,
-HudSlot,176,hud,0x000,Sprite2,spr,120,
+HudRect,24,system,0x014,HudRect *,prev,4,"Previous rectangle of the same menu list; the rectangles form a ring, so the first one points to the last."
+HudSlot,176,hud,0x000,Sprite2,spr,120,"The sprite of the item slot: the icon's position, size, colour and texture on screen."
 HudSlot,176,hud,0x078,float,homeX,4,copy of spr.x / spr.y taken when the slot is placed
-HudSlot,176,hud,0x07C,float,homeY,4,
+HudSlot,176,hud,0x07C,float,homeY,4,"Vertical screen position of the item slot, noted when the slot is placed."
 HudSlot,176,hud,0x080,int,item,4,"item id, 0 = empty"
 HudSlot,176,hud,0x084,int,iconSet,4,"0 = 48-pixel atlas 0xF005F1DF, else 96-pixel atlas 0xF000F008"
 HudSlot,176,hud,0x088,int,count,4,"number drawn under the icon, -1 = none"
-HudSlot,176,hud,0x08C,int,prevCount,4,
+HudSlot,176,hud,0x08C,int,prevCount,4,"Count compared with the shown one to start the flash of the number; only ever set to -1, so it does not follow the real count."
 HudSlot,176,hud,0x090,int,countFlash,4,"set to 8 when, before a count is stored, the existing count differs from prevCount; counts down while the count is drawn"
 HudSlot,176,hud,0x094,int,shake,4,"horizontal shake in pixels, counts down"
-HudSlot,176,hud,0x098,int,shakeOn,4,
+HudSlot,176,hud,0x098,int,shakeOn,4,"1 = the item icon is shaking sideways, 0 = still; goes back to 0 when the shake has run out."
 HudSlot,176,hud,0x09C,int,markTimer,4,"pop animation of the ""E"" marker, 8 .. 0"
 HudSlot,176,hud,0x0A0,int,pocket,4,pocket index shown in this slot
 HudSlot,176,hud,0x0A4,float,condition,4,condition of the item (ItemPocketGetCondition)
@@ -3697,7 +3697,7 @@ HudSlot,176,hud,0x0A8,unsigned char,visible,1,bit 0; slot holds an item and is d
 HudSlot,176,hud,0x0A8,unsigned char,equipped,1,"bit 1; draw the ""E"" marker"
 HudSlot,176,hud,0x0A8,unsigned char,drawCount,1,bit 2; draw the count
 HudSlot,176,hud,0x0A8,unsigned char,canShake,1,bit 3
-HudSlot,176,hud,0x0A9,unsigned char,index,1,
+HudSlot,176,hud,0x0A9,unsigned char,index,1,"Number of the slot on the item belt, 0 = the first (leftmost); set when the belt is built."
 HudSlot,176,hud,0x0AA,unsigned char,onBelt,1,"1 = slot of the belt, 0 = slot of the chest's items; written only"
 HudSlot,176,hud,0x0AB,,,5,not known
 HummerWork,112,enemy,0x000,Vec4,target,16,where it flies to; also the floor point of a perch (EnemyHummerFindPerch)
@@ -3721,12 +3721,12 @@ HummerWork,112,enemy,0x068,int,hits,4,counted while the HP are 0 (EnemyHummerHit
 HummerWork,112,enemy,0x06C,int,no_record,4,"1 = do not save a record. Set for one placed lying or dead, cleared when it dies, gets up or is hit without hit points"
 InputCodePair,8,input,0x000,int,key,4,
 InputCodePair,8,input,0x004,,,4,not known
-InputDI,676,input,0x000,IDirectInput8A *,di,4,
-InputDI,676,input,0x004,IDirectInputDevice8A *,keyboard,4,
-InputDI,676,input,0x008,IDirectInputDevice8A *,mouse,4,
-InputDI,676,input,0x00C,IDirectInputDevice8A *,joystick,4,
+InputDI,676,input,0x000,IDirectInput8A *,di,4,"The game's DirectInput 8 object, from which keyboard, mouse and joystick are created."
+InputDI,676,input,0x004,IDirectInputDevice8A *,keyboard,4,DirectInput device of the keyboard. Without it no input is read at all.
+InputDI,676,input,0x008,IDirectInputDevice8A *,mouse,4,DirectInput device of the mouse; 0 = not created.
+InputDI,676,input,0x00C,IDirectInputDevice8A *,joystick,4,DirectInput device of the joystick or gamepad; 0 = none connected.
 InputDI,676,input,0x010,unsigned int,buttons,4,bit n: game button n held
-InputDI,676,input,0x014,unsigned int,buttonsOld,4,
+InputDI,676,input,0x014,unsigned int,buttonsOld,4,"Game buttons held at the previous poll, one bit per button; compared with the present ones to find new presses and releases."
 InputDI,676,input,0x018,unsigned int,buttonsUp,4,"held before, not now"
 InputDI,676,input,0x01C,unsigned int,buttonsRepeat,4,key repeat of repeat[0..1]
 InputDI,676,input,0x020,InputRepeat[3],repeat,18,"0, 1 for buttons, 2 for stick"
@@ -3734,16 +3734,16 @@ InputDI,676,input,0x032,,,2,not known
 InputDI,676,input,0x034,unsigned int,buttonsDown,4,"held now, not before"
 InputDI,676,input,0x038,unsigned int,stick,4,bits 2n / 2n + 1: axis n + / -
 InputDI,676,input,0x03C,short[4],stickAxis,8,+-0x7FFF from the stick bits
-InputDI,676,input,0x044,unsigned int,stickOld,4,
-InputDI,676,input,0x048,unsigned int,stickUp,4,
-InputDI,676,input,0x04C,unsigned int,stickRepeat,4,
+InputDI,676,input,0x044,unsigned int,stickOld,4,"Stick directions held at the previous poll, one bit per direction; bits 0 to 3 left stick right, left, up, down, bits 4 to 7 the same for the right stick."
+InputDI,676,input,0x048,unsigned int,stickUp,4,"Stick directions let go since the previous poll (held before, not now), one bit per direction."
+InputDI,676,input,0x04C,unsigned int,stickRepeat,4,"Left stick directions with key repeat, bits 0 to 3 (right, left, up, down): a held direction is reported again at intervals, and one let go while another is still held is reported once. The right stick is not included."
 InputDI,676,input,0x050,unsigned char[256],keyState,256,0x80: down at the last poll
 InputDI,676,input,0x150,DIJOYSTATE2,joyOld,272,rgbButtons: 1 = down at the last poll
 InputDI,676,input,0x260,int[4],pov,16,POV direction 1..4 down at the last poll
 InputDI,676,input,0x270,int[8],joyClearOnly,32,"only ever cleared, together with pov and joyOld"
-InputDI,676,input,0x290,IDirectInputEffect *,effect,4,
+InputDI,676,input,0x290,IDirectInputEffect *,effect,4,"Force feedback (vibration) effect of the joystick, a constant force; 0 = no effect was created."
 InputDI,676,input,0x294,int,forceClearOnly,4,"only ever cleared, together with forceOn"
-InputDI,676,input,0x298,int,forceOn,4,
+InputDI,676,input,0x298,int,forceOn,4,"1 = joystick vibration is switched on, 0 = off. Set by InputForceOn and InputForceOff."
 InputDI,676,input,0x29C,int,forceOn2,4,a second flag that would keep the force on; only ever cleared
 InputDI,676,input,0x2A0,int,forceStopped,4,1 = the effect runs with magnitude 0
 InputMouseState,48,input,0x000,int,mode,4,1 (initial): the cursor follows the Windows cursor; 0: relative
@@ -3987,11 +3987,11 @@ MapMarker,192,menu,0x0B6,unsigned char,state,1,
 MapMarker,192,menu,0x0B7,unsigned char,idx,1,
 MapMarker,192,menu,0x0B8,unsigned char,drawIdx,1,
 MapMarker,192,menu,0x0B9,,,7,not known
-MapMemo,12,menu,0x000,int,flag,4,
+MapMemo,12,menu,0x000,int,flag,4,Number of the story flag that makes this memo symbol appear on the map; while the flag is not set the symbol is not drawn.
 MapMemo,12,menu,0x004,short,x,2,
 MapMemo,12,menu,0x006,short,y,2,
-MapMemo,12,menu,0x008,short,sheet,2,
-MapMemo,12,menu,0x00A,unsigned char,size,1,
+MapMemo,12,menu,0x008,short,sheet,2,Number of the map sheet (one map page) the memo symbol belongs to; it is drawn only while that sheet is shown.
+MapMemo,12,menu,0x00A,unsigned char,size,1,"Size step of the memo symbol on the map: it is drawn at scale 1 - 0.25 * size, so 0 = full size and 2 = half size."
 MapMemo,12,menu,0x00B,,,1,not known
 MapMemoList,8,menu,0x000,MapMemo *,items,4,
 MapMemoList,8,menu,0x004,int,count,4,
@@ -4029,10 +4029,10 @@ MapUvF,16,menu,0x000,float,u0,4,
 MapUvF,16,menu,0x004,float,v0,4,
 MapUvF,16,menu,0x008,float,u1,4,
 MapUvF,16,menu,0x00C,float,v1,4,
-MapUvRect,8,menu,0x000,short,u0,2,
-MapUvRect,8,menu,0x002,short,v0,2,
-MapUvRect,8,menu,0x004,short,u1,2,
-MapUvRect,8,menu,0x006,short,v1,2,
+MapUvRect,8,menu,0x000,short,u0,2,"Left edge, in texels, of a floor label's picture inside the map label texture."
+MapUvRect,8,menu,0x002,short,v0,2,"Top edge, in texels, of a floor label's picture inside the map label texture."
+MapUvRect,8,menu,0x004,short,u1,2,"Right edge, in texels, of a floor label's picture inside the map label texture."
+MapUvRect,8,menu,0x006,short,v1,2,"Bottom edge, in texels, of a floor label's picture inside the map label texture."
 MapWork,2496,menu,0x000,float,zoom,4,"Zoom factor of the map screen: 1 = whole map, 1.5 = zoomed in."
 MapWork,2496,menu,0x004,float,x,4,"Horizontal centre of the map picture on the screen, in canvas pixels; moves when the zoomed map is scrolled."
 MapWork,2496,menu,0x008,float,y,4,"Vertical centre of the map picture on the screen, in canvas pixels; moves when the zoomed map is scrolled."
@@ -4079,7 +4079,7 @@ MenuWidget,44,system,0x01C,unsigned short,scrolls,2,more entries than visible ro
 MenuWidget,44,system,0x01E,unsigned short,visible,2,rows; 0 = all
 MenuWidget,44,system,0x020,HudRect *,rects,4,first rectangle
 MenuWidget,44,system,0x024,float,pointer_x,4,tested against the rectangles by type 2
-MenuWidget,44,system,0x028,float,pointer_y,4,
+MenuWidget,44,system,0x028,float,pointer_y,4,"Vertical position of the pointer (such as the mouse on the code keypad), in the same units as the entry rectangles. A list of type 2 picks the entry whose rectangle holds it."
 MenuWidgetNode,16,system,0x000,HudRect *,rect,4,where it is drawn now: a scrolling list hands the rectangles round
 MenuWidgetNode,16,system,0x004,short,index,2,
 MenuWidgetNode,16,system,0x006,unsigned char,flags,1,bit 0: cannot be chosen (MenuWidgetGetCurIndex then answers -1)
@@ -4153,11 +4153,11 @@ ModelShadow,12,model,0x000,ShadowBlock *,data,4,the shadow model file; NULL = no
 ModelShadow,12,model,0x004,Mtx44 *,mtx,4,"bone matrices, or one matrix when single is 1"
 ModelShadow,12,model,0x008,int,single,4,
 MotionCtrl,472,system,0x000,,,132,not known
-MotionCtrl,472,system,0x084,Model *,model,4,
+MotionCtrl,472,system,0x084,Model *,model,4,"The character model this animation controller moves. New nodes copy its skeleton, and the finished pose is written to it."
 MotionCtrl,472,system,0x088,SgAnimeClip *,data,4,The clip every new node starts with
 MotionCtrl,472,system,0x08C,int,root,4,"The node whose pose goes to the model, -1 = none"
 MotionCtrl,472,system,0x090,int,prev,4,The root before the last change
-MotionCtrl,472,system,0x094,MotionNode *[20],node,80,
+MotionCtrl,472,system,0x094,MotionNode *[20],node,80,"The up to 20 animation nodes (clips and blends) of the controller, by node number; an empty place is 0."
 MotionCtrl,472,system,0x0E4,MotionParam[30],param,240,"Copied from the tables at 0x699A20 / 0x699A70, ends with id -1"
 MotionCtrl,472,system,0x1D4,int,depth_max,4,Nodes at this depth or deeper are frozen; 99 at creation
 MotionNode,132,system,0x000,,,4,not known
@@ -4172,14 +4172,14 @@ MotionNode,132,system,0x078,void (*)(MotionNode *),apply,4,Builds the pose
 MotionNode,132,system,0x07C,int[2],child,8,"Node indices, -1 = none"
 MotionParam,8,system,0x000,int,id,4,
 MotionParam,8,system,0x004,float,value,4,
-Mover,160,enemy,0x000,HitBody,body,80,
+Mover,160,enemy,0x000,HitBody,body,80,Collision body of the enemy: the hit shapes built from its model plus the sphere that is used for moving it. Other bodies and the world push against it.
 Mover,160,enemy,0x050,int,kind,4,"What the commit pass does: 0 = pushed out of bodies and world; 1 = the same, bodies push only in x and z; 2 = as 0, and the slope code accepts steep surfaces; 3 = bodies only; 4 = bodies only, in x and z; 5 = world only; 6 = world only, steep surfaces accepted; 7 = moved unchecked; 8 = not moved, the displacement is dropped"
 Mover,160,enemy,0x054,Task *,task,4,the enemy (EnemyMoverCreate); EnemyFindBumpedMonster returns it
-Mover,160,enemy,0x058,"void (*)(Task *, Vec4 *)",get_pos,4,
-Mover,160,enemy,0x05C,"void (*)(Task *, Vec4 *)",set_pos,4,
+Mover,160,enemy,0x058,"void (*)(Task *, Vec4 *)",get_pos,4,Function that reads the enemy's present position at the start of a movement step. By default (EnemyMoverGetShapePos) it is the centre of the mover's current collision shape.
+Mover,160,enemy,0x05C,"void (*)(Task *, Vec4 *)",set_pos,4,"Function that puts the enemy at its new position after collisions are resolved; EnemyMoverPlaceByShape by default. Not called for movers of kind 8, which stay in place."
 Mover,160,enemy,0x060,int,prio,4,Priority 0 to 5: movers with a low one are committed first; it also picks the weight for sharing a push. Against a mover with a lower number the whole push is taken. 1 = not moved by targets nor by movers with a higher number; 5 = always takes the whole push itself
 Mover,160,enemy,0x064,Vec3,disp,12,displacement collected during the tick (EnemyMoverAddDisp / EnemyMoverAddDispRaw add to it)
-Mover,160,enemy,0x070,Vec3,node_pos,12,
+Mover,160,enemy,0x070,Vec3,node_pos,12,"World position of the enemy after its last movement step. The next step starts from here, unless drop_last_pos is 1."
 Mover,160,enemy,0x07C,float,grow,4,sum of the radius increases (EnemyMoverSetRadius); cleared with drop_last_pos = 1
 Mover,160,enemy,0x080,int,drop_last_pos,4,"1 = the next commit starts from the present position, not from node_pos (set at creation and after a jump)"
 Mover,160,enemy,0x084,,,12,not known
@@ -4340,38 +4340,38 @@ MsgPicture,16,message,0x004,unsigned int,file,4,file to request; 0 = none
 MsgPicture,16,message,0x008,unsigned int,gfx,4,graphics file the texture and the palette come from
 MsgPicture,16,message,0x00C,int,hasClut,4,
 MsgScript,240,message,0x000,int,state,4,0 = text only; 1 / 2 screen fade; 3 faded; 4 .. 9 picture
-MsgScript,240,message,0x004,unsigned int *,script,4,
-MsgScript,240,message,0x008,int,answer,4,
+MsgScript,240,message,0x004,unsigned int *,script,4,Start of the running message script (dialogue and text pages); jumps to a page search for it from here. The built-in default script is used when none is given.
+MsgScript,240,message,0x008,int,answer,4,"Answer the player chose, counted from 0, when the page left last was a message box with answers (MSGOP_PAGE_BOX4); 0 after any other page."
 MsgScript,240,message,0x00C,int,timer,4,frames the timed page has been shown
 MsgScript,240,message,0x010,int,skipOn,4,the cancel input ends the script (InputMouseRightClick or action 1: the input that picks the cancel answer of a message box and skips a cutscene)
 MsgScript,240,message,0x014,void (*)(void),skipFunc,4,called when it was ended that way
 MsgScript,240,message,0x018,unsigned int,frame,4,frames the current page has been shown
 MsgScript,240,message,0x01C,int,started,4,the overlay callback is registered
 MsgScript,240,message,0x020,int,newPage,4,the current page has to be opened
-MsgScript,240,message,0x024,int,endRequest,4,
-MsgScript,240,message,0x028,int,ended,4,
-MsgScript,240,message,0x02C,int,bank,4,
+MsgScript,240,message,0x024,int,endRequest,4,1 = the message script has run out of pages or reached its end command and closes as soon as the event overlay can be left.
+MsgScript,240,message,0x028,int,ended,4,"1 = the message script is over, by its normal end or because the player skipped it. MsgScriptIsEnded reports it."
+MsgScript,240,message,0x02C,int,bank,4,Message bank (text file) the next page takes its text from. Set from the first bank command of the script and changed by later ones when a page is left.
 MsgScript,240,message,0x030,unsigned int *,nextOp,4,the page to show next
-MsgScript,240,message,0x034,unsigned int,nextCode,4,
-MsgScript,240,message,0x038,int,nextId,4,
+MsgScript,240,message,0x034,unsigned int,nextCode,4,"Kind of the page that comes next: message box, box with answers, picture, timed line, wait or fade (the MSGOP_PAGE codes)."
+MsgScript,240,message,0x038,int,nextId,4,"Message number of the page that comes next, inside the current message bank."
 MsgScript,240,message,0x03C,int,curBank,4,the page shown
-MsgScript,240,message,0x040,unsigned int *,curOp,4,
-MsgScript,240,message,0x044,unsigned int,curCode,4,
-MsgScript,240,message,0x048,int,curId,4,
+MsgScript,240,message,0x040,unsigned int *,curOp,4,Place in the message script of the page that is being shown; its commands are read from here.
+MsgScript,240,message,0x044,unsigned int,curCode,4,"Kind of the page being shown: message box, box with answers, picture, timed line, wait or fade (the MSGOP_PAGE codes); 0 before the first page."
+MsgScript,240,message,0x048,int,curId,4,"Message number of the page being shown, inside its message bank; -1 before the first page."
 MsgScript,240,message,0x04C,int,waitState,4,message box state that ends the page
 MsgScript,240,message,0x050,short,fadeStarted,2,Set to 1 with every fade; never read
-MsgScript,240,message,0x052,short,fadeTime,2,
-MsgScript,240,message,0x054,short,picTime,2,
+MsgScript,240,message,0x052,short,fadeTime,2,"Frames since the running darkening and blur of the screen behind the text began, in either direction; the change takes one second."
+MsgScript,240,message,0x054,short,picTime,2,Frames since the full-screen picture behind the text began to fade in or out; each fade takes one second.
 MsgScript,240,message,0x056,,,6,not known
-MsgScript,240,message,0x05C,void *,picTex,4,
-MsgScript,240,message,0x060,Sprite2,pic,120,
-MsgScript,240,message,0x0D8,void *,picClut,4,
-MsgScript,240,message,0x0DC,int,picRequested,4,
+MsgScript,240,message,0x05C,void *,picTex,4,Texture of the full-screen picture shown behind the text; fetched again each time the picture is drawn.
+MsgScript,240,message,0x060,Sprite2,pic,120,"Sprite that draws the full-screen picture behind the text, 512 x 448 from the top left corner; its colour carries the fade from and to black."
+MsgScript,240,message,0x0D8,void *,picClut,4,Colour palette of the full-screen picture behind the text; set only for pictures that have a palette.
+MsgScript,240,message,0x0DC,int,picRequested,4,1 = loading of the picture's file has been asked for; 0 = not yet. Set back to 0 when a picture page is made the next one.
 MsgScript,240,message,0x0E0,int,picId,4,
 MsgScript,240,message,0x0E4,unsigned int,picGfx,4,
 MsgScript,240,message,0x0E8,,,8,not known
-Mtx44,64,math,0x000,float[4][4],m,64,
-Mtx44A,64,model,0x000,float[4][4],m,64,
+Mtx44,64,math,0x000,float[4][4],m,64,"The 16 numbers of a 4 x 4 transformation matrix, by row and column. In a position matrix row 3 holds the x, y, z position."
+Mtx44A,64,model,0x000,float[4][4],m,64,"The 16 numbers of a 4 x 4 transformation matrix, by row and column; the same as Mtx44 but kept on a 16-byte boundary in memory."
 MushWork,176,enemy,0x000,Vec4[6],pts,96,the chain of points from the root up; pts[0..3] place the bones sMushBones[0..3] (EnemyMushUpdateStalk); pts[5] is the tip
 MushWork,176,enemy,0x060,float,len,4,"length, the chain is len * scale / 6 per point (EnemyMushResetStalk)"
 MushWork,176,enemy,0x064,float,grow,4,growth per second of len in AI state 1 (EnemyMushState01Grow)
@@ -4449,13 +4449,13 @@ OptionsConfig,36,menu,0x01A,,,2,not known
 OptionsConfig,36,menu,0x01C,int,gamma,4,"page 0 row 2, compared as one int; applied by ScreenSetGamma"
 OptionsConfig,36,menu,0x020,char,resolution,1,"page 0 row 0, 0 .. 5 (OptionsResolutionInput)"
 OptionsConfig,36,menu,0x021,char[3],,3,purpose not known: only copied along with the whole block
-OptionsMenu,284,menu,0x000,OptionsPage[3],pages,168,
-OptionsMenu,284,menu,0x0A8,OptionsMenu *,self,4,
+OptionsMenu,284,menu,0x000,OptionsPage[3],pages,168,"The three pages of the options menu, each with its cursor list, number of rows, cursor row and title message."
+OptionsMenu,284,menu,0x0A8,OptionsMenu *,self,4,"Address of the options menu itself, stored when the menu opens; no code was found that reads it."
 OptionsMenu,284,menu,0x0AC,OptionsRow *,rows,4,page 0 table; never read
 OptionsMenu,284,menu,0x0B0,OptionsConfig,cfg,36,the live block
 OptionsMenu,284,menu,0x0D4,OptionsConfig,backup,36,"taken on open, restored on discard"
-OptionsMenu,284,menu,0x0F8,int,sliding,4,
-OptionsMenu,284,menu,0x0FC,int,page,4,
+OptionsMenu,284,menu,0x0F8,int,sliding,4,"left / right only change the value of a row. The value 2 is meant for a row that leads to another page, but no row of the game does that."
+OptionsMenu,284,menu,0x0FC,int,page,4,"Page of the options menu that is shown, 0 to 2. Page 0 has resolution, brightness, gamma, music and effect volume and sound."
 OptionsMenu,284,menu,0x100,int,slideTarget,4,the page a page switch goes to
 OptionsMenu,284,menu,0x104,int,slideDir,4,"-1 = the old page leaves to the left (next page), 1 = to the right"
 OptionsMenu,284,menu,0x108,int,exitCode,4,"what OptionsMenuRoot returns: 1 close, 2 button config, 3 brightness / gamma, 4 screen position"
@@ -4537,20 +4537,20 @@ PathNode,152,system,0x08C,PathNode *,parent,4,in the result: the next node of th
 PathNode,152,system,0x090,PathNode *,next,4,in the open or the closed list
 PathNode,152,system,0x094,int,id,4,"serial of the node in the open list, -1 at creation"
 PathSearch,356,system,0x000,int,arg0,4,passed to every callback
-PathSearch,356,system,0x004,int,arg1,4,
-PathSearch,356,system,0x008,PathNode,goal,152,
-PathSearch,356,system,0x0A0,PathNode,start,152,
-PathSearch,356,system,0x138,"float (*)(PathNode *, PathNode *, int, int)",estimate,4,
-PathSearch,356,system,0x13C,"float (*)(PathNode *, PathNode *, int, int)",cost,4,
-PathSearch,356,system,0x140,"int (*)(PathNode *, PathNode *, int, int)",next,4,
-PathSearch,356,system,0x144,"int (*)(PathNode *, PathNode *, int, int)",same,4,
-PathSearch,356,system,0x148,"int (*)(PathNode *, PathNode *, int, int)",is_goal,4,
+PathSearch,356,system,0x004,int,arg1,4,Second extra value handed to every callback of the path search. The route finder always passes 16 and its callbacks do not use it.
+PathSearch,356,system,0x008,PathNode,goal,152,"Node the path search has to reach. The route finder searches backwards, so this is the way point nearest to the place the route starts from."
+PathSearch,356,system,0x0A0,PathNode,start,152,"Node the path search begins at. The route finder searches backwards, so this is the way point nearest to the destination."
+PathSearch,356,system,0x138,"float (*)(PathNode *, PathNode *, int, int)",estimate,4,Callback that estimates the remaining cost from a node to the goal (the A* heuristic). The route finder uses the straight distance between the two way points.
+PathSearch,356,system,0x13C,"float (*)(PathNode *, PathNode *, int, int)",cost,4,Callback that gives the cost of one step between two neighbouring nodes. The route finder uses the distance between the two way points.
+PathSearch,356,system,0x140,"int (*)(PathNode *, PathNode *, int, int)",next,4,Callback that hands out the neighbours of a node one at a time and returns 0 when there are no more. The route finder follows the links of the way point table.
+PathSearch,356,system,0x144,"int (*)(PathNode *, PathNode *, int, int)",same,4,Callback that tells whether two nodes stand for the same place (not 0 = same); used to find a node again in the open and closed lists.
+PathSearch,356,system,0x148,"int (*)(PathNode *, PathNode *, int, int)",is_goal,4,"Callback that tells whether a node is the goal (not 0 = reached, the search ends)."
 PathSearch,356,system,0x14C,PathNode *,result,4,"the path as an array of nodes, start last; heap block"
-PathSearch,356,system,0x150,PathNode *,open,4,
-PathSearch,356,system,0x154,unsigned int,open_num,4,
-PathSearch,356,system,0x158,PathNode *,closed,4,
-PathSearch,356,system,0x15C,unsigned int,closed_num,4,
-PathSearch,356,system,0x160,int,serial,4,
+PathSearch,356,system,0x150,PathNode *,open,4,"Linked list of the path nodes still to be looked at, sorted by total cost with the cheapest first; 0 = empty."
+PathSearch,356,system,0x154,unsigned int,open_num,4,Number of nodes in the open list of the path search (found but not yet looked at).
+PathSearch,356,system,0x158,PathNode *,closed,4,Linked list of the path nodes already looked at; 0 = empty. Freed at the end of the search.
+PathSearch,356,system,0x15C,unsigned int,closed_num,4,Number of nodes in the closed list of the path search (already looked at).
+PathSearch,356,system,0x160,int,serial,4,Counter that gives each node put into the open list its own number; starts at 0 for a new search.
 PauseRow,8,menu,0x000,int,id,4,
 PauseRow,8,menu,0x004,int,text,4,
 PeepNext,8,event,0x000,int (*)(void),func,4,
@@ -4558,8 +4558,8 @@ PeepNext,8,event,0x004,int,scene,4,
 PeepObjDesc,32,event,0x000,short,flag,2,story flag that makes the object appear
 PeepObjDesc,32,event,0x002,,,14,not known
 PeepObjDesc,32,event,0x010,Vec4,pos,16,
-PeepRow,16,event,0x000,float[3],weight,12,
-PeepRow,16,event,0x00C,int,next,4,
+PeepRow,16,event,0x000,float[3],weight,12,"Chance (0 to 1) of this peephole scene coming next, one value per story phase: 0 at first, 1 with story flag 0x2BD, 2 with story flag 0x385."
+PeepRow,16,event,0x00C,int,next,4,Number of the scene seen through the Room 302 peephole that this row picks; 33 = no scene.
 PeepScene,4,event,0x000,unsigned short,id,2,returned by EventPeepGetId; searched by EventPeepGetKindById / EventPeepGetChainById
 PeepScene,4,event,0x002,unsigned char,chain,1,"1 = a scene of kind 0 goes on to a scene of table B when it ends (EventHolePlay, EventHoleChain)"
 PeepScene,4,event,0x003,unsigned char,kind,1,"timer class: 2 = a deadline of fps*300 random + fps*180 (EventPeepSetScene), else the row of 0x5BBA68; 3 when the scene is out of range"
@@ -4749,8 +4749,8 @@ PlayerLine,32,player,0x000,Vec4A,a,16,
 PlayerLine,32,player,0x010,Vec4A,b,16,
 PlayerMoveInput,128,player,0x000,float,forward,4,above 0 = walk; speed per frame at the end of the builders
 PlayerMoveInput,128,player,0x004,float,speed,4,"forward * frame rate * 13 (third person: also * (run + 1)) before forward is smoothed and scaled to the frame, so it is twice as large at 60 frames per second"
-PlayerMoveInput,128,player,0x008,float,turn,4,
-PlayerMoveInput,128,player,0x00C,float,side,4,
+PlayerMoveInput,128,player,0x008,float,turn,4,"Turning input. First person (Room 302 and the apartment): turn speed from the left stick, -1 to 1; 0 when the option makes left / right step sideways. Third person: the facing angle the player should take, in radians."
+PlayerMoveInput,128,player,0x00C,float,side,4,"Sidestep (strafe) input of the first-person view: up to 0.8 to either side, scaled to the frame time, where 1 is a full step in 1/30 s. Stays 0 in third person."
 PlayerMoveInput,128,player,0x010,,,4,not known
 PlayerMoveInput,128,player,0x014,float,drift_yaw,4,yaw of the forced drift (PlayerSetDrift)
 PlayerMoveInput,128,player,0x018,float,drift_speed,4,"units per second of the forced drift, 0 = none"
@@ -4858,13 +4858,13 @@ PointList,520,system,0x204,int,inRoom,4,"1 when the route is made of room points
 PointNode,80,system,0x000,int,id,4,
 PointNode,80,system,0x004,,,72,not known
 PointNode,80,system,0x04C,int,next,4,
-PointTable,16,system,0x000,int,num,4,
-PointTable,16,system,0x004,PointFile *,file,4,
-PointTable,16,system,0x008,Point *,points,4,
+PointTable,16,system,0x000,int,num,4,Number of way points in the table; 0 = no table is loaded.
+PointTable,16,system,0x004,PointFile *,file,4,The loaded way point file the table was made from; the neighbour lists are found by their offsets in it. 0 = none.
+PointTable,16,system,0x008,Point *,points,4,"The way points for finding routes, one record each: position, the two rooms it belongs to and its kind."
 PointTable,16,system,0x00C,int **,links,4,"per point the offset of its list of neighbours, -1 ends a list"
-PoolList,12,enemy,0x000,void *,head,4,
-PoolList,12,enemy,0x004,int,size,4,
-PoolList,12,enemy,0x008,int,count,4,
+PoolList,12,enemy,0x000,void *,head,4,"First block of the linked list, 0 = empty. New blocks are added at the end."
+PoolList,12,enemy,0x004,int,size,4,"Size in bytes of one block's data in the list, rounded up to a multiple of 4; the link to the next block follows right behind it."
+PoolList,12,enemy,0x008,int,count,4,Number of blocks in the list at present.
 PrisonCell,4,stage,0x000,unsigned char,room,1,"room number of the cell, 0 = none"
 PrisonCell,4,stage,0x001,unsigned char,hole,1,1 = there is a hole in the cell's floor
 PrisonCell,4,stage,0x002,unsigned char,door,1,"door id of the cell, the same ids as the door tables"
@@ -4877,13 +4877,13 @@ PrisonHole,2,stage,0x001,unsigned char,closed,1,probable name; 1 = probably a co
 PrisonRotor,56,stage,0x000,Vec4,pos,16,where the sounds play: 0x5BD710 turned by angle
 PrisonRotor,56,stage,0x010,int,mode,4,index into sPrisonRotorModes
 PrisonRotor,56,stage,0x014,int,step,4,step of the mode
-PrisonRotor,56,stage,0x018,int,prevMode,4,
+PrisonRotor,56,stage,0x018,int,prevMode,4,"Movement mode the turning room of the Water Prison had before the present one. When a new mode is drawn at random and comes out as this one, the next mode is taken instead."
 PrisonRotor,56,stage,0x01C,int,dir,4,+1 or -1
 PrisonRotor,56,stage,0x020,int,timer,4,frames
 PrisonRotor,56,stage,0x024,int,count,4,"frame counter of the turn; the sound interval depends on the mode and step (FPS, FPS / 2 in step 1 of PrisonRotorModeTurnTwice)"
 PrisonRotor,56,stage,0x028,,,4,not known
 PrisonRotor,56,stage,0x02C,float,angle,4,"radians, 0 .. 2 pi"
-PrisonRotor,56,stage,0x030,float,target,4,
+PrisonRotor,56,stage,0x030,float,target,4,Angle in radians (0 to 2 pi) the turning room of the Water Prison is turning towards.
 PrisonRotor,56,stage,0x034,int,busy,4,"when set, PrisonRotorTaskUpdate turns the model to angle; while 0 (as in PrisonRotorModeTurnSlow) only the angle and the sound move"
 PrisonRotorWork,384,stage,0x000,Model,model,240,
 PrisonRotorWork,384,stage,0x0F0,SgLight,light,80,
@@ -4940,8 +4940,8 @@ RenderVertex,28,system,0x010,unsigned int,color,4,
 RenderVertex,28,system,0x014,float,u,4,
 RenderVertex,28,system,0x018,float,v,4,
 RenderVShader,16,render,0x000,unsigned int,handle,4,"CreateVertexShader output; SetVertexShader, DeleteVertexShader"
-RenderVShader,16,render,0x004,unsigned int *,decl,4,
-RenderVShader,16,render,0x008,unsigned int *,code,4,
+RenderVShader,16,render,0x004,unsigned int *,decl,4,"Vertex layout of the shader (which data each vertex has), handed to Direct3D 8 when the vertex shader is created."
+RenderVShader,16,render,0x008,unsigned int *,code,4,"Compiled program of the vertex shader, handed to Direct3D 8 when the shader is created."
 RenderVShader,16,render,0x00C,char[4],stride,4,"probable name; probably the vertex size in bytes: 28, 24, 64 or 16, 0 for shaders with two streams; not read"
 ResMesh,128,d3dres,0x000,,,28,not known
 ResMesh,128,d3dres,0x01C,void *,index_buffer,4,
@@ -5081,8 +5081,8 @@ RoomPointList,8,room,0x000,RoomPointFiles *,rooms,4,
 RoomPointList,8,room,0x004,int,count,4,
 RoomRequest,8,room,0x000,int,id,4,
 RoomRequest,8,room,0x004,int,cls,4,
-RoomVariant,8,room,0x000,int,id,4,
-RoomVariant,8,room,0x004,int,flag,4,
+RoomVariant,8,room,0x000,int,id,4,Number of the room variant (which version of the apartment room is loaded) that is used when this row is picked.
+RoomVariant,8,room,0x004,int,flag,4,"Story flag that picks this version of the room; the first row whose flag is set wins. 0 = last row, used when no flag before it is set."
 RootAnchor,48,enemy,0x000,,,32,not known
 RootAnchor,48,enemy,0x020,float,x,4,"the held point relative to the root, in the root's own axes"
 RootAnchor,48,enemy,0x024,float,z,4,
@@ -5233,7 +5233,7 @@ SceneSubtitleRow,8,event,0x000,unsigned int,bits,4,0..9: scene id; 10..15: messa
 SceneSubtitleRow,8,event,0x004,unsigned int,frames,4,"low half: first frame, high half: last frame"
 SceneTurn,32,event,0x000,Vec4A,rot,16,
 SceneTurn,32,event,0x010,Vec4A,pos,16,
-ScrapBook,304,menu,0x000,MenuWidget,widget,44,
+ScrapBook,304,menu,0x000,MenuWidget,widget,44,"Cursor list of the scrapbook (the memos found): one entry per memo, 10 rows visible at a time, no wrap-round at the ends."
 ScrapBook,304,menu,0x02C,int,cursor,4,copy of the widget's cursor
 ScrapBook,304,menu,0x030,int,count,4,memos found (ScrapBuildList)
 ScrapBook,304,menu,0x034,int,timer,4,frames of the scroll animation (ScrapScrollStep)
@@ -5308,14 +5308,14 @@ ScratchWork,128,enemy,0x074,float,hide_time,4,seconds in stage 5 room 3; states 
 ScratchWork,128,enemy,0x078,,,8,not known
 Screen,160,camera,0x000,Mtx44,mtx,64,"screen matrix, built by ScreenBuildMatrixCommon"
 Screen,160,camera,0x040,Mtx44,flipMtx,64,identity with the y axis flipped
-Screen,160,camera,0x080,int,zMax,4,
-Screen,160,camera,0x084,int,zMin,4,
+Screen,160,camera,0x080,int,zMax,4,"Largest depth value of the screen's depth range, 0xFFFFFF by default. Goes into the screen matrix."
+Screen,160,camera,0x084,int,zMin,4,"Smallest depth value of the screen's depth range, 0x40 by default. Goes into the screen matrix."
 Screen,160,camera,0x088,float,centerX,4,2048.0
 Screen,160,camera,0x08C,float,centerY,4,2048.0
 Screen,160,camera,0x090,int,width,4,512
 Screen,160,camera,0x094,int,height,4,448
 Screen,160,camera,0x098,float,canvasAspect,4,aspect of the canvas; not read
-Screen,160,camera,0x09C,int,flags,4,
+Screen,160,camera,0x09C,int,flags,4,"State bits of the screen settings. Value 2 = size, centre or depth range has changed and the screen matrices must be rebuilt before the next use."
 ScreenPos,8,menu,0x000,int,x,4,
 ScreenPos,8,menu,0x004,int,y,4,
 SdTrgCtl,8,sound,0x000,char,,1,purpose not known: the search takes a slot only when this and busy are 0
@@ -5384,10 +5384,10 @@ SgAnime,68,anim,0x040,unsigned short,,2,purpose not known: cleared by sgAnimeSet
 SgAnime,68,anim,0x042,unsigned short,magic,2,"Mark that shows whether the animation state is valid: 0x765E = in use, 0x573D = freed."
 SgAnimeBlend,28,anim,0x000,SgAnime *,dst,4,its bones receive the mix
 SgAnimeBlend,28,anim,0x004,SgAnime *[2],src,8,"ratio 0.0 = src[0] alone, 1.0 = src[1] alone"
-SgAnimeBlend,28,anim,0x00C,float,ratio,4,
+SgAnimeBlend,28,anim,0x00C,float,ratio,4,"Mix between two animations, 0 to 1: 0 = only the first, 1 = only the second. Bones with a blend rate of their own multiply it by that rate."
 SgAnimeBlend,28,anim,0x010,float,step,4,added to ratio per update; 0.0 = the blend stands still
-SgAnimeBlend,28,anim,0x014,float,time_scale,4,
-SgAnimeBlend,28,anim,0x018,unsigned char,flags,1,
+SgAnimeBlend,28,anim,0x014,float,time_scale,4,"Time of the second animation divided by the time of the first; used only when the two run in step (flags bit 0), for example to match clips of different length."
+SgAnimeBlend,28,anim,0x018,unsigned char,flags,1,"Bit 0: 1 = the second animation follows the time of the first, multiplied by time_scale; 0 = each runs at its own pace."
 SgAnimeBlend,28,anim,0x019,,,3,not known
 SgAnimeClip,20,system,0x000,int,id,4,"Mark at the start of an animation clip, always 0xFF010001."
 SgAnimeClip,20,system,0x004,short,num_frames,2,Length of the animation clip in frames.
@@ -5459,13 +5459,13 @@ SgDrawCamera,1072,model,0x330,Mtx44,proj,64,the screen's second matrix times the
 SgDrawCamera,1072,model,0x370,,,64,not known
 SgDrawCamera,1072,model,0x3B0,Mtx44,view,64,
 SgDrawCamera,1072,model,0x3F0,Mtx44,viewProj,64,
-SgDrawDesc,48,model,0x000,unsigned int,flags,4,
-SgDrawDesc,48,model,0x004,Mtx44 *,mtx,4,
-SgDrawDesc,48,model,0x008,float *,floats,4,
-SgDrawDesc,48,model,0x00C,Vec4 *,vectors,4,
+SgDrawDesc,48,model,0x000,unsigned int,flags,4,"Flag word of a model draw call; SgDrawModel always sets 0xFFFE0003, and no code was found that reads it."
+SgDrawDesc,48,model,0x004,Mtx44 *,mtx,4,"Bone matrices of the model to draw, one per bone."
+SgDrawDesc,48,model,0x008,float *,floats,4,"Morph weights of the model to draw (such as face shapes), one per morph target; 0 = that target is left out."
+SgDrawDesc,48,model,0x00C,Vec4 *,vectors,4,Texture region values of the model to draw: a texture slot that names one shows only a part of its texture. A region with z = 0 is ignored.
 SgDrawDesc,48,model,0x010,SgU128,mask,16,"128-bit part mask: a set bit hides the part (ModelTestPartVisible, RenderModelSetPartMask)"
 SgDrawDesc,48,model,0x020,,,8,not known
-SgDrawDesc,48,model,0x028,int,slotFn,4,
+SgDrawDesc,48,model,0x028,int,slotFn,4,Address of a function that picks the textures for the model to draw in place of the usual one; 0 = the usual one.
 SgDrawDesc,48,model,0x02C,,,4,not known
 SgDrawEnv,1048,math,0x000,float[3],color0,12,"SgDrawEnvSetFogColor (r, g, b) stores b, g, r in this order"
 SgDrawEnv,1048,math,0x00C,,,4,not known
@@ -5600,7 +5600,7 @@ SgEmData,32,d3dres,0x01D,,,3,not known
 SgEmObject,20,haunting,0x000,SgTexBank *,tex_bank,4,the first texture bank
 SgEmObject,20,haunting,0x004,SgTexBank *,tex_bank2,4,the second texture bank; 0 leaves the renderer's previous one in place
 SgEmObject,20,haunting,0x008,,,4,not known
-SgEmObject,20,haunting,0x00C,SgEmData *,data,4,
+SgEmObject,20,haunting,0x00C,SgEmData *,data,4,"The loaded model data of the object to draw: version, lists of parts, their matrices and whether it is lit."
 SgEmObject,20,haunting,0x010,SgBone *,bone,4,NULL: no world matrix
 SgEmPart,8,system,0x000,int,num,4,
 SgEmPart,8,system,0x004,int,offset,4,
@@ -5697,7 +5697,7 @@ SgMapPart,28,model,0x008,int,list,4,offset of the packet blocks (PS2 path) or of
 SgMapPart,28,model,0x00C,short,tex,2,"1-based record of the texture bank, 0 = none"
 SgMapPart,28,model,0x00E,short,bank,2,which of the renderer's two texture banks
 SgMapPart,28,model,0x010,unsigned short,clut,2,"1-based palette record, 0 = none"
-SgMapPart,28,model,0x012,short,clut_arg,2,
+SgMapPart,28,model,0x012,short,clut_arg,2,"Which palette inside the part's palette record is used, from 0; a number the record does not have counts as 0."
 SgMapPart,28,model,0x014,int,box,4,"offset of the bounding box (min, max), 0 = always drawn"
 SgMapPart,28,model,0x018,short,mtx,2,index of the part's matrix in the renderer's matrix array
 SgMapPart,28,model,0x01A,unsigned char,cull,1,not 0: back faces culled
@@ -5773,7 +5773,7 @@ SgPktPool,41404,model,0x000,SgPktEntry[1024],entry,40960,
 SgPktPool,41404,model,0xA000,SgPktEntry *,free,4,
 SgPktPool,41404,model,0xA004,SgPktEntry[10],head,400,
 SgPktPool,41404,model,0xA194,,,40,not known
-SgQword,16,system,0x000,unsigned __int64[2],d,16,
+SgQword,16,system,0x000,unsigned __int64[2],d,16,The 16 bytes of a PlayStation 2 graphics packet word as two 64-bit numbers.
 SgQword,16,system,0x000,unsigned int[4],w,16,
 SgScreenBuf,160,model,0x000,int[40],w,160,
 SgShapeBox,80,model,0x000,Mtx44,mtx,64,
@@ -5784,7 +5784,7 @@ SgShapeEntry,6,model,0x004,unsigned short,offset,2,"of the SgShapeRec, from the 
 SgShapeRec,64,model,0x000,Vec4[4],row,64,
 SgShapeSphere,20,model,0x000,Vec4,pos,16,
 SgShapeSphere,20,model,0x010,float,radius,4,
-SgShapeTable,8,model,0x000,unsigned short,num,2,
+SgShapeTable,8,model,0x000,unsigned short,num,2,Number of collision shapes (hit boxes and spheres) that belong to this bone of the model.
 SgShapeTable,8,model,0x002,SgShapeEntry[1],entry,6,the shape entries; their number is at +0
 SgTexBank,20,model,0x000,short,base,2,0x00 first index of the bank's ids (RenderTextureBankRecord)
 SgTexBank,20,model,0x002,,,14,not known
@@ -6068,15 +6068,15 @@ SndPack,8208,sound,0x10A4,SndPacSound[6],music,72,the open seq*.pac
 SndPack,8208,sound,0x10EC,char *,data,4,"sound.pac, VirtualAlloc"
 SndPack,8208,sound,0x10F0,char *,musicData,4,"seq*.pac, VirtualAlloc"
 SndPack,8208,sound,0x10F4,unsigned int,used,4,slots in use
-SndPack,8208,sound,0x10F8,SndPackSlot[60],slots,3840,
+SndPack,8208,sound,0x10F8,SndPackSlot[60],slots,3840,"The 60 voices that play sounds from the sound pack, one per sound playing at the same time: sound buffer, 3D position, read position and loop."
 SndPack,8208,sound,0x1FF8,int,count,4,expected entries (0x163)
 SndPack,8208,sound,0x1FFC,int,mode,4,"the manager's mode (+0x00): 0 no pan, 2 quieter"
 SndPack,8208,sound,0x2000,float,scale,4,QPC ticks to seconds for the 3D velocity
 SndPack,8208,sound,0x2004,IDirectSound8 *,ds,4,written by the manager (0x40C29C)
 SndPack,8208,sound,0x2008,int,env,4,"reverb preset 0..11 (SndMgr::SoundSetReverbPreset), 16-byte records at 0x601818"
 SndPack,8208,sound,0x200C,,,4,not known
-SndPackEntry,8,sound,0x000,int,offset,4,
-SndPackEntry,8,sound,0x004,unsigned int,size,4,
+SndPackEntry,8,sound,0x000,int,offset,4,"Where the sound file starts inside its pack file (such as bgm.sh4 or se.sh4), in bytes from the beginning."
+SndPackEntry,8,sound,0x004,unsigned int,size,4,Length of the sound file in bytes; when it is read it is rounded up to whole blocks of 2048 bytes.
 SndPackFile,68,sound,0x000,char[64],name,64,
 SndPackFile,68,sound,0x040,SndPackEntry *,table,4,
 SndPackSlot,64,sound,0x000,char,active,1,
@@ -6378,8 +6378,8 @@ SnifferDogFind,32,enemy,0x010,int,found,4,
 SnifferDogFind,32,enemy,0x014,float,dist,4,
 SnifferDogFind,32,enemy,0x018,void *,object,4,
 SnifferDogFind,32,enemy,0x01C,,,4,not known
-SnifferDogKey,32,enemy,0x000,int,first,4,
-SnifferDogKey,32,enemy,0x004,int,last,4,
+SnifferDogKey,32,enemy,0x000,int,first,4,First animation frame of the Sniffer Dog's clip in which this row's movement is applied; -1 ends the table.
+SnifferDogKey,32,enemy,0x004,int,last,4,Last animation frame (included) of this row; the row's movement is spread evenly over the frames from first to last.
 SnifferDogKey,32,enemy,0x008,,,8,not known
 SnifferDogKey,32,enemy,0x010,float,x,4,"x, y, z offset (floats)"
 SnifferDogKey,32,enemy,0x014,float,y,4,
@@ -6439,7 +6439,7 @@ SparkWork,24,effect,0x008,Task *,task,4,
 SparkWork,24,effect,0x00C,Spark *,sparks,4,10
 SparkWork,24,effect,0x010,,,8,not known
 Sprite0,88,menu,0x000,SpriteBase,base,48,
-Sprite0,88,menu,0x030,SpritePoint[2],pt,40,
+Sprite0,88,menu,0x030,SpritePoint[2],pt,40,"The two ends of a 2D line: position on the screen canvas, texture position and colour of each."
 Sprite1,128,menu,0x000,SpriteBase,base,48,
 Sprite1,128,menu,0x030,SpritePoint[3],pt,60,
 Sprite1,128,menu,0x06C,float,angle,4,
@@ -6452,18 +6452,18 @@ Sprite2,120,menu,0x000,SpriteBase,base,48,
 Sprite2,120,menu,0x030,float,x,4,position of the pivot on the 512 x 448 canvas
 Sprite2,120,menu,0x034,float,y,4,
 Sprite2,120,menu,0x038,float,w,4,
-Sprite2,120,menu,0x03C,float,h,4,
+Sprite2,120,menu,0x03C,float,h,4,"Height of the 2D picture on the 512 x 448 canvas, before scaling."
 Sprite2,120,menu,0x040,int,u0,4,texel rectangle
-Sprite2,120,menu,0x044,int,v0,4,
-Sprite2,120,menu,0x048,int,u1,4,
-Sprite2,120,menu,0x04C,int,v1,4,
+Sprite2,120,menu,0x044,int,v0,4,"Top edge of the shown part of the texture, in texels."
+Sprite2,120,menu,0x048,int,u1,4,"Right edge of the shown part of the texture, in texels."
+Sprite2,120,menu,0x04C,int,v1,4,"Bottom edge of the shown part of the texture, in texels."
 Sprite2,120,menu,0x050,unsigned int,color,4,"first of four vertex colours, AABBGGRR with 0x80 = full"
 Sprite2,120,menu,0x050,unsigned int[4],colors,16,"top left, top right, bottom left, bottom right"
-Sprite2,120,menu,0x060,float,angle,4,
-Sprite2,120,menu,0x064,float,scaleX,4,
-Sprite2,120,menu,0x068,float,scaleY,4,
+Sprite2,120,menu,0x060,float,angle,4,"Rotation of the 2D picture about its pivot, in radians; 0 = upright."
+Sprite2,120,menu,0x064,float,scaleX,4,Horizontal size factor of the 2D picture about its pivot; 1 = normal size.
+Sprite2,120,menu,0x068,float,scaleY,4,Vertical size factor of the 2D picture about its pivot; 1 = normal size.
 Sprite2,120,menu,0x06C,int,pivotX,4,from the top-left corner of the quad
-Sprite2,120,menu,0x070,int,pivotY,4,
+Sprite2,120,menu,0x070,int,pivotY,4,"Vertical distance of the pivot from the top edge of the picture, in canvas units. The pivot sits at the sprite's position and is the centre of turning and scaling."
 Sprite2,120,menu,0x074,unsigned char,flags,1,bit 0 set by SpriteSetPrimSprite
 Sprite2,120,menu,0x075,,,3,not known
 Sprite3,88,sprite,0x000,SpriteBase,base,48,
@@ -6805,28 +6805,28 @@ WallBossWork,20,enemy,0x004,float,timer,4,"hit (state 3) and death check (state 
 WallBossWork,20,enemy,0x008,int,slot,4,EnemyListCount - 1 at creation: phase slot of the head in the clock
 WallBossWork,20,enemy,0x00C,int,attacking,4,attack slot 0 is live (EnemyEmitAttack returned 1)
 WallBossWork,20,enemy,0x010,int,arrival_sounded,4,sound 0xEB90 was played at the lowest place; cleared when the head is more than 400 above 0
-WallGhost,320,ghost,0x000,Vec4,pos,16,
-WallGhost,320,ghost,0x010,Vec4,dir,16,
+WallGhost,320,ghost,0x000,Vec4,pos,16,World position of the centre of the ghost patch on the wall; its attack sphere is placed here too.
+WallGhost,320,ghost,0x010,Vec4,dir,16,Direction the wall faces at the ghost patch (away from the surface); the patch is laid out across it.
 WallGhost,320,ghost,0x020,Vec4,curve_centre,16,centre of a round wall
 WallGhost,320,ghost,0x030,Vec4,curve_up,16,axis of a round wall in curve_mode 2
-WallGhost,320,ghost,0x040,WallGhostParam,param,28,
+WallGhost,320,ghost,0x040,WallGhostParam,param,28,"Size and timing of the ghost patch on the wall: width and height, opening time, when the spots appear, how long it stays and how long it fades."
 WallGhost,320,ghost,0x05C,float[9],strip,36,"springs of MathSpringUpdate, each at least its left neighbour"
-WallGhost,320,ghost,0x080,float[9],strip_speed,36,
-WallGhost,320,ghost,0x0A4,float[9],strip2,36,
-WallGhost,320,ghost,0x0C8,float[9],strip2_speed,36,
+WallGhost,320,ghost,0x080,float[9],strip_speed,36,Present speed of the nine springs that place the grid columns of the wall ghost sideways.
+WallGhost,320,ghost,0x0A4,float[9],strip2,36,"Offsets of the nine grid rows of the wall ghost up and down from its centre, in the game's units; springs, each at least as large as the one before."
+WallGhost,320,ghost,0x0C8,float[9],strip2_speed,36,Present speed of the nine springs that place the grid rows of the wall ghost up and down.
 WallGhost,320,ghost,0x0EC,float,amount,4,0..1
 WallGhost,320,ghost,0x0F0,float[4],spring,16,springs towards (1 - (1 - amount)^2) * 128
-WallGhost,320,ghost,0x100,float[4],spring_speed,16,
+WallGhost,320,ghost,0x100,float[4],spring_speed,16,Present speed of the four springs that hold the opacity of the wall ghost's texture layers.
 WallGhost,320,ghost,0x110,float,wall_half_depth,4,"probable name; GhostWork.wall_half_depth for kind 2, 0 for the other nonzero kinds; not written for kind 0. Probably half the depth of the wall"
 WallGhost,320,ghost,0x114,int,curve_mode,4,"0 = flat wall, 1 = round about a vertical axis, 2 = round about curve_up (the game never sets it)"
 WallGhost,320,ghost,0x118,int,state,4,2 = set by WallGhostClose
-WallGhost,320,ghost,0x11C,float,time,4,
+WallGhost,320,ghost,0x11C,float,time,4,"Clock of the wall ghost in seconds. Counts up from its creation; closing sets it below 0 for the time it still stays, and from 0 on it fades."
 WallGhost,320,ghost,0x120,float,attack_delay,4,seconds until the next attack volume may be made
 WallGhost,320,ghost,0x124,int,mode,4,the kind; 3: WallGhostUpdateShape and the draw callback do nothing
-WallGhost,320,ghost,0x128,WallGhostBody *,body,4,
+WallGhost,320,ghost,0x128,WallGhostBody *,body,4,"Data of the second task, which draws the spots and runs on the wall and floor; 0 for kind 0, which has none."
 WallGhost,320,ghost,0x12C,Task *,task,4,the actor task (EnemyHelperTaskCreateFunc)
 WallGhost,320,ghost,0x130,float,extra_time,4,added to the time while the wall ghost closes: a Saint Medallion in use nearby or another holy object makes it go sooner
-WallGhost,320,ghost,0x134,AttackVolume *,attack,4,
+WallGhost,320,ghost,0x134,AttackVolume *,attack,4,"Attack sphere that hurts whoever comes near the wall ghost; 0 = none at the moment. Exists only while the ghost is over a fifth open; holy objects remove it, stages 1 and 10 have none."
 WallGhost,320,ghost,0x138,,,8,not known
 WallGhostBody,1008,ghost,0x000,Vec4,pos,16,
 WallGhostBody,1008,ghost,0x010,char[480],spots,480,"the decals: 25 spots on the wall and 5 on the floor, a Vec4 each; w = the angle, or 2^127 for a floor spot without a floor"
@@ -7071,14 +7071,14 @@ WinWndClassEx,48,main,0x020,void *,hbrBackground,4,
 WinWndClassEx,48,main,0x024,char *,lpszMenuName,4,
 WinWndClassEx,48,main,0x028,char *,lpszClassName,4,
 WinWndClassEx,48,main,0x02C,void *,hIconSm,4,
-Wipe,156,system,0x000,WipeLayer[2],layer,120,
+Wipe,156,system,0x000,WipeLayer[2],layer,120,"The two pictures of a screen transition: 0 = the old one, which fades out, 1 = the new one, which fades in."
 Wipe,156,system,0x078,,,4,not known
 Wipe,156,system,0x07C,float,,4,purpose not known: WipeInit sets 1.0
 Wipe,156,system,0x080,int *,index,4,three point numbers per triangle
-Wipe,156,system,0x084,unsigned int,indexNum,4,
+Wipe,156,system,0x084,unsigned int,indexNum,4,"Number of entries in the triangle list of the screen transition's grid, three per triangle."
 Wipe,156,system,0x088,unsigned int,length,4,frames
-Wipe,156,system,0x08C,unsigned int,time,4,
-Wipe,156,system,0x090,"float (*)(int, int)",ease,4,
+Wipe,156,system,0x08C,unsigned int,time,4,"Frames the screen transition has run; stops at length, when the transition is complete. WipeRestart sets it to 0."
+Wipe,156,system,0x090,"float (*)(int, int)",ease,4,"Function that turns time and length into the progress of the screen transition, 0 to 1; a straight line (WipeEaseLinear) by default."
 Wipe,156,system,0x094,,,4,not known
 Wipe,156,system,0x098,unsigned char[4],color,4,"r, g, b, a (0x80 = full)"
 WipeLayer,60,system,0x000,void *,tex,4,

@@ -20,7 +20,7 @@ room, time, health, position) were followed through Room 302 and the subway worl
 | `sh4_x32dbg.dd32` | x32dbg: open the exe in it and, while it is paused, choose File menu, Database, Import database. Labels and comments. (Attached to a running game, x32dbg did not take the import when we tried.) |
 | `sh4_x32dbg_script.txt` | x32dbg: the same labels as a script, if the import does not work: Script tab, right click, Load Script, Open; then right click, Run |
 | `sh4_ghidra.txt` | Ghidra: Script Manager > ImportSymbolsScript.py (tried with Ghidra 12.0.4: all names arrive) |
-| `formats/` | how the game's files are built: models, animations, textures, maps, messages, sounds, saves, and an overview of the folders |
+| `formats/` | how the game's files are built: models, animations, textures, maps, messages, sounds, saves, and an overview of the folders; `controls.md`: keys, mouse, gamepad, `input.ini` and `drc.dll` |
 | `structures.csv` | what lies where inside Henry, the enemies, the camera, the save and 900 other blocks of the game: offset, type, name, meaning; what nobody knows yet is marked |
 | `values.csv` | the values that can be changed: what the exe holds now, the effect of a change and the limits |
 | `patches.csv` | 28 cheats as plain changes of the code: address, place in the exe, bytes before and after |

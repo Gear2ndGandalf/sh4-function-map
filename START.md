@@ -29,7 +29,7 @@ Addresses are for the GOG version 1.0 GOG v7 only. They never change from start 
 | The chest | `0x13D7BB0` | 136 places like the pockets |
 | Story flags | `0x13D80A0` | one bit each: flag n is bit n & 7 of byte n / 8; `flags.csv` has it worked out |
 | A Saint Medallion is in use | `0x13D7FF4` | 1 byte, 1 = yes. How much is left: call `0x4F69E0` `float ItemGetCondition(int item)` with item 8 (100 = new, 0 = none) |
-| The keys of the keyboard | `0x5FF2E0` | table of 29 ints, key codes of DirectInput; their order is in `values.csv`. When the game starts, its `drc.dll` puts the settings of the player over nearly all of them, so a change in the exe alone does not last |
+| The keys of the keyboard | `0x5FF2E0` | table of 29 ints, key codes of DirectInput; their order is in `values.csv`. When the game starts, its `drc.dll` puts the settings of the player over nearly all of them, so a change in the exe alone does not last: see `formats/controls.md` |
 | Hauntings cleared, missed | `0x10A5620`, `0x10A50F4` | int |
 | Hit points of all enemies at the start of their life | `0x5B8D80` | table, 0x28 bytes for each difficulty; `stat_row` in `enemies.csv` is the row for easy, normal follows 0x28 bytes later, hard 0x50 |
 

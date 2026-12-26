@@ -24,6 +24,7 @@ How to use this repository to help somebody mod or study Silent Hill 4: The Room
 | A sound: when it plays, its clip, its length | `sounds.csv`, one line for each number |
 | An animation: whose, which move, who starts it | `animations.csv`: `bank` and `clip` together |
 | A file of the game (models, maps, animations, sound, messages, saves) | `formats/*.md` |
+| Keys, mouse, gamepad, `input.ini`, reading or pressing a button | `formats/controls.md` |
 | A known fault of the original game | `bugs.csv` |
 
 Do not print these whole, they have up to 4 MB: `index.html` (the web page; it holds the same data again), `sh4_map.json`, `functions.csv`, `sh4_symbols.CT`, `sh4_x32dbg.dd32`. Search them, and cut long lines: some functions have hundreds of callers.
