@@ -35,7 +35,7 @@ Addresses are for the GOG version 1.0 GOG v7 only. They never change from start 
 
 **The enemies in the room.** Read the pointer at `0xFCEFC0` (first enemy, 0 = none; how many: `0xFCEFC8`). With `task` = that pointer: `work` = pointer at `task + 0x408`, `hp` = pointer at `work + 0x34` (can be 0). Then health = float at `hp + 0`, highest health at `hp + 4`. The type is the int at `work + 0x20`, the next enemy the pointer at `work + 0x2C`.
 
-**Eileen while she is with Henry.** `task` = pointer at `0xFCE6B4` (0 = she is not there), `work` = pointer at `task + 0x408`, her curse = float at `work + 8`, the one that shows on her = `work + 0xC`.
+**Eileen while she is with Henry.** `task` = pointer at `0xFCE6B4` (0 = she is not there), `work` = pointer at `task + 0x408`, her curse = float at `work + 8`, the one that shows on her = `work + 0xC` (kept at 0 until story flag 343, `0x157`, is on).
 
 **What hauntings and ghosts near him cost.** `HauntingSumAuraStrength` (`0x539920`) adds up what reaches Henry. `PlayerFrameUpdate` (`0x539030`) takes health for it every 5 seconds: 5 times the strength per second, at most 50, by way of `PlayerDamage`. Not while a Saint Medallion is in use or he cannot be hurt. Holy candles work on the haunting itself.
 
@@ -65,7 +65,7 @@ Call from the game's own thread only (see the next part). All of these are `cdec
 
 A change of room by memory alone is what these functions do inside: they write the next world to `0xFD5AA0`, the next room to `0xFD5AA4` and the door to `0xFD5AA8`, and hold Henry still. We have only tried it with the functions.
 
-**Ready-made changes.** `patches.csv` has 28 cheats as bytes before and after: no damage, endless ammunition, weapons that never break, walk through walls, no fog, choose the ending and others. `values.csv` has some 600 numbers that can be changed, with what stands there now.
+**Ready-made changes.** `patches.csv` has 28 cheats as bytes before and after: no damage, endless ammunition, weapons that never break, walk through walls, no fog, choose the ending and others. 26 of them also work when they are written into the exe at `file_offset`; "Freeze camera" is of no use there, and "Skip every movie" is not needed, because the game lets you skip every movie anyway. The column `tried_in_a_changed_exe` says what each one did. `values.csv` has some 600 numbers that can be changed, with what stands there now.
 
 ## My code once in every frame
 

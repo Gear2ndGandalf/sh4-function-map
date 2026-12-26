@@ -1,5 +1,7 @@
 # Silent Hill 4: The Room, function map (GOG PC version)
 
+**[▶ Open the site: https://gear2ndgandalf.github.io/sh4-function-map/](https://gear2ndgandalf.github.io/sh4-function-map/)** Search functions, data, items, enemies, rooms, doors, sounds and more in the browser, with nothing to install.
+
 Names, addresses and plain descriptions of the functions and data of `SILENT HILL 4.exe`, for people who study or mod the game.
 No source code and no game files are in here, and no game code except the few bytes that the cheat table swaps; you need your own copy of the game.
 
@@ -47,7 +49,7 @@ room, time, health, position) were followed through Room 302 and the subway worl
 ## Values and patches: how to read them
 
 - **Values:** `value_in_the_exe` is what the exe file holds: numbers divided by commas, rows of a table by ` | `. A structure stands as its numbers in the order of `structures.csv`; flags that share one word are one number with `0x`; empty filler is left out. "(170 numbers)" means that the table is too long to write out: read it at `file_offset`. "unknown" stands before bytes whose meaning we do not know, "... (252 more bytes)" where only the beginning has a known shape. While the game runs, a value that is not read only can differ. The hit points of the enemies are easier to read in `enemies.csv`.
-- **Patches:** each line replaces `bytes_before` by the same number of `bytes_after` at `address` (in memory) or `file_offset` (in the exe). A cheat with several lines needs all of them; with a `choice`, all lines of that one choice. `once, in memory` is a value that is written once after switching on; it has no place in the exe. Compare the bytes before you write: if they differ, another mod or another version is there. These are the changes that the cheat table makes in the running game. We have not tried them as a lasting change of the exe file; keep a copy of the exe. The cheats that need code of their own (speed, size, "Play as..." and others) are not in the list.
+- **Patches:** each line replaces `bytes_before` by the same number of `bytes_after` at `address` (in memory) or `file_offset` (in the exe). A cheat with several lines needs all of them; with a `choice`, all lines of that one choice. `once, in memory` is a value that is written once after switching on; it has no place in the exe. Compare the bytes before you write: if they differ, another mod or another version is there. These are the changes that the cheat table makes in the running game. In December 2026 we also wrote them into the exe file of a copy of the game: first each cheat in an exe of its own (start, load a save, walk), then the effect of each, measured the same way in the unchanged exe. `tried_in_a_changed_exe` says what came out. 26 work, some of them only together with another or up to the point named there; "Freeze camera" is of no use as a lasting change, and "Skip every movie" is not needed. These were short tests in a few rooms, nobody played the game through with a changed exe. Keep a copy of the exe. The cheats that need code of their own (speed, size, "Play as..." and others) are not in the list.
 
 ## Doors, story flags, sounds and animations: how to read them
 
